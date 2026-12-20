@@ -892,8 +892,8 @@ window.PORTO_DATA = {
       "cluebookId": "kZmWPbaYRIJgV9ui",
       "num": 27,
       "title": "Найти Гертруду",
-      "category": "Задания",
-      "categoryLabel": "Задания",
+      "category": "Задачи",
+      "categoryLabel": "Задачи",
       "badgeClass": "tag-quests",
       "icon": "📜",
       "gameDate": "Без даты",
@@ -904,7 +904,7 @@ window.PORTO_DATA = {
       "pages": [
         {
           "id": "kZmWPbaYRIJgV9ui-p1",
-          "name": "Задание",
+          "name": "Задача",
           "html": "<p><strong>Статус:</strong> Активно</p>\n<p>Найти Гертруду</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"8XUBqfce2qsH1soY\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гертруда\">Гертруда</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла</a></p>"
         }
       ]
@@ -914,8 +914,8 @@ window.PORTO_DATA = {
       "cluebookId": "KfSl8AmmweCnZrny",
       "num": 28,
       "title": "Помочь Ирине добраться до Валаки",
-      "category": "Задания",
-      "categoryLabel": "Задания",
+      "category": "Задачи",
+      "categoryLabel": "Задачи",
       "badgeClass": "tag-quests",
       "icon": "📜",
       "gameDate": "Без даты",
@@ -926,7 +926,7 @@ window.PORTO_DATA = {
       "pages": [
         {
           "id": "KfSl8AmmweCnZrny-p1",
-          "name": "Задание",
+          "name": "Задача",
           "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Помочь Ирине добраться до Валаки</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a></p>"
         }
       ]
@@ -936,8 +936,8 @@ window.PORTO_DATA = {
       "cluebookId": "QNJqmsgjXqyOGPzV",
       "num": 29,
       "title": "Снять проклятие с Ирины",
-      "category": "Задания",
-      "categoryLabel": "Задания",
+      "category": "Задачи",
+      "categoryLabel": "Задачи",
       "badgeClass": "tag-quests",
       "icon": "📜",
       "gameDate": "Без даты",
@@ -948,7 +948,7 @@ window.PORTO_DATA = {
       "pages": [
         {
           "id": "QNJqmsgjXqyOGPzV-p1",
-          "name": "Задание",
+          "name": "Задача",
           "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Снять проклятие с Ирины</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина</a></p>"
         }
       ]
@@ -958,8 +958,8 @@ window.PORTO_DATA = {
       "cluebookId": "jMQnnHKez5J6GpSS",
       "num": 30,
       "title": "Съездить В Вистани",
-      "category": "Задания",
-      "categoryLabel": "Задания",
+      "category": "Задачи",
+      "categoryLabel": "Задачи",
       "badgeClass": "tag-quests",
       "icon": "📜",
       "gameDate": "Без даты",
@@ -970,7 +970,7 @@ window.PORTO_DATA = {
       "pages": [
         {
           "id": "jMQnnHKez5J6GpSS-p1",
-          "name": "Задание",
+          "name": "Задача",
           "html": "<p><strong>Статус:</strong> Активно</p>\n<p>Съездить В Вистани</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"zp67s1WXkL0EZkV0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вистани\">Вистани</a></p>"
         }
       ]
@@ -980,8 +980,8 @@ window.PORTO_DATA = {
       "cluebookId": "Vcwkv0TaLltCZjL0",
       "num": 31,
       "title": "Помочь Леди Вархаус",
-      "category": "Задания",
-      "categoryLabel": "Задания",
+      "category": "Задачи",
+      "categoryLabel": "Задачи",
       "badgeClass": "tag-quests",
       "icon": "📜",
       "gameDate": "Без даты",
@@ -992,7 +992,7 @@ window.PORTO_DATA = {
       "pages": [
         {
           "id": "Vcwkv0TaLltCZjL0-p1",
-          "name": "Задание",
+          "name": "Задача",
           "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Помочь Леди Вархаус<br>Решить свергнуть бургамистра</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус</a></p>"
         }
       ]

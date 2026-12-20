@@ -4092,6 +4092,315 @@ html, body {
   .cb-lightbox { padding: 1rem; }
   .cb-board-viewport { height: 68vh; min-height: 380px; }
 }
+
+
+
+
+/* ==========================================================================
+   CLUEBOOK MODULE-LIKE UI (icon tab rail, purple accent, search)
+   ========================================================================== */
+:root { --sidebar-w: 60px; }
+
+html[data-theme="dark"],
+html[data-theme="midnight"] {
+  --bg-app: #14141c;
+  --bg-sidebar: rgba(20, 20, 29, 0.88);
+  --bg-surface: rgba(26, 26, 36, 0.9);
+  --bg-surface-hover: rgba(36, 36, 50, 0.95);
+  --bg-surface-active: rgba(45, 45, 62, 0.98);
+  --bg-input: rgba(0, 0, 0, 0.25);
+  --bg-card: rgba(26, 26, 36, 0.86);
+  --bg-card-hover: rgba(34, 34, 48, 0.95);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(255, 255, 255, 0.18);
+  --border-card: rgba(255, 255, 255, 0.07);
+  --text-primary: #e6e6f0;
+  --text-secondary: #a6a6b8;
+  --text-tertiary: #747486;
+  --text-link: #9b8cff;
+  --accent: #7b61ff;
+  --accent-soft: rgba(123, 97, 255, 0.16);
+  --accent-hover: #6a4cff;
+  --gold-accent: #9b8cff;
+  --gold-soft: rgba(123, 97, 255, 0.15);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --glass-blur: blur(12px) saturate(140%);
+}
+
+/* ---------- Module-like icon rail (like ClueBook's 60px .cluebook-tabs) ---------- */
+.app-sidebar.cb-rail {
+  width: 60px;
+  padding: 0;
+  align-items: stretch;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: visible;
+  z-index: 90;
+}
+.cb-rail .cb-rail-header {
+  padding: 10px 0 8px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+.cb-rail .cb-rail-header .app-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, #7b61ff, #4527a0);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(123, 97, 255, 0.35);
+}
+.cb-rail .sidebar-close-btn { display: none; }
+.cb-rail .cb-rail-nav {
+  padding: 10px 0 0;
+  gap: 0;
+  flex-grow: 1;
+}
+.cb-rail .nav-link {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0;
+  color: #8b8b99;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+.cb-rail .nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+.cb-rail .nav-link.active {
+  color: #7b61ff;
+  background: rgba(123, 97, 255, 0.1);
+  box-shadow: none;
+  font-weight: 500;
+}
+.cb-rail .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  height: 80%;
+  width: 3px;
+  background: #7b61ff;
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 8px rgba(123, 97, 255, 0.45);
+}
+.cb-rail .nav-icon {
+  font-size: 20px;
+  opacity: 0.95;
+  width: auto;
+  line-height: 1;
+}
+.cb-rail .nav-label {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: rgba(18, 18, 26, 0.97);
+  color: #e6e6f0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 120;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.cb-rail .nav-link:hover .nav-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.cb-rail .nav-badge {
+  position: absolute;
+  top: 8px;
+  right: 5px;
+  margin: 0;
+  min-width: 17px;
+  height: 17px;
+  line-height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+  background: #7b61ff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.cb-rail .nav-link.active .nav-badge {
+  background: #ffffff;
+  color: #7b61ff;
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+.cb-rail .cb-rail-bottom {
+  margin-top: auto;
+  padding: 6px 0 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+.cb-rail .cb-rail-bottom .nav-link { height: 54px; }
+
+/* view header count pill */
+.cb-view-count {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: rgba(123, 97, 255, 0.16);
+  border: 1px solid rgba(123, 97, 255, 0.42);
+  color: #cfc4ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* search tab */
+.cb-search-panel { max-width: 920px; }
+.cb-search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 13px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cb-search-input-wrap:focus-within {
+  border-color: rgba(123, 97, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.14);
+}
+.cb-search-input-wrap span { color: #8b8b99; font-size: 0.95rem; }
+.cb-search-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+.cb-search-input-wrap input::placeholder { color: #747486; }
+.cb-search-summary { font-size: 0.75rem; color: #8b8b99; margin: 0 2px 10px; }
+.cb-search-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #8b8b99;
+  font-size: 0.9rem;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.015);
+}
+.cb-search-group { margin-bottom: 1.25rem; }
+.cb-search-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.cb-search-count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  text-align: center;
+  border-radius: 11px;
+  background: rgba(123, 97, 255, 0.24);
+  color: #cfc4ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.cb-search-list { display: flex; flex-direction: column; gap: 6px; }
+.cb-search-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(26, 26, 36, 0.86);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.cb-search-item:hover {
+  background: rgba(34, 34, 48, 0.95);
+  border-color: rgba(123, 97, 255, 0.45);
+  transform: translateX(2px);
+}
+.cb-search-item-icon { width: 26px; text-align: center; font-size: 1rem; flex-shrink: 0; }
+.cb-search-item-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cb-search-item-body strong { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+.cb-search-item-body small {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 720px;
+}
+
+@media (max-width: 900px) {
+  .app-sidebar.cb-rail {
+    width: 60px;
+    transform: translateX(-100%);
+    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.6);
+  }
+  .app-sidebar.cb-rail.open { transform: translateX(0); }
+  .app-sidebar.cb-rail .sidebar-close-btn {
+    display: flex;
+    position: absolute;
+    top: 10px;
+    left: 64px;
+    width: 30px;
+    height: 30px;
+    background: rgba(20, 20, 29, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    z-index: 95;
+  }
+  .cb-rail .nav-label { display: none; }
+  .cb-search-item-body small { max-width: 60vw; }
+}
 </style>
 </head>
 <body>
@@ -4121,106 +4430,55 @@ html, body {
   <div class="app-container">
     
     <!-- APPLE FLOATING SIDEBAR -->
-    <aside class="app-sidebar" id="appSidebar">
-      <div class="sidebar-header">
-        <div class="sidebar-header-left">
-          <div class="app-logo">📖</div>
-          <div class="app-branding">
-            <h1>Cluebook</h1>
-            <span>Заметки, NPC и материалы кампании</span>
-          </div>
-        </div>
+    <aside class="app-sidebar cb-rail" id="appSidebar" aria-label="Навигация ClueBook">
+      <div class="sidebar-header cb-rail-header">
+        <div class="app-logo" title="ClueBook">📖</div>
         <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Закрыть">✕</button>
       </div>
 
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="appSearch" placeholder="Поиск по архиву...">
-        <span class="search-shortcut">⌘K</span>
-      </div>
-
-      <nav class="sidebar-nav">
-        <button class="nav-link" data-tab="games" style="display: none;">
-          <span class="nav-icon">📖</span>
-          <span>Хронология</span>
-          <span class="nav-badge" id="gamesCount">0</span>
+      <nav class="sidebar-nav cb-rail-nav" aria-label="Разделы ClueBook">
+        <button class="nav-link" data-tab="search" aria-label="Поиск">
+          <span class="nav-icon">🔍</span><span class="nav-label">Поиск</span>
         </button>
-
-        <button class="nav-link" data-tab="transcripts" style="display: none;">
-          <span class="nav-icon">📜</span>
-          <span>Транскрибации</span>
-          <span class="nav-badge" id="transcriptsCount">0</span>
+        <button class="nav-link active" data-tab="notes" aria-label="Заметки">
+          <span class="nav-icon">📝</span><span class="nav-label">Заметки</span>
+          <span class="nav-badge" id="notesCount">0</span>
         </button>
-
-        <button class="nav-link" data-tab="quotes" style="display: none;">
-          <span class="nav-icon">💬</span>
-          <span>Цитатник</span>
-          <span class="nav-badge" id="quotesCount">0</span>
+        <button class="nav-link" data-tab="characters" aria-label="Персонажи">
+          <span class="nav-icon">🎭</span><span class="nav-label">Персонажи</span>
+          <span class="nav-badge" id="charsCount">0</span>
         </button>
-
-        <button class="nav-link" data-tab="all-notes">
-          <span class="nav-icon">📌</span>
-          <span>Заметки на полях</span>
-          <span class="nav-badge" id="allNotesCount">0</span>
+        <button class="nav-link" data-tab="locations" aria-label="Локации">
+          <span class="nav-icon">🗺️</span><span class="nav-label">Локации</span>
+          <span class="nav-badge" id="locationsCount">0</span>
         </button>
-
-
-        <button class="nav-link active" data-tab="handouts">
-          <span class="nav-icon">📑</span>
-          <span>Материалы</span>
-          <span class="nav-badge" id="handoutsCount">35</span>
+        <button class="nav-link" data-tab="quests" aria-label="Задачи">
+          <span class="nav-icon">📜</span><span class="nav-label">Задачи</span>
+          <span class="nav-badge" id="questsCount">0</span>
         </button>
-
-        <button class="nav-link" data-tab="board">
-          <span class="nav-icon">🕸️</span>
-          <span>Доска связей</span>
-          <span class="nav-badge" id="boardCount">0</span>
+        <button class="nav-link" data-tab="timeline" aria-label="Хронология">
+          <span class="nav-icon">⏳</span><span class="nav-label">Хронология</span>
+          <span class="nav-badge" id="timelineCount">0</span>
         </button>
-
-        <button class="nav-link" data-tab="gallery">
-          <span class="nav-icon">🖼️</span>
-          <span>Галерея</span>
+        <button class="nav-link" data-tab="gallery" aria-label="Галерея">
+          <span class="nav-icon">📸</span><span class="nav-label">Галерея</span>
           <span class="nav-badge" id="galleryCount">0</span>
         </button>
-
-        <button class="nav-link" data-tab="dice" id="navDice">
-          <span class="nav-icon">🎲</span>
-          <span>Кубики SWADE</span>
-          <span class="nav-badge" style="background: rgba(212, 175, 55, 0.25); color: var(--gold-accent); border: 1px solid rgba(212, 175, 55, 0.4);">D4-D12</span>
+        <button class="nav-link" data-tab="docs" id="navDocs" aria-label="Документы" style="display:none;">
+          <span class="nav-icon">🎒</span><span class="nav-label">Документы</span>
+          <span class="nav-badge" id="docsCount">0</span>
         </button>
-
-
-        <button class="nav-link" data-tab="player-notes" style="display: none;">
-          <span class="nav-icon">📝</span>
-          <span>Дневник ОС</span>
-          <span class="nav-badge" id="feedbacksCount">0</span>
+        <button class="nav-link" data-tab="board" aria-label="Доска">
+          <span class="nav-icon">🕸️</span><span class="nav-label">Доска</span>
+          <span class="nav-badge" id="boardCount">0</span>
         </button>
-
-        <button class="nav-link" data-tab="npc-os" id="navNpcOs" style="display: none;">
-          <span class="nav-icon" id="npcOsIcon">🔒</span>
-          <span>ОС NPC</span>
-          <span class="nav-badge" id="npcOsBadge" style="background: rgba(193, 18, 31, 0.4); color: #f4ece1; border: 1px solid rgba(212, 175, 55, 0.4);">LOCK</span>
-        </button>
-
-        <button class="nav-link" data-tab="characters">
-          <span class="nav-icon">👤</span>
-          <span>Персонажи</span>
-          <span class="nav-badge" id="charsCount">28</span>
-        </button>
-
-        <a class="nav-link" href="editor.html" target="_blank" rel="noopener" id="navEditor" title="Открыть редактор ClueBook (требуется запущенный server.js)">
-          <span class="nav-icon">✏️</span>
-          <span>Редактор</span>
-          <span class="nav-badge" style="background: rgba(123, 97, 255, 0.25); color: #cfc4ff; border: 1px solid rgba(123, 97, 255, 0.45);">EDIT</span>
-        </a>
       </nav>
 
-      <div class="sidebar-bottom">
-        <div class="theme-switcher">
-          <button class="theme-btn active" data-theme="dark">Тёмная</button>
-          <button class="theme-btn" data-theme="midnight">Midnight</button>
-          <button class="theme-btn" data-theme="light">Светлая</button>
-        </div>
+      <div class="sidebar-bottom cb-rail-bottom">
+        <button class="nav-link" data-tab="all-notes" aria-label="Заметки на полях">
+          <span class="nav-icon">📌</span><span class="nav-label">Заметки на полях</span>
+          <span class="nav-badge" id="allNotesCount">0</span>
+        </button>
       </div>
     </aside>
 
@@ -4315,8 +4573,8 @@ html, body {
       <section class="view-panel" id="view-all-notes">
         <div class="view-header">
           <div class="view-title-group">
-            <h2>📌 Заметки и обсуждения кампании</h2>
-            <p>Живой поток стикеров, комментариев на полях и заметок игроков и зрителей</p>
+            <h2>Заметки на полях</h2>
+            <p>Комментарии и выделения игроков и мастера</p>
           </div>
 
           <div class="quotes-filter-container">
@@ -4336,32 +4594,40 @@ html, body {
       </section>
 
 
-      <!-- TAB: HANDOUTS & MATERIALS (УЛИКИ И МАТЕРИАЛЫ) -->
+      <!-- CATEGORY VIEW: Заметки / Локации / Задачи / Хронология / Документы -->
       <section class="view-panel active" id="view-handouts">
-        <div class="view-header">
+        <div class="view-header cb-view-header">
           <div class="view-title-group">
-            <h2>Архив материалов</h2>
-            <p>Заметки, локации, задания и хронология кампании</p>
+            <h2 id="categoryTitle">Заметки</h2>
+            <p id="categoryDesc">Записи, улики, наблюдения и слухи кампании</p>
           </div>
+          <div class="cb-view-count" id="categoryCount">0</div>
+        </div>
+        <div class="universal-grid" id="handoutsGrid"></div>
+      </section>
 
-          <div class="segmented-control" id="handoutCategoryControls">
-            <button class="segment-btn active" data-category="all">Все материалы (35)</button>
-            <button class="segment-btn" data-category="Заметки">🗒️ Заметки</button>
-            <button class="segment-btn" data-category="Локации">📍 Локации</button>
-            <button class="segment-btn" data-category="Задания">📜 Задания</button>
-            <button class="segment-btn" data-category="Хронология">🕰️ Хронология</button>
-            <button class="segment-btn" data-category="Документы">📦 Документы</button>
+      <!-- SEARCH TAB -->
+      <section class="view-panel" id="view-search">
+        <div class="view-header cb-view-header">
+          <div class="view-title-group">
+            <h2>Поиск</h2>
+            <p>Поиск по заметкам, персонажам, локациям, задачам, хронологии, галерее и документам</p>
           </div>
         </div>
-
-        <div class="universal-grid" id="handoutsGrid"></div>
+        <div class="cb-search-panel">
+          <div class="cb-search-input-wrap">
+            <span>🔍</span>
+            <input id="cbGlobalSearchInput" type="text" placeholder="Поиск по всем записям..." autocomplete="off">
+          </div>
+          <div id="cbSearchResults"></div>
+        </div>
       </section>
 
       <!-- TAB: CLUEBOOK BOARD -->
       <section class="view-panel" id="view-board">
         <div class="view-header cb-board-header">
           <div class="view-title-group">
-            <h2>Доска связей</h2>
+            <h2>Доска</h2>
             <p>Карта улик, персонажей и локаций кампании · перетаскивайте мышью, масштабируйте колесом, клик открывает карточку</p>
           </div>
           <div class="cb-board-tools">
@@ -4439,8 +4705,8 @@ html, body {
       <section class="view-panel" id="view-characters">
         <div class="view-header">
           <div class="view-title-group">
-            <h2>Персонажи и NPC</h2>
-            <p>Досье, заметки и связи неигровых персонажей кампании</p>
+            <h2>Персонажи</h2>
+            <p>NPC, их заметки, локации и связи</p>
           </div>
         </div>
 
@@ -4468,117 +4734,6 @@ html, body {
         </div>
 
         <div class="characters-grid" id="charactersGrid"></div>
-      </section>
-
-      <!-- 6. TAB: SWADE DICE ROLLER -->
-      <section class="view-panel" id="view-dice">
-        <div class="view-header">
-          <div class="view-title-group">
-            <h2>Бросок кубиков (SWADE)</h2>
-            <p>Кубик характеристики + Дикий кубик d6 со взрывами (Aces) по правилам Savage Worlds</p>
-          </div>
-        </div>
-
-        <div class="dice-roller-container">
-          <!-- Левая панель: настройки и выбор кубиков -->
-          <div class="dice-control-card">
-            
-            <!-- Секция: Выбор кубика характеристики -->
-            <div id="diceTraitSection">
-              <label class="dice-section-label">1. Выберите кубик характеристики:</label>
-              <div class="dice-selector-grid">
-                <button type="button" class="die-btn" data-die="4">
-                  <span class="die-poly">▲</span>
-                  <span class="die-name">d4</span>
-                  <span class="die-sub">d4</span>
-                </button>
-                <button type="button" class="die-btn" data-die="6">
-                  <span class="die-poly">■</span>
-                  <span class="die-name">d6</span>
-                  <span class="die-sub">d6</span>
-                </button>
-                <button type="button" class="die-btn active" data-die="8">
-                  <span class="die-poly">◆</span>
-                  <span class="die-name">d8</span>
-                  <span class="die-sub">d8</span>
-                </button>
-                <button type="button" class="die-btn" data-die="10">
-                  <span class="die-poly">⬟</span>
-                  <span class="die-name">d10</span>
-                  <span class="die-sub">d10</span>
-                </button>
-                <button type="button" class="die-btn" data-die="12">
-                  <span class="die-poly">⬢</span>
-                  <span class="die-name">d12</span>
-                  <span class="die-sub">d12</span>
-                </button>
-              </div>
-
-              <div class="dice-toggle-card">
-                <label class="dice-toggle-label">
-                  <input type="checkbox" id="diceWildCardToggle" checked>
-                  <span class="dice-toggle-custom"></span>
-                  <div class="dice-toggle-text">
-                    <strong>Дикий кубик (d6)</strong>
-                    <span>Бросать вместе с кубиком характеристики (берётся лучший результат)</span>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <!-- Модификатор броска -->
-            <div class="dice-option-block" style="margin-top: 1.25rem;">
-              <label class="dice-section-label">2. Модификатор броска:</label>
-              <div class="dice-chips-row" id="diceModChips">
-                <button type="button" class="dice-chip" data-mod="-4">-4</button>
-                <button type="button" class="dice-chip" data-mod="-2">-2</button>
-                <button type="button" class="dice-chip" data-mod="-1">-1</button>
-                <button type="button" class="dice-chip active" data-mod="0">0</button>
-                <button type="button" class="dice-chip" data-mod="1">+1</button>
-                <button type="button" class="dice-chip" data-mod="2">+2</button>
-                <button type="button" class="dice-chip" data-mod="4">+4</button>
-                <div class="dice-custom-input-wrap">
-                  <input type="number" id="diceModInput" class="dice-num-input" value="0" min="-30" max="30" title="Свой модификатор">
-                </div>
-              </div>
-            </div>
-
-            <!-- Кнопки действия -->
-            <div class="dice-actions-area">
-              <button type="button" class="dice-main-roll-btn" id="btnExecuteRoll">
-                <span class="dice-roll-icon">🎲</span>
-                <span class="dice-roll-text">БРОСИТЬ КУБИКИ</span>
-                <span class="dice-roll-subtext" id="diceFormulaHint">d8 + d6</span>
-              </button>
-              <button type="button" class="dice-benny-btn" id="btnExecuteBenny" style="display: none;">
-                <span>🪙 Перебросить за Фишку (Benny)</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Правая панель: результат броска -->
-          <div class="dice-display-card">
-            <div id="dicePlaceholder" class="dice-empty-placeholder">
-              <div class="dice-empty-poly">🎲</div>
-              <h3>Готов к броску</h3>
-              <p>Выберите кубик характеристики, укажите модификатор при необходимости и нажмите <strong>«Бросить кубики»</strong>.<br>Взрывы (Aces) при максимальных значениях суммируются автоматически.</p>
-            </div>
-
-            <!-- Карточка результата -->
-            <div id="diceActiveResult" class="dice-result-container" style="display: none;"></div>
-
-            <!-- История бросков сессии -->
-            <div class="dice-history-section">
-              <div class="dice-history-header">
-                <h4>📜 История бросков сессии</h4>
-                <button type="button" id="btnClearDiceHistory" class="btn-clear-history">Очистить</button>
-              </div>
-              <div class="dice-history-scroll" id="diceHistoryList">
-                <div class="history-empty-note">История пока пуста. Сделайте первый бросок!</div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- 7. UNIFIED SINGLE READER VIEW (DRY FOR ALL TYPES) -->
@@ -4817,7 +4972,7 @@ html, body {
   </aside>
 
   <script>
-window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бильдред","cluebookId":"YJvNzy7uiqRp8squ","name":"Торговец Бильдред","role":"Отношение: ЗОЛ","bio":"Большая наценка Любит деньги не готов ничего делать бесплатно","status":"Жив","faction":"Локация не указана","relations":"Паривампл","fullText":"### Торговец Бильдред\n- **Отношение:** ЗОЛ\n- **Статус:** Жив\n- **Связи:** Паривампл\n\nБольшая наценка Любит деньги не готов ничего делать бесплатно"},{"id":"священик-донавич","cluebookId":"WHTVZsoHHdJBcZ5Q","name":"Священик Донавич","role":"NPC","bio":"Солнечному богу\nСын проклят(нежить)","status":"Погиб","faction":"Локация не указана","relations":"Дору","fullText":"### Священик Донавич\n- **Статус:** Погиб\n- **Связи:** Дору\n\nСолнечному богу\nСын проклят(нежить)"},{"id":"дору","cluebookId":"UrsMUl1hoiKUKabh","name":"Дору","role":"NPC","bio":"Проклят после похода к страду остался один\n\nСвязанные записи: Сын Доновича прокляли","status":"Погиб","faction":"Локация не указана","relations":"Священик Донавич","fullText":"### Дору\n- **Статус:** Погиб\n- **Связи:** Священик Донавич\n\nПроклят после похода к страду остался один"},{"id":"исмарк","cluebookId":"EIGgh2XsoUZpXg9D","name":"Исмарк","role":"NPC","bio":"Бургамистр","status":"Жив","faction":"Локация не указана","relations":"Ирина, Коляныч","fullText":"### Исмарк\n- **Статус:** Жив\n- **Связи:** Ирина, Коляныч\n\nБургамистр"},{"id":"волшебник","cluebookId":"glruVJI27o6ndwIt","name":"Волшебник","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Поход на Страда (повторился нежитью), Волшебник пришёл","status":"Неизвестно","faction":"Локация не указана","relations":"","fullText":"### Волшебник\n- **Статус:** Неизвестно\n\nСведений пока нет."},{"id":"гертруда","cluebookId":"8XUBqfce2qsH1soY","name":"Гертруда","role":"NPC","bio":"пропавшая дочь Подросток\nКаштановые волосы\nярко голубые глаза\n\nСвязанные записи: Найти Гертруду","status":"Неизвестно","faction":"Боровия","relations":"Безумная Мэри","fullText":"### Гертруда\n- **Локация:** Боровия\n- **Статус:** Неизвестно\n- **Связи:** Безумная Мэри\n\nпропавшая дочь Подросток\nКаштановые волосы\nярко голубые глаза"},{"id":"безумная-мэри","cluebookId":"wiZ0phgcrxf5Usui","name":"Безумная Мэри","role":"NPC","bio":"Пропала дочь неделю назад\n\nСвязанные записи: Боровия","status":"Жив","faction":"Локация не указана","relations":"Гертруда, Фёдр","fullText":"### Безумная Мэри\n- **Статус:** Жив\n- **Связи:** Гертруда, Фёдр\n\nПропала дочь неделю назад"},{"id":"фёдр","cluebookId":"TsVLrbJuMsQh1QC8","name":"Фёдр","role":"NPC","bio":"Муж тиран уехал давно","status":"Неизвестно","faction":"Локация не указана","relations":"Безумная Мэри","fullText":"### Фёдр\n- **Статус:** Неизвестно\n- **Связи:** Безумная Мэри\n\nМуж тиран уехал давно"},{"id":"коляныч","cluebookId":"99KdJ4t5goYJcGoi","name":"Коляныч","role":"NPC","bio":"Бургамистр с ним беда\n\nСвязанные записи: Боровия, Умер Коляныч","status":"Погиб","faction":"Боровия","relations":"Ирина, Исмарк","fullText":"### Коляныч\n- **Локация:** Боровия\n- **Статус:** Погиб\n- **Связи:** Ирина, Исмарк\n\nБургамистр с ним беда"},{"id":"гюнтер-арасек","cluebookId":"gQWMleOCSzGDYBz1","name":"Гюнтер Арасек","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Склад Арасаки","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Гюнтер Арасек\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"эрнст-лорнар-слуга","cluebookId":"iGmGlLV56dgmwXaj","name":"Эрнст Лорнар слуга","role":"NPC","bio":"Сведений пока нет.","status":"Жив","faction":"Локация не указана","relations":"Мисс Фиона Вахтерхаус","fullText":"### Эрнст Лорнар слуга\n- **Статус:** Жив\n- **Связи:** Мисс Фиона Вахтерхаус\n\nСведений пока нет."},{"id":"халик","cluebookId":"bVeNiEeMync4s6Of","name":"Халик","role":"NPC","bio":"Дворецкий","status":"Жив","faction":"Локация не указана","relations":"Мисс Фиона Вахтерхаус","fullText":"### Халик\n- **Статус:** Жив\n- **Связи:** Мисс Фиона Вахтерхаус\n\nДворецкий"},{"id":"мистр-в-крутой-шляпе","cluebookId":"BmhkAHVg1EOEIij1","name":"Мистр в крутой Шляпе","role":"NPC","bio":"Такие только тут и продаются\n\nСвязанные записи: Валаки","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Мистр в крутой Шляпе\n- **Статус:** Жив\n\nТакие только тут и продаются"},{"id":"подкормленный-висельник","cluebookId":"1wCz3qwxfm2pn1hG","name":"Подкормленный Висельник","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Валаки","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Подкормленный Висельник\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"паривампл","cluebookId":"O3aiquRUuEGxHRYo","name":"Паривампл","role":"NPC","bio":"Мы его уби","status":"Погиб","faction":"Локация не указана","relations":"Торговец Бильдред","fullText":"### Паривампл\n- **Статус:** Погиб\n- **Связи:** Торговец Бильдред\n\nМы его уби"},{"id":"берсерк-степан","cluebookId":"9WMDuyniSr9C2EQa","name":"Берсерк Степан","role":"NPC","bio":"Сын Леса","status":"Погиб","faction":"Локация не указана","relations":"","fullText":"### Берсерк Степан\n- **Статус:** Погиб\n\nСын Леса"},{"id":"вегур","cluebookId":"2QvxDT1zrUA3up2u","name":"Вегур","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Сага","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Вегур\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"страд-фон-зарович-iii","cluebookId":"oH7bdGrMOYL6CHTL","name":"Страд Фон Зарович III","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Письмо Страда, Равенловт, Боровия","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Страд Фон Зарович III\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"виктор","cluebookId":"b5gBI4P6kP5jDG0e","name":"Виктор","role":"NPC","bio":"Торговец припасами спас нас из Дома смерти едет В Вистани\n\nСвязанные записи: Боровия, Рвания, Вистани, Аргин Восхольд","status":"Жив","faction":"Вистани","relations":"Эсмиральда","fullText":"### Виктор\n- **Локация:** Вистани\n- **Статус:** Жив\n- **Связи:** Эсмиральда\n\nТорговец припасами спас нас из Дома смерти едет В Вистани"},{"id":"эсмиральда","cluebookId":"0BR4vL0SpAkTwxKf","name":"Эсмиральда","role":"NPC","bio":"Обладает боевыми навыками защищает","status":"Жив","faction":"Вистани","relations":"Виктор","fullText":"### Эсмиральда\n- **Локация:** Вистани\n- **Статус:** Жив\n- **Связи:** Виктор\n\nОбладает боевыми навыками защищает"},{"id":"стражник-хелбой-айзек","cluebookId":"WLoGitGo8QvLniiT","name":"стражник(хелбой) Айзек","role":"NPC","bio":"пахнет исчадием от руки Левая Рука\nРука источает огонь договор с дьяволом\nПриёмный сын барона","status":"Жив","faction":"Локация не указана","relations":"Барон Варгас Волакович","fullText":"### стражник(хелбой) Айзек\n- **Статус:** Жив\n- **Связи:** Барон Варгас Волакович\n\nпахнет исчадием от руки Левая Рука\nРука источает огонь договор с дьяволом\nПриёмный сын барона"},{"id":"ирина","cluebookId":"sDaM7GUfeu7AdE8J","name":"Ирина","role":"NPC","bio":"Сестра\nПо слухам приманивает беды\nТуманная память(проклятие)\nТёмная фигура двери открывались возможно укушена вампиром месяц назад\n\nСвязанные записи: Помочь Ирине добраться до Валаки, Снять проклятие с Ирины","status":"Жив","faction":"Локация не указана","relations":"Коляныч, Исмарк, Барон Варгас Волакович, Джэк","fullText":"### Ирина\n- **Статус:** Жив\n- **Связи:** Коляныч, Исмарк, Барон Варгас Волакович, Джэк\n\nСестра\nПо слухам приманивает беды\nТуманная память(проклятие)\nТёмная фигура двери открывались возможно укушена вампиром месяц назад"},{"id":"джэк","cluebookId":"HUL1B1OAFNVQ1aq0","name":"Джэк","role":"Отношение: Агресивное","bio":"С группой ищет мужчину лет 30 (враньё)\nЛикантрпы\n\nСвязанные записи: Валаки","status":"Погиб","faction":"Валаки","relations":"Ирина","fullText":"### Джэк\n- **Локация:** Валаки\n- **Отношение:** Агресивное\n- **Статус:** Погиб\n- **Связи:** Ирина\n\nС группой ищет мужчину лет 30 (враньё)\nЛикантрпы"},{"id":"мисс-фиона-вахтерхаус","cluebookId":"QUjzGQBHHmw25KIu","name":"Мисс Фиона Вахтерхаус","role":"NPC","bio":"Вызвала нас Против\n\nСвязанные записи: Валаки, Помочь Леди Вархаус","status":"Жив","faction":"Локация не указана","relations":"Эрнст Лорнар слуга, Дочь Стелла, Барон Варгас Волакович, Халик","fullText":"### Мисс Фиона Вахтерхаус\n- **Статус:** Жив\n- **Связи:** Эрнст Лорнар слуга, Дочь Стелла, Барон Варгас Волакович, Халик\n\nВызвала нас Против"},{"id":"барон-варгас-волакович","cluebookId":"JBeZfLvkJB9QWlfA","name":"Барон Варгас Волакович","role":"Отношение: +","bio":"Бургамистр Валакии//\nУ него киса-нежить\nДеспот\n\nСвязанные записи: Валаки","status":"Жив","faction":"Локация не указана","relations":"Ирина, стражник(хелбой) Айзек, Виктор Сын барона, Мисс Фиона Вахтерхаус, Татьяна Служанка","fullText":"### Барон Варгас Волакович\n- **Отношение:** +\n- **Статус:** Жив\n- **Связи:** Ирина, стражник(хелбой) Айзек, Виктор Сын барона, Мисс Фиона Вахтерхаус, Татьяна Служанка\n\nБургамистр Валакии//\nУ него киса-нежить\nДеспот"},{"id":"виктор-сын-барона","cluebookId":"1sdanL4cjHj22UPW","name":"Виктор Сын барона","role":"NPC","bio":"Сведений пока нет.","status":"Жив","faction":"Локация не указана","relations":"Барон Варгас Волакович, Дочь Стелла","fullText":"### Виктор Сын барона\n- **Статус:** Жив\n- **Связи:** Барон Варгас Волакович, Дочь Стелла\n\nСведений пока нет."},{"id":"дочь-стелла","cluebookId":"3UrBKp2LwOt0uHmX","name":"Дочь Стелла","role":"NPC","bio":"Сошла с ума после помолвки с Виктором","status":"Жив","faction":"Локация не указана","relations":"Мисс Фиона Вахтерхаус, Виктор Сын барона","fullText":"### Дочь Стелла\n- **Статус:** Жив\n- **Связи:** Мисс Фиона Вахтерхаус, Виктор Сын барона\n\nСошла с ума после помолвки с Виктором"},{"id":"татьяна-служанка","cluebookId":"GnPky2zNHHmGV1YB","name":"Татьяна Служанка","role":"NPC","bio":"Сведений пока нет.","status":"Жив","faction":"Локация не указана","relations":"Барон Варгас Волакович","fullText":"### Татьяна Служанка\n- **Статус:** Жив\n- **Связи:** Барон Варгас Волакович\n\nСведений пока нет."}],"transcripts":[],"feedbacks":[],"npcFeedbacks":[],"quotes":[],"handouts":[{"id":"3TJkudhGfYRnoO2a","cluebookId":"3TJkudhGfYRnoO2a","num":1,"title":"Письмо Страда","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Письмо Страда","pagesCount":1,"pages":[{"id":"3TJkudhGfYRnoO2a-p1","name":"Заметка","html":"\u003cp>\u003ca class=\"cb-inline-link\" data-foundry-uuid=\"Item.XrvHNsTc4U1urqDe\" title=\"Письмо Страда\" role=\"link\" tabindex=\"0\">Письмо Страда\u003c/a>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III\u003c/a>\u003c/p>"}]},{"id":"CB2m58AbwAw3Vky5","cluebookId":"CB2m58AbwAw3Vky5","num":2,"title":"Дёрзт","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Элизабет Густав Розавальди Шипболту Слуги Страда Дети Умерли 150 лет назад (призраки) Родители ушли и сказали в подвале монстры Элизабет Густав Розав…","pagesCount":1,"pages":[{"id":"CB2m58AbwAw3Vky5-p1","name":"Заметка","html":"\u003cp>Элизабет Густав Розавальди Шипболту\u003c/p>\n\u003cp>Слуги Страда\u003c/p>\n\u003cp>Дети Умерли 150 лет назад (призраки)\u003c/p>\n\u003cp>Родители ушли и сказали в подвале монстры\u003c/p>\n\u003cp>Элизабет Густав Розавальди Шипболту\u003c/p>\n\u003cp>Слуги Страда\u003c/p>\n\u003cp>Дети Умерли 150 лет назад (призраки)\u003c/p>\n\u003cp>Родители ушли и сказали в подвале монстры\u003c/p>"}]},{"id":"jNa9rddmTI8JCuZD","cluebookId":"jNa9rddmTI8JCuZD","num":3,"title":"Медальён","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"С дамой в белом одеянии","pagesCount":1,"pages":[{"id":"jNa9rddmTI8JCuZD-p1","name":"Заметка","html":"\u003cp>С дамой в белом одеянии\u003c/p>"}]},{"id":"eR2BLBlMBACWivNA","cluebookId":"eR2BLBlMBACWivNA","num":4,"title":"Сонное печенье","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Магическое(очерование)","pagesCount":1,"pages":[{"id":"eR2BLBlMBACWivNA-p1","name":"Заметка","html":"\u003cp>Магическое(очерование)\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"bfPPaJ7IAvPcnVgs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Карги\">Карги\u003c/a>\u003c/p>"}]},{"id":"bfPPaJ7IAvPcnVgs","cluebookId":"bfPPaJ7IAvPcnVgs","num":5,"title":"Карги","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"повязаны с демонами 3","pagesCount":1,"pages":[{"id":"bfPPaJ7IAvPcnVgs-p1","name":"Заметка","html":"\u003cp>повязаны с демонами\u003cbr>3\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"RSgzSLTLGF6uxLzs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мельница\">Мельница\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"eR2BLBlMBACWivNA\" role=\"link\" tabindex=\"0\" title=\"Открыть: Сонное печенье\">Сонное печенье\u003c/a>\u003c/p>"}]},{"id":"ZMl3tNvfSdmm5HYs","cluebookId":"ZMl3tNvfSdmm5HYs","num":6,"title":"Кукла","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"она осталось у Мэри принадлежала Гертруды \"Нет веселья без Блинского\"","pagesCount":1,"pages":[{"id":"ZMl3tNvfSdmm5HYs-p1","name":"Заметка","html":"\u003cp>она осталось у Мэри принадлежала Гертруды\u003cbr>&quot;Нет веселья без Блинского&quot;\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"kZmWPbaYRIJgV9ui\" role=\"link\" tabindex=\"0\" title=\"Открыть: Найти Гертруду\">Найти Гертруду\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"huTfq6PqjX43xRAF\" role=\"link\" tabindex=\"0\" title=\"Открыть: Блиские\">Блиские\u003c/a>\u003c/p>"}]},{"id":"huTfq6PqjX43xRAF","cluebookId":"huTfq6PqjX43xRAF","num":7,"title":"Блиские","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"huTfq6PqjX43xRAF-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла\u003c/a>\u003c/p>"}]},{"id":"I4BxaobglpN0U202","cluebookId":"I4BxaobglpN0U202","num":8,"title":"Повозка Весёлый Шатёр Рики-Тави","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"I4BxaobglpN0U202-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"EwMfnS6s95h5nrj5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Склад Арасаки\">Склад Арасаки\u003c/a>\u003c/p>"}]},{"id":"K8ElTjQCRJogZ4qT","cluebookId":"K8ElTjQCRJogZ4qT","num":9,"title":"Сага","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Я написал предысторию в формате скандинавской саги (сам): Услышьте историю о подвигах ратных! Есть там печали и невзгоды, и радость житейская. Начну…","pagesCount":1,"pages":[{"id":"K8ElTjQCRJogZ4qT-p1","name":"Заметка","html":"\u003cp>Я написал предысторию в формате скандинавской саги (сам):\u003cbr>Услышьте историю о подвигах ратных!\u003cbr>Есть там печали и невзгоды, и радость житейская.\u003cbr>Начну я началом, закончу концом,\u003cbr>как положено истории славной.\u003c/p>\n\u003cp>В фьордах узорных произошла история эта:\u003cbr>повстречал рыцарь отважный деву прекрасную.\u003cbr>Из рода троллей была дева,\u003cbr>но, ночь отоспавши у ней в объятьях,\u003cbr>ушёл воин с лучами светила небесного,\u003cbr>оставив лишь плащ да щит обрамлённый.\u003c/p>\n\u003cp>От союза того малыш уродился,\u003cbr>что сей песни герой, наследник трона пещерного.\u003cbr>Много подвигов ему судьба уготовила.\u003c/p>\n\u003cp>Первая беда пришла от отца нового:\u003cbr>невзлюбил он сына старшего,\u003cbr>и невзлюбили его братья младшие.\u003cbr>Раз поспорил сын своевольный с родителем крупным,\u003cbr>да кинул тот полукровку в костровище  жалящее.\u003cbr>Ушёл отрок, щит родной захвативши,\u003cbr>огонь проклиная отныне.\u003c/p>\n\u003cp>Долго скитался изгой из обоих миров.\u003cbr>Пришёл в поселение людское —\u003cbr>не сразу приняли странника, монстром считали,\u003cbr>но убедил он народ в намереньях праведных,\u003cbr>принял люд его, как подобает разумному.\u003c/p>\n\u003cp>Однако понял герой, что не мил ему уют городской\u003cbr>и не каждый суть его готов принять,\u003cbr>и отправился он в набеги былинные\u003cbr>за славой долгожданной —\u003cbr>отца отыскать истинного и показать удаль Вапракову.\u003c/p>\n\u003cp>Странствовал долго герой по морю бурному,\u003cbr>много повидал городов,\u003cbr>но завела судьба его в земли невиданные,\u003cbr>в туман зачарованный.\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"2QvxDT1zrUA3up2u\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вегур\">Вегур\u003c/a>\u003c/p>"}]},{"id":"pTiPy9lJ8x9uYe83","cluebookId":"pTiPy9lJ8x9uYe83","num":10,"title":"Фон Заровичи","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"pTiPy9lJ8x9uYe83-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>"}]},{"id":"rHxVwMkSVVTEMXSq","cluebookId":"rHxVwMkSVVTEMXSq","num":11,"title":"Костыль","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"rHxVwMkSVVTEMXSq-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>"}]},{"id":"KDCpaJJylunTiHF1","cluebookId":"KDCpaJJylunTiHF1","num":12,"title":"Дюжина Бойцов","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Дюжина Бойцов 2слуг","pagesCount":1,"pages":[{"id":"KDCpaJJylunTiHF1-p1","name":"Заметка","html":"\u003cp>Дюжина Бойцов\u003cbr>2слуг\u003c/p>"}]},{"id":"8hHacKfanLTT4diT","cluebookId":"8hHacKfanLTT4diT","num":13,"title":"Вороньи Пляски","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"8hHacKfanLTT4diT-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>"}]},{"id":"4h8wvQ5nmXBEwoK3","cluebookId":"4h8wvQ5nmXBEwoK3","num":14,"title":"Догматы Славы","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Догматы клятвы славы побуждают паладина совершать героические подвиги, которые в один прекрасный день могут воплотиться в легенды. Действия превыше с…","pagesCount":1,"pages":[{"id":"4h8wvQ5nmXBEwoK3-p1","name":"Заметка","html":"\u003cp>Догматы клятвы славы побуждают паладина совершать героические подвиги, которые в один прекрасный день могут воплотиться в легенды.\u003c/p>\n\u003cp>Действия превыше слов. Стремитесь быть известными по своим славным делам, а не словам.\u003c/p>\n\u003cp>Испытания — это всего лишь испытания. Смело\u003c/p>"}]},{"id":"yGpql5D7aTdCQJec","cluebookId":"yGpql5D7aTdCQJec","num":15,"title":"Кровь и вина","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Кров и вины 3мм - Стакан Вина 30мм Кувшин Сидят Демоны","pagesCount":1,"pages":[{"id":"yGpql5D7aTdCQJec-p1","name":"Локация","html":"\u003cp>Кров и вины\u003cbr>3мм - Стакан Вина\u003cbr> 30мм Кувшин\u003cbr>Сидят Демоны\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия\u003c/a>\u003c/p>"}]},{"id":"yKjK0UikZSHvdK2a","cluebookId":"yKjK0UikZSHvdK2a","num":16,"title":"Рвания","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Деревня откуда ехал Виктор","pagesCount":1,"pages":[{"id":"yKjK0UikZSHvdK2a-p1","name":"Локация","html":"\u003cp>Деревня откуда ехал Виктор\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>\u003c/p>"}]},{"id":"TGACSebHGU8geeG5","cluebookId":"TGACSebHGU8geeG5","num":17,"title":"Равенловт","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Замок Рядом","pagesCount":1,"pages":[{"id":"TGACSebHGU8geeG5-p1","name":"Локация","html":"\u003cp>Замок Рядом\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"AO8qmlpsb98tjJjs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поход на Страда (повторился нежитью)\">Поход на Страда (повторился нежитью)\u003c/a>\u003c/p>"}]},{"id":"HUtZ42aP7CZFtikn","cluebookId":"HUtZ42aP7CZFtikn","num":18,"title":"Крэск","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Много священиков на другой части Боровии","pagesCount":1,"pages":[{"id":"HUtZ42aP7CZFtikn-p1","name":"Локация","html":"\u003cp>Много священиков на другой части Боровии\u003c/p>"}]},{"id":"wF9cYazGacVXcheI","cluebookId":"wF9cYazGacVXcheI","num":19,"title":"Боровия","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Древня не платить серебром","pagesCount":1,"pages":[{"id":"wF9cYazGacVXcheI-p1","name":"Локация","html":"\u003cp>\u003cstrong>Владелец:\u003c/strong> Исморк\u003c/p>\n\u003cp>Древня\u003cbr>не платить серебром\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"TGACSebHGU8geeG5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Равенловт\">Равенловт\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"yKjK0UikZSHvdK2a\" role=\"link\" tabindex=\"0\" title=\"Открыть: Рвания\">Рвания\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"99KdJ4t5goYJcGoi\" role=\"link\" tabindex=\"0\" title=\"Открыть: Коляныч\">Коляныч\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"yGpql5D7aTdCQJec\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кровь и вина\">Кровь и вина\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wiZ0phgcrxf5Usui\" role=\"link\" tabindex=\"0\" title=\"Открыть: Безумная Мэри\">Безумная Мэри\u003c/a>\u003c/p>"}]},{"id":"y9V0VwxbX0zM7sqD","cluebookId":"y9V0VwxbX0zM7sqD","num":20,"title":"Поселение полу эльфов","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Описание отсутствует.","pagesCount":1,"pages":[{"id":"y9V0VwxbX0zM7sqD-p1","name":"Локация","html":"\u003cp>\u003cem>Описание отсутствует.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"D1wKDvC5ZnBxPBBt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Аргин Восхольд\">Аргин Восхольд\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"D1wKDvC5ZnBxPBBt","cluebookId":"D1wKDvC5ZnBxPBBt","num":21,"title":"Аргин Восхольд","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Крепость с призраками","pagesCount":1,"pages":[{"id":"D1wKDvC5ZnBxPBBt-p1","name":"Локация","html":"\u003cp>Крепость с призраками\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"y9V0VwxbX0zM7sqD\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поселение полу эльфов\">Поселение полу эльфов\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"9vX5OZIpdIeJV8XQ","cluebookId":"9vX5OZIpdIeJV8XQ","num":22,"title":"Валаки","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Хорошо защищённый деревни дальше по дороге мимо шатра Праздник каждый день","pagesCount":1,"pages":[{"id":"9vX5OZIpdIeJV8XQ-p1","name":"Локация","html":"\u003cp>\u003cstrong>Владелец:\u003c/strong> Валкас\u003c/p>\n\u003cp>Хорошо защищённый деревни дальше по дороге мимо шатра\u003cbr>Праздник каждый день\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"KfSl8AmmweCnZrny\" role=\"link\" tabindex=\"0\" title=\"Открыть: Помочь Ирине добраться до Валаки\">Помочь Ирине добраться до Валаки\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"JBeZfLvkJB9QWlfA\" role=\"link\" tabindex=\"0\" title=\"Открыть: Барон Варгас Волакович\">Барон Варгас Волакович\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"BmhkAHVg1EOEIij1\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мистр в крутой Шляпе\">Мистр в крутой Шляпе\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"MvrYVNa2QTQ2XJuU\" role=\"link\" tabindex=\"0\" title=\"Открыть: Постоялый Двор Синяя Вода\">Постоялый Двор Синяя Вода\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"HUL1B1OAFNVQ1aq0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Джэк\">Джэк\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"y9V0VwxbX0zM7sqD\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поселение полу эльфов\">Поселение полу эльфов\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"D1wKDvC5ZnBxPBBt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Аргин Восхольд\">Аргин Восхольд\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"RSgzSLTLGF6uxLzs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мельница\">Мельница\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"EwMfnS6s95h5nrj5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Склад Арасаки\">Склад Арасаки\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"1wCz3qwxfm2pn1hG\" role=\"link\" tabindex=\"0\" title=\"Открыть: Подкормленный Висельник\">Подкормленный Висельник\u003c/a>\u003c/p>"}]},{"id":"MvrYVNa2QTQ2XJuU","cluebookId":"MvrYVNa2QTQ2XJuU","num":23,"title":"Постоялый Двор Синяя Вода","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"3,5 зм на двоих 3мм вино","pagesCount":1,"pages":[{"id":"MvrYVNa2QTQ2XJuU-p1","name":"Локация","html":"\u003cp>3,5 зм на двоих\u003cbr>3мм вино\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"EwMfnS6s95h5nrj5","cluebookId":"EwMfnS6s95h5nrj5","num":24,"title":"Склад Арасаки","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"У восточных ворот цены х5","pagesCount":1,"pages":[{"id":"EwMfnS6s95h5nrj5-p1","name":"Локация","html":"\u003cp>У восточных  ворот цены х5\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"I4BxaobglpN0U202\" role=\"link\" tabindex=\"0\" title=\"Открыть: Повозка Весёлый Шатёр Рики-Тави\">Повозка Весёлый Шатёр Рики-Тави\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"gQWMleOCSzGDYBz1\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гюнтер Арасек\">Гюнтер Арасек\u003c/a>\u003c/p>"}]},{"id":"zp67s1WXkL0EZkV0","cluebookId":"zp67s1WXkL0EZkV0","num":25,"title":"Вистани","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Народ постоянных странствий и деревня 2 часа торгует зелье от тумана","pagesCount":1,"pages":[{"id":"zp67s1WXkL0EZkV0-p1","name":"Локация","html":"\u003cp>Народ постоянных странствий и деревня 2 часа торгует зелье от тумана\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"jMQnnHKez5J6GpSS\" role=\"link\" tabindex=\"0\" title=\"Открыть: Съездить В Вистани\">Съездить В Вистани\u003c/a>\u003c/p>"}]},{"id":"RSgzSLTLGF6uxLzs","cluebookId":"RSgzSLTLGF6uxLzs","num":26,"title":"Мельница","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Там обитают злобные бабки очень проклятая штука","pagesCount":1,"pages":[{"id":"RSgzSLTLGF6uxLzs-p1","name":"Локация","html":"\u003cp>Там обитают злобные бабки очень проклятая штука\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"bfPPaJ7IAvPcnVgs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Карги\">Карги\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"kZmWPbaYRIJgV9ui","cluebookId":"kZmWPbaYRIJgV9ui","num":27,"title":"Найти Гертруду","category":"Задания","categoryLabel":"Задания","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Активно] Найти Гертруду","pagesCount":1,"pages":[{"id":"kZmWPbaYRIJgV9ui-p1","name":"Задание","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Активно\u003c/p>\n\u003cp>Найти Гертруду\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"8XUBqfce2qsH1soY\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гертруда\">Гертруда\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла\u003c/a>\u003c/p>"}]},{"id":"KfSl8AmmweCnZrny","cluebookId":"KfSl8AmmweCnZrny","num":28,"title":"Помочь Ирине добраться до Валаки","category":"Задания","categoryLabel":"Задания","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Выполнено] Помочь Ирине добраться до Валаки","pagesCount":1,"pages":[{"id":"KfSl8AmmweCnZrny-p1","name":"Задание","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Выполнено\u003c/p>\n\u003cp>Помочь Ирине добраться до Валаки\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"QNJqmsgjXqyOGPzV","cluebookId":"QNJqmsgjXqyOGPzV","num":29,"title":"Снять проклятие с Ирины","category":"Задания","categoryLabel":"Задания","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Выполнено] Снять проклятие с Ирины","pagesCount":1,"pages":[{"id":"QNJqmsgjXqyOGPzV-p1","name":"Задание","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Выполнено\u003c/p>\n\u003cp>Снять проклятие с Ирины\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина\u003c/a>\u003c/p>"}]},{"id":"jMQnnHKez5J6GpSS","cluebookId":"jMQnnHKez5J6GpSS","num":30,"title":"Съездить В Вистани","category":"Задания","categoryLabel":"Задания","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Активно] Съездить В Вистани","pagesCount":1,"pages":[{"id":"jMQnnHKez5J6GpSS-p1","name":"Задание","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Активно\u003c/p>\n\u003cp>Съездить В Вистани\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"zp67s1WXkL0EZkV0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вистани\">Вистани\u003c/a>\u003c/p>"}]},{"id":"Vcwkv0TaLltCZjL0","cluebookId":"Vcwkv0TaLltCZjL0","num":31,"title":"Помочь Леди Вархаус","category":"Задания","categoryLabel":"Задания","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Выполнено] Помочь Леди Вархаус Решить свергнуть бургамистра","pagesCount":1,"pages":[{"id":"Vcwkv0TaLltCZjL0-p1","name":"Задание","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Выполнено\u003c/p>\n\u003cp>Помочь Леди Вархаус\u003cbr>Решить свергнуть бургамистра\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус\u003c/a>\u003c/p>"}]},{"id":"AO8qmlpsb98tjJjs","cluebookId":"AO8qmlpsb98tjJjs","num":32,"title":"Поход на Страда (повторился нежитью)","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Поход на Страда (повторился нежитью)","pagesCount":1,"pages":[{"id":"AO8qmlpsb98tjJjs-p1","name":"Событие","html":"\u003cp>Поход на Страда (повторился нежитью)\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"TGACSebHGU8geeG5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Равенловт\">Равенловт\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"glruVJI27o6ndwIt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Волшебник\">Волшебник\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"jHuz3XP9xmkhu60O\" role=\"link\" tabindex=\"0\" title=\"Открыть: Сын Доновича прокляли\">Сын Доновича прокляли\u003c/a>\u003c/p>"}]},{"id":"Phu61z2MYJ4biUxN","cluebookId":"Phu61z2MYJ4biUxN","num":33,"title":"Волшебник пришёл","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Волшебник пришёл","pagesCount":1,"pages":[{"id":"Phu61z2MYJ4biUxN-p1","name":"Событие","html":"\u003cp>Волшебник пришёл\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"glruVJI27o6ndwIt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Волшебник\">Волшебник\u003c/a>\u003c/p>"}]},{"id":"jHuz3XP9xmkhu60O","cluebookId":"jHuz3XP9xmkhu60O","num":34,"title":"Сын Доновича прокляли","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Сын Доновича прокляли","pagesCount":1,"pages":[{"id":"jHuz3XP9xmkhu60O-p1","name":"Событие","html":"\u003cp>Сын Доновича прокляли\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"UrsMUl1hoiKUKabh\" role=\"link\" tabindex=\"0\" title=\"Открыть: Дору\">Дору\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"AO8qmlpsb98tjJjs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поход на Страда (повторился нежитью)\">Поход на Страда (повторился нежитью)\u003c/a>\u003c/p>"}]},{"id":"KSr1w4R7Q68zJiXS","cluebookId":"KSr1w4R7Q68zJiXS","num":35,"title":"Умер Коляныч","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Умер Коляныч","pagesCount":1,"pages":[{"id":"KSr1w4R7Q68zJiXS-p1","name":"Событие","html":"\u003cp>Умер Коляныч\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"99KdJ4t5goYJcGoi\" role=\"link\" tabindex=\"0\" title=\"Открыть: Коляныч\">Коляныч\u003c/a>\u003c/p>"}]}],"cluebook":{"entries":[{"id":"CB2m58AbwAw3Vky5","tab":"notes","color":"red","onBoard":true,"boardX":-678,"boardY":345,"text":"Элизабет Густав Розавальди Шипболту\n\nСлуги Страда\n\nДети Умерли 150 лет назад (призраки)\n\nРодители ушли и сказали в подвале монстры\n\nЭлизабет Густав Розавальди Шипболту\n\nСлуги Страда\n\nДети Умерли 150 лет назад (призраки)\n\nРодители ушли и сказали в подвале монстры","sort":3,"textColor":"dark","tags":[],"name":"Дёрзт","sceneUuid":"","folderId":"","pinned":false},{"id":"3TJkudhGfYRnoO2a","tab":"notes","color":"brown","onBoard":true,"boardX":350,"boardY":228,"text":"\n@UUID[Item.XrvHNsTc4U1urqDe]{Письмо Страда}","sort":1,"folderId":"","textColor":"dark","tags":[],"name":"Письмо Страда","sceneUuid":""},{"id":"pTiPy9lJ8x9uYe83","tab":"notes","color":"yellow","onBoard":false,"boardX":390,"boardY":-32,"text":"","sort":1797104846293,"textColor":"dark","tags":[],"name":"Фон Заровичи","folderId":""},{"id":"K8ElTjQCRJogZ4qT","tab":"notes","color":"yellow","onBoard":true,"boardX":2498,"boardY":2377,"text":"Я написал предысторию в формате скандинавской саги (сам):\nУслышьте историю о подвигах ратных!\nЕсть там печали и невзгоды, и радость житейская.\nНачну я началом, закончу концом,\nкак положено истории славной.\n\nВ фьордах узорных произошла история эта:\nповстречал рыцарь отважный деву прекрасную.\nИз рода троллей была дева,\nно, ночь отоспавши у ней в объятьях,\nушёл воин с лучами светила небесного,\nоставив лишь плащ да щит обрамлённый.\n\nОт союза того малыш уродился,\nчто сей песни герой, наследник трона пещерного.\nМного подвигов ему судьба уготовила.\n\nПервая беда пришла от отца нового:\nневзлюбил он сына старшего,\nи невзлюбили его братья младшие.\nРаз поспорил сын своевольный с родителем крупным,\nда кинул тот полукровку в костровище  жалящее.\nУшёл отрок, щит родной захвативши,\nогонь проклиная отныне.\n\nДолго скитался изгой из обоих миров.\nПришёл в поселение людское —\nне сразу приняли странника, монстром считали,\nно убедил он народ в намереньях праведных,\nпринял люд его, как подобает разумному.\n\nОднако понял герой, что не мил ему уют городской\nи не каждый суть его готов принять,\nи отправился он в набеги былинные\nза славой долгожданной —\nотца отыскать истинного и показать удаль Вапракову.\n\nСтранствовал долго герой по морю бурному,\nмного повидал городов,\nно завела судьба его в земли невиданные,\nв туман зачарованный.","sort":1797090146465,"folderId":"","textColor":"dark","tags":[],"name":"Сага"},{"id":"jNa9rddmTI8JCuZD","tab":"notes","color":"pink","onBoard":true,"boardX":-572,"boardY":1558,"text":"С дамой в белом одеянии","sort":4,"textColor":"dark","tags":[],"name":"Медальён","folderId":""},{"id":"ZMl3tNvfSdmm5HYs","tab":"notes","color":"yellow","onBoard":true,"boardX":2549,"boardY":27,"text":"она осталось у Мэри принадлежала Гертруды\n\"Нет веселья без Блинского\"","sort":7,"textColor":"dark","tags":[],"name":"Кукла","folderId":""},{"id":"huTfq6PqjX43xRAF","tab":"notes","color":"yellow","onBoard":true,"boardX":2990,"boardY":5,"text":"","sort":8,"textColor":"dark","tags":[],"name":"Блиские","folderId":""},{"id":"bfPPaJ7IAvPcnVgs","tab":"notes","color":"red","onBoard":true,"boardX":-2008,"boardY":1356,"text":"повязаны с демонами\n3","sort":6,"textColor":"dark","tags":[],"name":"Карги","folderId":""},{"id":"eR2BLBlMBACWivNA","tab":"notes","color":"yellow","onBoard":true,"boardX":-2296,"boardY":1582,"text":"Магическое(очерование)","sort":5,"textColor":"dark","tags":[],"name":"Сонное печенье","folderId":""},{"id":"uPCMjZxQeSrszwAF","tab":"notes","color":"yellow","onBoard":false,"boardX":-1287,"boardY":1266,"text":"","sort":9,"folderId":"","tags":[]},{"id":"3ZRuXcGzwryMZttT","tab":"notes","color":"yellow","onBoard":false,"boardX":160,"boardY":2277,"text":"","sort":1795287338415,"textColor":"dark","tags":[],"name":""},{"id":"rHxVwMkSVVTEMXSq","tab":"notes","color":"yellow","onBoard":true,"boardX":1258,"boardY":-1189,"text":"","sort":1797696688180,"textColor":"dark","tags":[],"name":"Костыль","boardW":181,"boardH":44},{"id":"I4BxaobglpN0U202","tab":"notes","color":"yellow","onBoard":true,"boardX":-1178,"boardY":2668,"text":"","sort":1796487729261,"textColor":"dark","tags":[],"name":"Повозка Весёлый Шатёр Рики-Тави"},{"id":"4h8wvQ5nmXBEwoK3","tab":"notes","color":"yellow","onBoard":true,"boardX":2012,"boardY":2550,"text":"Догматы клятвы славы побуждают паладина совершать героические подвиги, которые в один прекрасный день могут воплотиться в легенды. \n\nДействия превыше слов. Стремитесь быть известными по своим славным делам, а не словам.\n\nИспытания — это всего лишь испытания. Смело ","sort":9999,"textColor":"dark","tags":[],"name":"Догматы Славы"},{"id":"KDCpaJJylunTiHF1","tab":"notes","color":"yellow","onBoard":true,"boardX":19,"boardY":4660,"text":"Дюжина Бойцов\n2слуг","sort":1797702834163,"textColor":"dark","tags":[],"name":""},{"id":"8hHacKfanLTT4diT","tab":"notes","color":"yellow","onBoard":true,"boardX":5,"boardY":4472,"text":"","sort":1797702838341,"textColor":"dark","tags":[],"name":"Вороньи Пляски"},{"id":"31aaCJqfl0BaaLvp","tab":"gallery","color":"purple","onBoard":true,"boardX":-66,"boardY":-108,"name":"Письмо Страда","img":"icons/sundries/documents/document-sealed-red-tan.webp","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797104838261,"folderId":"","textColor":"dark","tags":[],"rotation":-3.9,"boardW":296,"boardH":357,"pinned":false},{"id":"QsqOQwJF9Beri2CK","tab":"gallery","color":"red","onBoard":true,"boardX":-496,"boardY":-236,"name":"Портрет Семейство Дёрст","img":"worlds/nu-chyo-pogna/cluebook-gallery/9d81db1587f4f8731d192a3e2980d319.jpg","caption":"","frameStyle":"polaroid","cropMode":"cover","cropPosition":"center","text":"","sort":1794677039754,"textColor":"light","tags":[],"folderId":"","rotation":2.5},{"id":"ArUZODmYLQ5aEMPc","tab":"gallery","color":"teal","onBoard":true,"boardX":298,"boardY":594,"name":"Равенловт и Боровия","img":"123/%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%8F.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1793439418834,"textColor":"dark","tags":[],"rotation":3.8},{"id":"dKtrH7Txz8kqopWg","tab":"gallery","color":"teal","onBoard":true,"boardX":2164,"boardY":492,"name":"Исморк","img":"123/tumblr_7ee6cea577d7f044e29c4c07cec52f0c_a82c6cab_540.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794669235537,"textColor":"dark","tags":[],"rotation":3.5,"boardW":262,"boardH":429},{"id":"n33fnLTrk85S66zw","tab":"gallery","color":"teal","onBoard":true,"boardX":-388,"boardY":3009,"name":"Ирина","img":"123/f9552be216b80d27c4a85da8355ba4a4.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797698607824,"textColor":"dark","tags":[],"rotation":-2.2,"boardW":124,"boardH":245},{"id":"SU2AyzVtmW95G2Su","tab":"gallery","color":"teal","onBoard":true,"boardX":-1391,"boardY":321,"name":"Священик Донавич","img":"123/%D0%94%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%D1%87%D0%B12.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794671539414,"textColor":"dark","tags":[],"rotation":3.8},{"id":"7tGbnNsLKjyvw68R","tab":"gallery","color":"teal","onBoard":true,"boardX":-2015,"boardY":500,"name":"Дору","img":"123/%D0%94%D0%BE%D1%80%D1%83%20%D1%87%D0%B1.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794672860905,"rotation":-3.2,"textColor":"dark","tags":[],"boardW":335,"boardH":323},{"id":"OJvC9xk1RCvcTIYK","tab":"gallery","color":"teal","onBoard":true,"boardX":2508,"boardY":-826,"name":"","img":"123/%D0%91%D0%B5%D0%B7%D1%83%D0%BC%D0%BD%D0%B0%D1%8F%20%D0%9C%D1%8D%D1%80%D0%B8.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794071852039,"rotation":3.5,"textColor":"dark","tags":[]},{"id":"cREJR0rKqFy9YFRZ","tab":"gallery","color":"teal","onBoard":true,"boardX":629,"boardY":2566,"name":"","img":"123/%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE.png","caption":"","frameStyle":"frameless","cropMode":"contain","cropPosition":"center","text":"","sort":1796488722218,"textColor":"dark","tags":[],"boardW":496,"boardH":367,"rotation":-2.6,"pinned":false},{"id":"Fev763NgMmO40FuJ","tab":"gallery","color":"teal","onBoard":true,"boardX":-768,"boardY":-1871,"name":"","img":"123/15c980688097991300f0d780e88b1acb.jpg","caption":"","frameStyle":"frameless","cropMode":"contain","cropPosition":"center","text":"","sort":1795289692467,"textColor":"dark","tags":[],"boardW":1978,"boardH":1058,"pinned":true},{"id":"Gvk2cwX1fvI9RV9e","tab":"gallery","color":"teal","onBoard":true,"boardX":-2948,"boardY":3599,"name":"Хэлбой","img":"123/%D0%A5%D1%8D%D0%BB%D0%B1%D0%BE%D0%B9.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797698051302,"rotation":2.4,"textColor":"dark","tags":[],"boardW":368,"boardH":383},{"id":"hNXAyEPyAgtFC3JG","tab":"gallery","color":"teal","onBoard":true,"boardX":769,"boardY":-443,"name":"","img":"123/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-12-12%20194413.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797093940954,"rotation":3.4,"textColor":"dark","tags":[],"boardW":635,"boardH":356},{"id":"b5gBI4P6kP5jDG0e","tab":"npc","sourceTab":"npc","color":"green","onBoard":true,"isHidden":false,"sort":1797697186500,"name":"Виктор","location":"Вистани","attitude":"","note":"Торговец припасами спас нас из Дома смерти едет В Вистани","boardX":-572,"boardY":969,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"oH7bdGrMOYL6CHTL","tab":"npc","color":"red","onBoard":true,"boardX":82,"boardY":-437,"name":"Страд Фон Зарович III","location":"","attitude":"","note":"","sort":1797104853731,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"99KdJ4t5goYJcGoi","tab":"npc","color":"green","onBoard":true,"boardX":1164,"boardY":1035,"name":"Коляныч","location":"Боровия","attitude":"","note":"Бургамистр с ним беда","sort":1795284953688,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true,"pinned":false},{"id":"YJvNzy7uiqRp8squ","tab":"npc","color":"red","onBoard":true,"boardX":367,"boardY":1927,"name":"Торговец Бильдред","location":"","attitude":"ЗОЛ","note":"Большая наценка Любит деньги не готов ничего делать бесплатно","sort":1792866122460,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"sDaM7GUfeu7AdE8J","tab":"npc","color":"green","onBoard":true,"boardX":-447,"boardY":3786,"name":"Ирина","location":"","attitude":"","note":"Сестра\nПо слухам приманивает беды\nТуманная память(проклятие)\nТёмная фигура двери открывались возможно укушена вампиром месяц назад\n","sort":1797698613631,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"EIGgh2XsoUZpXg9D","tab":"npc","sourceTab":"npc","color":"green","onBoard":true,"isHidden":false,"sort":1793467124718,"name":"Исмарк","location":"","attitude":"","note":"Бургамистр","boardX":1981,"boardY":1038,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false,"actorUuid":""},{"id":"WHTVZsoHHdJBcZ5Q","tab":"npc","color":"yellow","onBoard":true,"boardX":-1408,"boardY":808,"name":"Священик Донавич","location":"","attitude":"","note":"Солнечному богу\nСын проклят(нежить)","sort":1792867279134,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"glruVJI27o6ndwIt","tab":"npc","color":"yellow","onBoard":true,"boardX":1597,"boardY":-69,"name":"Волшебник","location":"","attitude":"","note":"","sort":1794070030996,"textColor":"dark","tags":[],"lifeStatus":"unknown","isDead":false},{"id":"UrsMUl1hoiKUKabh","tab":"npc","color":"green","onBoard":true,"boardX":-1769,"boardY":867,"name":"Дору","location":"","attitude":"","note":"Проклят после похода к страду остался один","sort":1792867279134,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"JBeZfLvkJB9QWlfA","tab":"npc","color":"green","onBoard":true,"boardX":-2218,"boardY":3917,"name":"Барон Варгас Волакович","location":"","attitude":"+","note":"Бургамистр Валакии//\nУ него киса-нежить\nДеспот","sort":1797699126324,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"BmhkAHVg1EOEIij1","tab":"npc","color":"green","onBoard":true,"boardX":-1827,"boardY":3150,"name":"Мистр в крутой Шляпе","location":"","attitude":"","note":"Такие только тут и продаются","sort":1796488997956,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"8XUBqfce2qsH1soY","tab":"npc","color":"green","onBoard":true,"boardX":2208,"boardY":-84,"name":"Гертруда","location":"Боровия","attitude":"","note":"пропавшая дочь Подросток\nКаштановые волосы\nярко голубые глаза","sort":1794070936357,"textColor":"dark","tags":[],"lifeStatus":"unknown","isDead":false},{"id":"wiZ0phgcrxf5Usui","tab":"npc","color":"green","onBoard":true,"boardX":2364,"boardY":-327,"name":"Безумная Мэри","location":"","attitude":"","note":"Пропала дочь неделю назад","sort":1794070936357,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"TsVLrbJuMsQh1QC8","tab":"npc","color":"green","onBoard":true,"boardX":2677,"boardY":-217,"name":"Фёдр","location":"","attitude":"","note":"Муж тиран уехал давно","sort":1794070936357,"textColor":"dark","tags":[],"lifeStatus":"unknown","isDead":false},{"id":"HUL1B1OAFNVQ1aq0","tab":"npc","color":"green","onBoard":true,"boardX":-78,"boardY":3717,"name":"Джэк","location":"Валаки","attitude":"Агресивное","note":"С группой ищет мужчину лет 30 (враньё)\nЛикантрпы","sort":1797698616918,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"gQWMleOCSzGDYBz1","tab":"npc","color":"green","onBoard":true,"boardX":-1433,"boardY":2427,"name":"Гюнтер Арасек","location":"","attitude":"","note":"","sort":1796487738124,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"WLoGitGo8QvLniiT","tab":"npc","color":"red","onBoard":true,"boardX":-2912,"boardY":4055,"name":"стражник(хелбой)  Айзек","location":"","attitude":"","note":"пахнет исчадием от руки Левая Рука\nРука источает огонь договор с дьяволом\nПриёмный сын барона","sort":1797698010354,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"QUjzGQBHHmw25KIu","tab":"npc","color":"green","onBoard":true,"boardX":-450,"boardY":4237,"name":"Мисс Фиона Вахтерхаус","location":"","attitude":"","note":"Вызвала нас Против","sort":1797699123982,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"iGmGlLV56dgmwXaj","tab":"npc","color":"green","onBoard":true,"boardX":-353,"boardY":4633,"name":"Эрнст Лорнар слуга","location":"","attitude":"","note":"","sort":1796488693614,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"1sdanL4cjHj22UPW","tab":"npc","color":"yellow","onBoard":true,"boardX":-1702,"boardY":4454,"name":"Виктор Сын барона","location":"","attitude":"","note":"","sort":1797700962295,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"3UrBKp2LwOt0uHmX","tab":"npc","color":"green","onBoard":true,"boardX":-957,"boardY":4416,"name":"Дочь  Стелла","location":"","attitude":"","note":"Сошла с ума после помолвки с Виктором","sort":1797705952785,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"bVeNiEeMync4s6Of","tab":"npc","color":"green","onBoard":true,"boardX":-306,"boardY":4464,"name":"Халик","location":"","attitude":"","note":"Дворецкий","sort":1796488693614,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"1wCz3qwxfm2pn1hG","tab":"npc","color":"green","onBoard":true,"boardX":-1468,"boardY":3580,"name":"Подкормленный Висельник","location":"","attitude":"","note":"","sort":1796489045201,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"O3aiquRUuEGxHRYo","tab":"npc","color":"green","onBoard":true,"boardX":-73,"boardY":1893,"name":"Паривампл","location":"","attitude":"","note":"Мы его уби","sort":1796489271888,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"9WMDuyniSr9C2EQa","tab":"npc","color":"green","onBoard":true,"boardX":-922,"boardY":1878,"name":"Берсерк Степан","location":"","attitude":"","note":"Сын Леса","sort":1797088142902,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"2QvxDT1zrUA3up2u","tab":"npc","color":"green","onBoard":true,"boardX":2139,"boardY":2216,"name":"Вегур","location":"","attitude":"","note":"","sort":1797090141297,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"3FYxltNk0B6IJnYV","tab":"npc","color":"green","onBoard":false,"boardX":-3,"boardY":-1985,"name":"","location":"","attitude":"","note":"","sort":9999,"tags":[]},{"id":"0BR4vL0SpAkTwxKf","tab":"npc","color":"green","onBoard":true,"boardX":-184,"boardY":723,"name":"Эсмиральда","location":"Вистани","attitude":"","note":"Обладает боевыми навыками защищает","sort":1797697189380,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"GnPky2zNHHmGV1YB","tab":"npc","color":"green","onBoard":true,"boardX":-2228,"boardY":4319,"name":"Татьяна Служанка","location":"","attitude":"","note":"","sort":9999,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"A7FV4Nw6XIrsR3p4","tab":"labels","color":"#ffffff","onBoard":false,"boardX":-1202,"boardY":487,"name":"","fontSize":28,"fontFamily":"caveat","bgStyle":"glass","textColor":"#ffffff","sort":1792854821967,"tags":[]},{"id":"JuFjNCBmhSLsoWAZ","tab":"labels","color":"#ffffff","onBoard":false,"boardX":994,"boardY":319,"name":"","fontSize":28,"fontFamily":"caveat","bgStyle":"glass","textColor":"#ffffff","sort":9999,"tags":[]},{"id":"R9VRtSimGfCZ3PWO","tab":"labels","color":"#ffffff","onBoard":true,"boardX":-964,"boardY":1337,"name":"Деревни","fontSize":72,"fontFamily":"caveat","bgStyle":"glass","textColor":"#ffffff","sort":1794678316226,"tags":[]},{"id":"SoTR0qTP0v6Ydb3Z","tab":"pins","color":"#ff5252","onBoard":false,"boardX":-1178,"boardY":385,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"MOhdx1xn6W3d5uOu","tab":"pins","color":"#ff5252","onBoard":false,"boardX":494,"boardY":-27,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"joRWtGfizvnXdkbC","tab":"pins","color":"#ff5252","onBoard":false,"boardX":-705,"boardY":200,"name":"","note":"Семья Дёрзт","icon":"fa-map-pin","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"zWTOg0QY9e2LqRY1","tab":"pins","color":"#ff5252","onBoard":false,"boardX":150,"boardY":546,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","pinned":false,"tags":[]},{"id":"tpjA45a3cYafwIjx","tab":"pins","color":"#ff5252","onBoard":false,"boardX":717,"boardY":2356,"name":"Валаки","note":"","icon":"fa-map-pin","bgStyle":"transparent","sort":1793461653353,"tags":[]},{"id":"yS78kxqfa9DylQSq","tab":"pins","color":"#ff5252","onBoard":false,"boardX":-567,"boardY":1349,"name":"Деревни","note":"","icon":"fa-map-marker-alt","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"jwD7ydW7zoHfU7Hu","tab":"pins","color":"#ff5252","onBoard":false,"boardX":492,"boardY":2517,"name":"кук","note":"","icon":"fa-map-pin","bgStyle":"transparent","sort":1795286844714,"tags":[],"pinned":false},{"id":"Y6CFFLYhVwQlxead","tab":"pins","color":"#4b25e4","onBoard":true,"boardX":685,"boardY":-1234,"name":"Боровия","note":"[[qnmention:wF9cYazGacVXcheI:Боровия]] ","icon":"fa-heart","bgStyle":"transparent","sort":1797696946199,"tags":[]},{"id":"G9gOVkLiUv03pqyP","tab":"pins","color":"#f31212","onBoard":true,"boardX":208,"boardY":-1425,"name":"Костедробилка","note":"[[qnmention:RSgzSLTLGF6uxLzs:Мельница]] ","icon":"fa-skull","bgStyle":"transparent","sort":1797696914242,"tags":[]},{"id":"OwEpxvcVpfO6jrHv","tab":"pins","color":"#ff5252","onBoard":true,"boardX":1352,"boardY":-1196,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"NFU0wx0qVwOtV7kk","tab":"pins","color":"#1915ef","onBoard":true,"boardX":467,"boardY":-1245,"name":"Вистани","note":"[[qnmention:zp67s1WXkL0EZkV0:Вистани]] ","icon":"fa-heart","bgStyle":"transparent","sort":1797696926392,"tags":[]},{"id":"sMdqs4K50YYdIVjx","tab":"pins","color":"#faf200","onBoard":true,"boardX":493,"boardY":-1141,"name":"Висельный прекрёсток","note":"","icon":"fa-map-pin","bgStyle":"transparent","sort":1797696950468,"tags":[]},{"id":"dACK8bAVGrqKCZwd","tab":"pins","color":"#526eff","onBoard":true,"boardX":79,"boardY":-1546,"name":"Валаки","note":"[[qnmention:9vX5OZIpdIeJV8XQ:Валаки]] ","icon":"fa-shield-alt","bgStyle":"transparent","sort":1797697381628,"tags":[]},{"id":"Tc2U2Zuy8gUOVeGz","tab":"pins","color":"#f50000","onBoard":true,"boardX":564,"boardY":-1382,"name":"Равенловт","note":"[[qnmention:TGACSebHGU8geeG5:Равенловт]] ","icon":"fa-skull","bgStyle":"transparent","sort":1797698321248,"tags":[]},{"id":"wF9cYazGacVXcheI","tab":"locations","sourceTab":"locations","color":"red","onBoard":true,"isHidden":false,"sort":1794070637335,"name":"Боровия","note":"Древня \nне платить серебром","folderId":"","boardX":325,"boardY":1062,"textColor":"dark","tags":[],"subtitle":"","owner":"Исморк"},{"id":"TGACSebHGU8geeG5","tab":"locations","sourceTab":"locations","color":"brown","onBoard":true,"isHidden":false,"sort":1793439538284,"name":"Равенловт","note":"Замок Рядом","boardX":1166,"boardY":207,"textColor":"dark","tags":[],"subtitle":"","owner":""},{"id":"zp67s1WXkL0EZkV0","tab":"locations","sourceTab":"locations","color":"yellow","onBoard":true,"isHidden":false,"sort":1797696652347,"name":"Вистани","note":"Народ постоянных странствий и деревня 2 часа торгует зелье от тумана","boardX":-860,"boardY":1172,"textColor":"dark","tags":[],"subtitle":"","owner":""},{"id":"yKjK0UikZSHvdK2a","tab":"locations","color":"blue","onBoard":true,"boardX":-336,"boardY":1343,"name":"Рвания","subtitle":"","sceneUuid":"","owner":"","note":"Деревня откуда ехал Виктор","sort":1793439437028,"textColor":"dark","tags":[]},{"id":"yGpql5D7aTdCQJec","tab":"locations","color":"red","onBoard":true,"boardX":761,"boardY":1588,"name":"Кровь и вина","subtitle":"","sceneUuid":"","owner":"","note":"Кров и вины\n3мм - Стакан Вина\n 30мм Кувшин\nСидят Демоны\n","sort":1792873175846,"textColor":"dark","tags":[]},{"id":"9vX5OZIpdIeJV8XQ","tab":"locations","color":"blue","onBoard":true,"boardX":-1939,"boardY":2823,"name":"Валаки","subtitle":"","sceneUuid":"","owner":"Валкас","note":"Хорошо защищённый деревни дальше по дороге мимо шатра \nПраздник каждый день","sort":1796487729261,"textColor":"dark","tags":[]},{"id":"HUtZ42aP7CZFtikn","tab":"locations","color":"blue","onBoard":true,"boardX":-1435,"boardY":1396,"name":"Крэск","subtitle":"","sceneUuid":"","owner":"","note":"Много священиков на другой части Боровии","sort":1794069144930,"textColor":"dark","tags":[]},{"id":"MvrYVNa2QTQ2XJuU","tab":"locations","color":"blue","onBoard":true,"boardX":-2317,"boardY":3175,"name":"Постоялый Двор Синяя Вода","subtitle":"","sceneUuid":"","owner":"","note":"3,5 зм на двоих\n3мм вино","sort":1796487729261,"textColor":"dark","tags":[]},{"id":"D1wKDvC5ZnBxPBBt","tab":"locations","color":"blue","onBoard":true,"boardX":-1395,"boardY":1061,"name":"Аргин Восхольд","subtitle":"","sceneUuid":"","owner":"","note":"Крепость с призраками","sort":1795285803736,"textColor":"dark","tags":[]},{"id":"4WhYDnmSQJqcIhb1","tab":"locations","color":"blue","onBoard":false,"boardX":712,"boardY":1023,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1794070573053,"tags":[]},{"id":"RSgzSLTLGF6uxLzs","tab":"locations","color":"red","onBoard":true,"boardX":-1642,"boardY":1582,"name":"Мельница","subtitle":"","sceneUuid":"","owner":"","note":"Там обитают злобные бабки очень проклятая штука","sort":9999,"textColor":"dark","tags":[]},{"id":"y9V0VwxbX0zM7sqD","tab":"locations","color":"blue","onBoard":true,"boardX":-1288,"boardY":1213,"name":"Поселение полу эльфов","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1794683248546,"textColor":"dark","tags":[]},{"id":"EwMfnS6s95h5nrj5","tab":"locations","color":"blue","onBoard":true,"boardX":-1438,"boardY":2817,"name":"Склад Арасаки","subtitle":"","sceneUuid":"","owner":"","note":"У восточных  ворот цены х5","sort":1796487729261,"textColor":"dark","tags":[]},{"id":"ScyvDEaLLcfLXLAe","tab":"locations","color":"blue","onBoard":false,"boardX":1126,"boardY":-1400,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1795290173418,"tags":[]},{"id":"Z7SkXT9fR3XRFwlQ","tab":"locations","color":"blue","onBoard":false,"boardX":1072,"boardY":-1061,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1797696682824,"tags":[]},{"id":"ggMmfJIQT6vigBEf","tab":"locations","color":"blue","onBoard":false,"boardX":-62,"boardY":-1967,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1797696801710,"tags":[]},{"id":"pHCSbtUDw5rE4ojD","tab":"locations","color":"blue","onBoard":false,"boardX":1436,"boardY":-1430,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1797698219704,"tags":[]},{"id":"jHuz3XP9xmkhu60O","tab":"timeline","color":"red","onBoard":true,"boardX":-1800,"boardY":-453,"time":"","event":"Сын Доновича прокляли","sort":1792867654617,"textColor":"dark","tags":[],"startTimestamp":338256000,"endTimestamp":null,"folderId":""},{"id":"KSr1w4R7Q68zJiXS","tab":"timeline","color":"red","onBoard":true,"boardX":1135,"boardY":814,"time":"","event":"Умер Коляныч","sort":1794683288108,"tags":[],"startTimestamp":340934580,"endTimestamp":null,"folderId":""},{"id":"Phu61z2MYJ4biUxN","tab":"timeline","color":"red","onBoard":true,"boardX":1756,"boardY":-217,"time":"","event":"Волшебник пришёл","sort":1795284950102,"textColor":"dark","tags":[],"startTimestamp":337824000,"endTimestamp":null,"folderId":""},{"id":"AO8qmlpsb98tjJjs","tab":"timeline","color":"red","onBoard":true,"boardX":1491,"boardY":-719,"time":"","event":"Поход на Страда (повторился нежитью)","sort":1797093932202,"textColor":"dark","tags":[],"startTimestamp":-31218912000,"endTimestamp":null,"folderId":""},{"id":"KfSl8AmmweCnZrny","tab":"quests","sourceTab":"quests","color":"yellow","onBoard":true,"isHidden":false,"sort":1796487749323,"status":"completed","text":"Помочь Ирине добраться до Валаки","boardX":-927,"boardY":2893,"pinned":false,"tags":[]},{"id":"kZmWPbaYRIJgV9ui","tab":"quests","color":"purple","onBoard":true,"boardX":2134,"boardY":115,"text":"Найти Гертруду","status":"active","deadline":"","sort":1794070936357,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null},{"id":"QNJqmsgjXqyOGPzV","tab":"quests","color":"purple","onBoard":true,"boardX":-337,"boardY":3263,"text":"Снять проклятие с Ирины","status":"completed","deadline":"","sort":1796497127529,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null},{"id":"Vcwkv0TaLltCZjL0","tab":"quests","color":"purple","onBoard":true,"boardX":-753,"boardY":4628,"text":"Помочь Леди Вархаус\nРешить свергнуть бургамистра","status":"completed","deadline":"","sort":1797702576832,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null},{"id":"jMQnnHKez5J6GpSS","tab":"quests","color":"purple","onBoard":true,"boardX":-958,"boardY":862,"text":"Съездить В Вистани","status":"active","deadline":"","sort":1797697107756,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null}],"links":[{"source":"3TJkudhGfYRnoO2a","target":"31aaCJqfl0BaaLvp","label":"","style":"solid","color":"#ffd6d6"},{"source":"wF9cYazGacVXcheI","target":"b5gBI4P6kP5jDG0e","label":"","style":"solid","color":""},{"source":"TGACSebHGU8geeG5","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"31aaCJqfl0BaaLvp","target":"QsqOQwJF9Beri2CK","label":"","style":"solid","color":""},{"source":"ArUZODmYLQ5aEMPc","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"ArUZODmYLQ5aEMPc","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"wF9cYazGacVXcheI","target":"yKjK0UikZSHvdK2a","label":"","style":"solid","color":""},{"source":"b5gBI4P6kP5jDG0e","target":"yKjK0UikZSHvdK2a","label":"","style":"solid","color":""},{"source":"b5gBI4P6kP5jDG0e","target":"zp67s1WXkL0EZkV0","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"yGpql5D7aTdCQJec","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"KfSl8AmmweCnZrny","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"EIGgh2XsoUZpXg9D","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"dKtrH7Txz8kqopWg","target":"EIGgh2XsoUZpXg9D","label":"","style":"solid","color":""},{"source":"n33fnLTrk85S66zw","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"oH7bdGrMOYL6CHTL","target":"3TJkudhGfYRnoO2a","label":"","style":"solid","color":""},{"source":"oH7bdGrMOYL6CHTL","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"oH7bdGrMOYL6CHTL","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"WHTVZsoHHdJBcZ5Q","target":"SU2AyzVtmW95G2Su","label":"","style":"solid","color":""},{"source":"SU2AyzVtmW95G2Su","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"UrsMUl1hoiKUKabh","target":"SU2AyzVtmW95G2Su","label":"","style":"solid","color":""},{"source":"jHuz3XP9xmkhu60O","target":"UrsMUl1hoiKUKabh","label":"","style":"solid","color":""},{"source":"AO8qmlpsb98tjJjs","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"AO8qmlpsb98tjJjs","target":"glruVJI27o6ndwIt","label":"","style":"solid","color":""},{"source":"glruVJI27o6ndwIt","target":"Phu61z2MYJ4biUxN","label":"","style":"solid","color":""},{"source":"AO8qmlpsb98tjJjs","target":"jHuz3XP9xmkhu60O","label":"","style":"solid","color":""},{"source":"7tGbnNsLKjyvw68R","target":"UrsMUl1hoiKUKabh","label":"","style":"solid","color":""},{"source":"CB2m58AbwAw3Vky5","target":"QsqOQwJF9Beri2CK","label":"","style":"solid","color":""},{"source":"KfSl8AmmweCnZrny","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"zp67s1WXkL0EZkV0","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"HUtZ42aP7CZFtikn","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"yKjK0UikZSHvdK2a","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"KSr1w4R7Q68zJiXS","label":"","style":"solid","color":""},{"source":"JBeZfLvkJB9QWlfA","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"BmhkAHVg1EOEIij1","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"MvrYVNa2QTQ2XJuU","label":"","style":"solid","color":""},{"source":"JBeZfLvkJB9QWlfA","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"EIGgh2XsoUZpXg9D","label":"","style":"solid","color":""},{"source":"b5gBI4P6kP5jDG0e","target":"D1wKDvC5ZnBxPBBt","label":"","style":"solid","color":""},{"source":"WHTVZsoHHdJBcZ5Q","target":"UrsMUl1hoiKUKabh","label":"","style":"solid","color":""},{"source":"wF9cYazGacVXcheI","target":"wiZ0phgcrxf5Usui","label":"","style":"solid","color":""},{"source":"wiZ0phgcrxf5Usui","target":"8XUBqfce2qsH1soY","label":"","style":"solid","color":""},{"source":"8XUBqfce2qsH1soY","target":"kZmWPbaYRIJgV9ui","label":"","style":"solid","color":""},{"source":"kZmWPbaYRIJgV9ui","target":"ZMl3tNvfSdmm5HYs","label":"","style":"solid","color":""},{"source":"wiZ0phgcrxf5Usui","target":"TsVLrbJuMsQh1QC8","label":"","style":"solid","color":""},{"source":"ZMl3tNvfSdmm5HYs","target":"huTfq6PqjX43xRAF","label":"","style":"solid","color":""},{"source":"wiZ0phgcrxf5Usui","target":"OJvC9xk1RCvcTIYK","label":"","style":"solid","color":""},{"source":"bfPPaJ7IAvPcnVgs","target":"RSgzSLTLGF6uxLzs","label":"","style":"solid","color":""},{"source":"eR2BLBlMBACWivNA","target":"bfPPaJ7IAvPcnVgs","label":"","style":"solid","color":""},{"source":"HUL1B1OAFNVQ1aq0","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"D1wKDvC5ZnBxPBBt","target":"y9V0VwxbX0zM7sqD","label":"","style":"solid","color":""},{"source":"y9V0VwxbX0zM7sqD","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"D1wKDvC5ZnBxPBBt","label":"","style":"solid","color":""},{"source":"RSgzSLTLGF6uxLzs","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"cREJR0rKqFy9YFRZ","label":"","style":"solid","color":""},{"source":"cREJR0rKqFy9YFRZ","target":"n33fnLTrk85S66zw","label":"","style":"solid","color":""},{"source":"QNJqmsgjXqyOGPzV","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"EwMfnS6s95h5nrj5","label":"","style":"solid","color":""},{"source":"I4BxaobglpN0U202","target":"EwMfnS6s95h5nrj5","label":"","style":"solid","color":""},{"source":"EwMfnS6s95h5nrj5","target":"gQWMleOCSzGDYBz1","label":"","style":"solid","color":""},{"source":"Gvk2cwX1fvI9RV9e","target":"WLoGitGo8QvLniiT","label":"","style":"solid","color":""},{"source":"WLoGitGo8QvLniiT","target":"JBeZfLvkJB9QWlfA","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"iGmGlLV56dgmwXaj","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"QUjzGQBHHmw25KIu","target":"Vcwkv0TaLltCZjL0","label":"","style":"solid","color":""},{"source":"1sdanL4cjHj22UPW","target":"JBeZfLvkJB9QWlfA","label":"","style":"solid","color":""},{"source":"3UrBKp2LwOt0uHmX","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"3UrBKp2LwOt0uHmX","target":"1sdanL4cjHj22UPW","label":"","style":"solid","color":""},{"source":"QUjzGQBHHmw25KIu","target":"JBeZfLvkJB9QWlfA","label":"","style":"solid","color":""},{"source":"bVeNiEeMync4s6Of","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"1wCz3qwxfm2pn1hG","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"O3aiquRUuEGxHRYo","target":"YJvNzy7uiqRp8squ","label":"","style":"solid","color":""},{"source":"HUL1B1OAFNVQ1aq0","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"K8ElTjQCRJogZ4qT","target":"2QvxDT1zrUA3up2u","label":"","style":"solid","color":""},{"source":"hNXAyEPyAgtFC3JG","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"zp67s1WXkL0EZkV0","target":"jMQnnHKez5J6GpSS","label":"","style":"solid","color":""},{"source":"0BR4vL0SpAkTwxKf","target":"b5gBI4P6kP5jDG0e","label":"","style":"solid","color":""},{"source":"JBeZfLvkJB9QWlfA","target":"GnPky2zNHHmGV1YB","label":"","style":"solid","color":""}],"folders":[],"tags":[],"foundryDocs":[]}};
+window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бильдред","cluebookId":"YJvNzy7uiqRp8squ","name":"Торговец Бильдред","role":"Отношение: ЗОЛ","bio":"Большая наценка Любит деньги не готов ничего делать бесплатно","status":"Жив","faction":"Локация не указана","relations":"Паривампл","fullText":"### Торговец Бильдред\n- **Отношение:** ЗОЛ\n- **Статус:** Жив\n- **Связи:** Паривампл\n\nБольшая наценка Любит деньги не готов ничего делать бесплатно"},{"id":"священик-донавич","cluebookId":"WHTVZsoHHdJBcZ5Q","name":"Священик Донавич","role":"NPC","bio":"Солнечному богу\nСын проклят(нежить)","status":"Погиб","faction":"Локация не указана","relations":"Дору","fullText":"### Священик Донавич\n- **Статус:** Погиб\n- **Связи:** Дору\n\nСолнечному богу\nСын проклят(нежить)"},{"id":"дору","cluebookId":"UrsMUl1hoiKUKabh","name":"Дору","role":"NPC","bio":"Проклят после похода к страду остался один\n\nСвязанные записи: Сын Доновича прокляли","status":"Погиб","faction":"Локация не указана","relations":"Священик Донавич","fullText":"### Дору\n- **Статус:** Погиб\n- **Связи:** Священик Донавич\n\nПроклят после похода к страду остался один"},{"id":"исмарк","cluebookId":"EIGgh2XsoUZpXg9D","name":"Исмарк","role":"NPC","bio":"Бургамистр","status":"Жив","faction":"Локация не указана","relations":"Ирина, Коляныч","fullText":"### Исмарк\n- **Статус:** Жив\n- **Связи:** Ирина, Коляныч\n\nБургамистр"},{"id":"волшебник","cluebookId":"glruVJI27o6ndwIt","name":"Волшебник","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Поход на Страда (повторился нежитью), Волшебник пришёл","status":"Неизвестно","faction":"Локация не указана","relations":"","fullText":"### Волшебник\n- **Статус:** Неизвестно\n\nСведений пока нет."},{"id":"гертруда","cluebookId":"8XUBqfce2qsH1soY","name":"Гертруда","role":"NPC","bio":"пропавшая дочь Подросток\nКаштановые волосы\nярко голубые глаза\n\nСвязанные записи: Найти Гертруду","status":"Неизвестно","faction":"Боровия","relations":"Безумная Мэри","fullText":"### Гертруда\n- **Локация:** Боровия\n- **Статус:** Неизвестно\n- **Связи:** Безумная Мэри\n\nпропавшая дочь Подросток\nКаштановые волосы\nярко голубые глаза"},{"id":"безумная-мэри","cluebookId":"wiZ0phgcrxf5Usui","name":"Безумная Мэри","role":"NPC","bio":"Пропала дочь неделю назад\n\nСвязанные записи: Боровия","status":"Жив","faction":"Локация не указана","relations":"Гертруда, Фёдр","fullText":"### Безумная Мэри\n- **Статус:** Жив\n- **Связи:** Гертруда, Фёдр\n\nПропала дочь неделю назад"},{"id":"фёдр","cluebookId":"TsVLrbJuMsQh1QC8","name":"Фёдр","role":"NPC","bio":"Муж тиран уехал давно","status":"Неизвестно","faction":"Локация не указана","relations":"Безумная Мэри","fullText":"### Фёдр\n- **Статус:** Неизвестно\n- **Связи:** Безумная Мэри\n\nМуж тиран уехал давно"},{"id":"коляныч","cluebookId":"99KdJ4t5goYJcGoi","name":"Коляныч","role":"NPC","bio":"Бургамистр с ним беда\n\nСвязанные записи: Боровия, Умер Коляныч","status":"Погиб","faction":"Боровия","relations":"Ирина, Исмарк","fullText":"### Коляныч\n- **Локация:** Боровия\n- **Статус:** Погиб\n- **Связи:** Ирина, Исмарк\n\nБургамистр с ним беда"},{"id":"гюнтер-арасек","cluebookId":"gQWMleOCSzGDYBz1","name":"Гюнтер Арасек","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Склад Арасаки","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Гюнтер Арасек\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"эрнст-лорнар-слуга","cluebookId":"iGmGlLV56dgmwXaj","name":"Эрнст Лорнар слуга","role":"NPC","bio":"Сведений пока нет.","status":"Жив","faction":"Локация не указана","relations":"Мисс Фиона Вахтерхаус","fullText":"### Эрнст Лорнар слуга\n- **Статус:** Жив\n- **Связи:** Мисс Фиона Вахтерхаус\n\nСведений пока нет."},{"id":"халик","cluebookId":"bVeNiEeMync4s6Of","name":"Халик","role":"NPC","bio":"Дворецкий","status":"Жив","faction":"Локация не указана","relations":"Мисс Фиона Вахтерхаус","fullText":"### Халик\n- **Статус:** Жив\n- **Связи:** Мисс Фиона Вахтерхаус\n\nДворецкий"},{"id":"мистр-в-крутой-шляпе","cluebookId":"BmhkAHVg1EOEIij1","name":"Мистр в крутой Шляпе","role":"NPC","bio":"Такие только тут и продаются\n\nСвязанные записи: Валаки","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Мистр в крутой Шляпе\n- **Статус:** Жив\n\nТакие только тут и продаются"},{"id":"подкормленный-висельник","cluebookId":"1wCz3qwxfm2pn1hG","name":"Подкормленный Висельник","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Валаки","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Подкормленный Висельник\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"паривампл","cluebookId":"O3aiquRUuEGxHRYo","name":"Паривампл","role":"NPC","bio":"Мы его уби","status":"Погиб","faction":"Локация не указана","relations":"Торговец Бильдред","fullText":"### Паривампл\n- **Статус:** Погиб\n- **Связи:** Торговец Бильдред\n\nМы его уби"},{"id":"берсерк-степан","cluebookId":"9WMDuyniSr9C2EQa","name":"Берсерк Степан","role":"NPC","bio":"Сын Леса","status":"Погиб","faction":"Локация не указана","relations":"","fullText":"### Берсерк Степан\n- **Статус:** Погиб\n\nСын Леса"},{"id":"вегур","cluebookId":"2QvxDT1zrUA3up2u","name":"Вегур","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Сага","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Вегур\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"страд-фон-зарович-iii","cluebookId":"oH7bdGrMOYL6CHTL","name":"Страд Фон Зарович III","role":"NPC","bio":"Сведений пока нет.\n\nСвязанные записи: Письмо Страда, Равенловт, Боровия","status":"Жив","faction":"Локация не указана","relations":"","fullText":"### Страд Фон Зарович III\n- **Статус:** Жив\n\nСведений пока нет."},{"id":"виктор","cluebookId":"b5gBI4P6kP5jDG0e","name":"Виктор","role":"NPC","bio":"Торговец припасами спас нас из Дома смерти едет В Вистани\n\nСвязанные записи: Боровия, Рвания, Вистани, Аргин Восхольд","status":"Жив","faction":"Вистани","relations":"Эсмиральда","fullText":"### Виктор\n- **Локация:** Вистани\n- **Статус:** Жив\n- **Связи:** Эсмиральда\n\nТорговец припасами спас нас из Дома смерти едет В Вистани"},{"id":"эсмиральда","cluebookId":"0BR4vL0SpAkTwxKf","name":"Эсмиральда","role":"NPC","bio":"Обладает боевыми навыками защищает","status":"Жив","faction":"Вистани","relations":"Виктор","fullText":"### Эсмиральда\n- **Локация:** Вистани\n- **Статус:** Жив\n- **Связи:** Виктор\n\nОбладает боевыми навыками защищает"},{"id":"стражник-хелбой-айзек","cluebookId":"WLoGitGo8QvLniiT","name":"стражник(хелбой) Айзек","role":"NPC","bio":"пахнет исчадием от руки Левая Рука\nРука источает огонь договор с дьяволом\nПриёмный сын барона","status":"Жив","faction":"Локация не указана","relations":"Барон Варгас Волакович","fullText":"### стражник(хелбой) Айзек\n- **Статус:** Жив\n- **Связи:** Барон Варгас Волакович\n\nпахнет исчадием от руки Левая Рука\nРука источает огонь договор с дьяволом\nПриёмный сын барона"},{"id":"ирина","cluebookId":"sDaM7GUfeu7AdE8J","name":"Ирина","role":"NPC","bio":"Сестра\nПо слухам приманивает беды\nТуманная память(проклятие)\nТёмная фигура двери открывались возможно укушена вампиром месяц назад\n\nСвязанные записи: Помочь Ирине добраться до Валаки, Снять проклятие с Ирины","status":"Жив","faction":"Локация не указана","relations":"Коляныч, Исмарк, Барон Варгас Волакович, Джэк","fullText":"### Ирина\n- **Статус:** Жив\n- **Связи:** Коляныч, Исмарк, Барон Варгас Волакович, Джэк\n\nСестра\nПо слухам приманивает беды\nТуманная память(проклятие)\nТёмная фигура двери открывались возможно укушена вампиром месяц назад"},{"id":"джэк","cluebookId":"HUL1B1OAFNVQ1aq0","name":"Джэк","role":"Отношение: Агресивное","bio":"С группой ищет мужчину лет 30 (враньё)\nЛикантрпы\n\nСвязанные записи: Валаки","status":"Погиб","faction":"Валаки","relations":"Ирина","fullText":"### Джэк\n- **Локация:** Валаки\n- **Отношение:** Агресивное\n- **Статус:** Погиб\n- **Связи:** Ирина\n\nС группой ищет мужчину лет 30 (враньё)\nЛикантрпы"},{"id":"мисс-фиона-вахтерхаус","cluebookId":"QUjzGQBHHmw25KIu","name":"Мисс Фиона Вахтерхаус","role":"NPC","bio":"Вызвала нас Против\n\nСвязанные записи: Валаки, Помочь Леди Вархаус","status":"Жив","faction":"Локация не указана","relations":"Эрнст Лорнар слуга, Дочь Стелла, Барон Варгас Волакович, Халик","fullText":"### Мисс Фиона Вахтерхаус\n- **Статус:** Жив\n- **Связи:** Эрнст Лорнар слуга, Дочь Стелла, Барон Варгас Волакович, Халик\n\nВызвала нас Против"},{"id":"барон-варгас-волакович","cluebookId":"JBeZfLvkJB9QWlfA","name":"Барон Варгас Волакович","role":"Отношение: +","bio":"Бургамистр Валакии//\nУ него киса-нежить\nДеспот\n\nСвязанные записи: Валаки","status":"Жив","faction":"Локация не указана","relations":"Ирина, стражник(хелбой) Айзек, Виктор Сын барона, Мисс Фиона Вахтерхаус, Татьяна Служанка","fullText":"### Барон Варгас Волакович\n- **Отношение:** +\n- **Статус:** Жив\n- **Связи:** Ирина, стражник(хелбой) Айзек, Виктор Сын барона, Мисс Фиона Вахтерхаус, Татьяна Служанка\n\nБургамистр Валакии//\nУ него киса-нежить\nДеспот"},{"id":"виктор-сын-барона","cluebookId":"1sdanL4cjHj22UPW","name":"Виктор Сын барона","role":"NPC","bio":"Сведений пока нет.","status":"Жив","faction":"Локация не указана","relations":"Барон Варгас Волакович, Дочь Стелла","fullText":"### Виктор Сын барона\n- **Статус:** Жив\n- **Связи:** Барон Варгас Волакович, Дочь Стелла\n\nСведений пока нет."},{"id":"дочь-стелла","cluebookId":"3UrBKp2LwOt0uHmX","name":"Дочь Стелла","role":"NPC","bio":"Сошла с ума после помолвки с Виктором","status":"Жив","faction":"Локация не указана","relations":"Мисс Фиона Вахтерхаус, Виктор Сын барона","fullText":"### Дочь Стелла\n- **Статус:** Жив\n- **Связи:** Мисс Фиона Вахтерхаус, Виктор Сын барона\n\nСошла с ума после помолвки с Виктором"},{"id":"татьяна-служанка","cluebookId":"GnPky2zNHHmGV1YB","name":"Татьяна Служанка","role":"NPC","bio":"Сведений пока нет.","status":"Жив","faction":"Локация не указана","relations":"Барон Варгас Волакович","fullText":"### Татьяна Служанка\n- **Статус:** Жив\n- **Связи:** Барон Варгас Волакович\n\nСведений пока нет."}],"transcripts":[],"feedbacks":[],"npcFeedbacks":[],"quotes":[],"handouts":[{"id":"3TJkudhGfYRnoO2a","cluebookId":"3TJkudhGfYRnoO2a","num":1,"title":"Письмо Страда","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Письмо Страда","pagesCount":1,"pages":[{"id":"3TJkudhGfYRnoO2a-p1","name":"Заметка","html":"\u003cp>\u003ca class=\"cb-inline-link\" data-foundry-uuid=\"Item.XrvHNsTc4U1urqDe\" title=\"Письмо Страда\" role=\"link\" tabindex=\"0\">Письмо Страда\u003c/a>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III\u003c/a>\u003c/p>"}]},{"id":"CB2m58AbwAw3Vky5","cluebookId":"CB2m58AbwAw3Vky5","num":2,"title":"Дёрзт","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Элизабет Густав Розавальди Шипболту Слуги Страда Дети Умерли 150 лет назад (призраки) Родители ушли и сказали в подвале монстры Элизабет Густав Розав…","pagesCount":1,"pages":[{"id":"CB2m58AbwAw3Vky5-p1","name":"Заметка","html":"\u003cp>Элизабет Густав Розавальди Шипболту\u003c/p>\n\u003cp>Слуги Страда\u003c/p>\n\u003cp>Дети Умерли 150 лет назад (призраки)\u003c/p>\n\u003cp>Родители ушли и сказали в подвале монстры\u003c/p>\n\u003cp>Элизабет Густав Розавальди Шипболту\u003c/p>\n\u003cp>Слуги Страда\u003c/p>\n\u003cp>Дети Умерли 150 лет назад (призраки)\u003c/p>\n\u003cp>Родители ушли и сказали в подвале монстры\u003c/p>"}]},{"id":"jNa9rddmTI8JCuZD","cluebookId":"jNa9rddmTI8JCuZD","num":3,"title":"Медальён","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"С дамой в белом одеянии","pagesCount":1,"pages":[{"id":"jNa9rddmTI8JCuZD-p1","name":"Заметка","html":"\u003cp>С дамой в белом одеянии\u003c/p>"}]},{"id":"eR2BLBlMBACWivNA","cluebookId":"eR2BLBlMBACWivNA","num":4,"title":"Сонное печенье","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Магическое(очерование)","pagesCount":1,"pages":[{"id":"eR2BLBlMBACWivNA-p1","name":"Заметка","html":"\u003cp>Магическое(очерование)\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"bfPPaJ7IAvPcnVgs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Карги\">Карги\u003c/a>\u003c/p>"}]},{"id":"bfPPaJ7IAvPcnVgs","cluebookId":"bfPPaJ7IAvPcnVgs","num":5,"title":"Карги","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"повязаны с демонами 3","pagesCount":1,"pages":[{"id":"bfPPaJ7IAvPcnVgs-p1","name":"Заметка","html":"\u003cp>повязаны с демонами\u003cbr>3\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"RSgzSLTLGF6uxLzs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мельница\">Мельница\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"eR2BLBlMBACWivNA\" role=\"link\" tabindex=\"0\" title=\"Открыть: Сонное печенье\">Сонное печенье\u003c/a>\u003c/p>"}]},{"id":"ZMl3tNvfSdmm5HYs","cluebookId":"ZMl3tNvfSdmm5HYs","num":6,"title":"Кукла","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"она осталось у Мэри принадлежала Гертруды \"Нет веселья без Блинского\"","pagesCount":1,"pages":[{"id":"ZMl3tNvfSdmm5HYs-p1","name":"Заметка","html":"\u003cp>она осталось у Мэри принадлежала Гертруды\u003cbr>&quot;Нет веселья без Блинского&quot;\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"kZmWPbaYRIJgV9ui\" role=\"link\" tabindex=\"0\" title=\"Открыть: Найти Гертруду\">Найти Гертруду\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"huTfq6PqjX43xRAF\" role=\"link\" tabindex=\"0\" title=\"Открыть: Блиские\">Блиские\u003c/a>\u003c/p>"}]},{"id":"huTfq6PqjX43xRAF","cluebookId":"huTfq6PqjX43xRAF","num":7,"title":"Блиские","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"huTfq6PqjX43xRAF-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла\u003c/a>\u003c/p>"}]},{"id":"I4BxaobglpN0U202","cluebookId":"I4BxaobglpN0U202","num":8,"title":"Повозка Весёлый Шатёр Рики-Тави","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"I4BxaobglpN0U202-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"EwMfnS6s95h5nrj5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Склад Арасаки\">Склад Арасаки\u003c/a>\u003c/p>"}]},{"id":"K8ElTjQCRJogZ4qT","cluebookId":"K8ElTjQCRJogZ4qT","num":9,"title":"Сага","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Я написал предысторию в формате скандинавской саги (сам): Услышьте историю о подвигах ратных! Есть там печали и невзгоды, и радость житейская. Начну…","pagesCount":1,"pages":[{"id":"K8ElTjQCRJogZ4qT-p1","name":"Заметка","html":"\u003cp>Я написал предысторию в формате скандинавской саги (сам):\u003cbr>Услышьте историю о подвигах ратных!\u003cbr>Есть там печали и невзгоды, и радость житейская.\u003cbr>Начну я началом, закончу концом,\u003cbr>как положено истории славной.\u003c/p>\n\u003cp>В фьордах узорных произошла история эта:\u003cbr>повстречал рыцарь отважный деву прекрасную.\u003cbr>Из рода троллей была дева,\u003cbr>но, ночь отоспавши у ней в объятьях,\u003cbr>ушёл воин с лучами светила небесного,\u003cbr>оставив лишь плащ да щит обрамлённый.\u003c/p>\n\u003cp>От союза того малыш уродился,\u003cbr>что сей песни герой, наследник трона пещерного.\u003cbr>Много подвигов ему судьба уготовила.\u003c/p>\n\u003cp>Первая беда пришла от отца нового:\u003cbr>невзлюбил он сына старшего,\u003cbr>и невзлюбили его братья младшие.\u003cbr>Раз поспорил сын своевольный с родителем крупным,\u003cbr>да кинул тот полукровку в костровище  жалящее.\u003cbr>Ушёл отрок, щит родной захвативши,\u003cbr>огонь проклиная отныне.\u003c/p>\n\u003cp>Долго скитался изгой из обоих миров.\u003cbr>Пришёл в поселение людское —\u003cbr>не сразу приняли странника, монстром считали,\u003cbr>но убедил он народ в намереньях праведных,\u003cbr>принял люд его, как подобает разумному.\u003c/p>\n\u003cp>Однако понял герой, что не мил ему уют городской\u003cbr>и не каждый суть его готов принять,\u003cbr>и отправился он в набеги былинные\u003cbr>за славой долгожданной —\u003cbr>отца отыскать истинного и показать удаль Вапракову.\u003c/p>\n\u003cp>Странствовал долго герой по морю бурному,\u003cbr>много повидал городов,\u003cbr>но завела судьба его в земли невиданные,\u003cbr>в туман зачарованный.\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"2QvxDT1zrUA3up2u\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вегур\">Вегур\u003c/a>\u003c/p>"}]},{"id":"pTiPy9lJ8x9uYe83","cluebookId":"pTiPy9lJ8x9uYe83","num":10,"title":"Фон Заровичи","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"pTiPy9lJ8x9uYe83-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>"}]},{"id":"rHxVwMkSVVTEMXSq","cluebookId":"rHxVwMkSVVTEMXSq","num":11,"title":"Костыль","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"rHxVwMkSVVTEMXSq-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>"}]},{"id":"KDCpaJJylunTiHF1","cluebookId":"KDCpaJJylunTiHF1","num":12,"title":"Дюжина Бойцов","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Дюжина Бойцов 2слуг","pagesCount":1,"pages":[{"id":"KDCpaJJylunTiHF1-p1","name":"Заметка","html":"\u003cp>Дюжина Бойцов\u003cbr>2слуг\u003c/p>"}]},{"id":"8hHacKfanLTT4diT","cluebookId":"8hHacKfanLTT4diT","num":13,"title":"Вороньи Пляски","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Текст заметки отсутствует.","pagesCount":1,"pages":[{"id":"8hHacKfanLTT4diT-p1","name":"Заметка","html":"\u003cp>\u003cem>Текст заметки отсутствует.\u003c/em>\u003c/p>"}]},{"id":"4h8wvQ5nmXBEwoK3","cluebookId":"4h8wvQ5nmXBEwoK3","num":14,"title":"Догматы Славы","category":"Заметки","categoryLabel":"Заметки","badgeClass":"tag-notes","icon":"🗒️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Догматы клятвы славы побуждают паладина совершать героические подвиги, которые в один прекрасный день могут воплотиться в легенды. Действия превыше с…","pagesCount":1,"pages":[{"id":"4h8wvQ5nmXBEwoK3-p1","name":"Заметка","html":"\u003cp>Догматы клятвы славы побуждают паладина совершать героические подвиги, которые в один прекрасный день могут воплотиться в легенды.\u003c/p>\n\u003cp>Действия превыше слов. Стремитесь быть известными по своим славным делам, а не словам.\u003c/p>\n\u003cp>Испытания — это всего лишь испытания. Смело\u003c/p>"}]},{"id":"yGpql5D7aTdCQJec","cluebookId":"yGpql5D7aTdCQJec","num":15,"title":"Кровь и вина","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Кров и вины 3мм - Стакан Вина 30мм Кувшин Сидят Демоны","pagesCount":1,"pages":[{"id":"yGpql5D7aTdCQJec-p1","name":"Локация","html":"\u003cp>Кров и вины\u003cbr>3мм - Стакан Вина\u003cbr> 30мм Кувшин\u003cbr>Сидят Демоны\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия\u003c/a>\u003c/p>"}]},{"id":"yKjK0UikZSHvdK2a","cluebookId":"yKjK0UikZSHvdK2a","num":16,"title":"Рвания","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Деревня откуда ехал Виктор","pagesCount":1,"pages":[{"id":"yKjK0UikZSHvdK2a-p1","name":"Локация","html":"\u003cp>Деревня откуда ехал Виктор\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>\u003c/p>"}]},{"id":"TGACSebHGU8geeG5","cluebookId":"TGACSebHGU8geeG5","num":17,"title":"Равенловт","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Замок Рядом","pagesCount":1,"pages":[{"id":"TGACSebHGU8geeG5-p1","name":"Локация","html":"\u003cp>Замок Рядом\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"AO8qmlpsb98tjJjs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поход на Страда (повторился нежитью)\">Поход на Страда (повторился нежитью)\u003c/a>\u003c/p>"}]},{"id":"HUtZ42aP7CZFtikn","cluebookId":"HUtZ42aP7CZFtikn","num":18,"title":"Крэск","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Много священиков на другой части Боровии","pagesCount":1,"pages":[{"id":"HUtZ42aP7CZFtikn-p1","name":"Локация","html":"\u003cp>Много священиков на другой части Боровии\u003c/p>"}]},{"id":"wF9cYazGacVXcheI","cluebookId":"wF9cYazGacVXcheI","num":19,"title":"Боровия","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Древня не платить серебром","pagesCount":1,"pages":[{"id":"wF9cYazGacVXcheI-p1","name":"Локация","html":"\u003cp>\u003cstrong>Владелец:\u003c/strong> Исморк\u003c/p>\n\u003cp>Древня\u003cbr>не платить серебром\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"TGACSebHGU8geeG5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Равенловт\">Равенловт\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"yKjK0UikZSHvdK2a\" role=\"link\" tabindex=\"0\" title=\"Открыть: Рвания\">Рвания\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"99KdJ4t5goYJcGoi\" role=\"link\" tabindex=\"0\" title=\"Открыть: Коляныч\">Коляныч\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"yGpql5D7aTdCQJec\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кровь и вина\">Кровь и вина\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"wiZ0phgcrxf5Usui\" role=\"link\" tabindex=\"0\" title=\"Открыть: Безумная Мэри\">Безумная Мэри\u003c/a>\u003c/p>"}]},{"id":"y9V0VwxbX0zM7sqD","cluebookId":"y9V0VwxbX0zM7sqD","num":20,"title":"Поселение полу эльфов","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Описание отсутствует.","pagesCount":1,"pages":[{"id":"y9V0VwxbX0zM7sqD-p1","name":"Локация","html":"\u003cp>\u003cem>Описание отсутствует.\u003c/em>\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"D1wKDvC5ZnBxPBBt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Аргин Восхольд\">Аргин Восхольд\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"D1wKDvC5ZnBxPBBt","cluebookId":"D1wKDvC5ZnBxPBBt","num":21,"title":"Аргин Восхольд","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Крепость с призраками","pagesCount":1,"pages":[{"id":"D1wKDvC5ZnBxPBBt-p1","name":"Локация","html":"\u003cp>Крепость с призраками\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"y9V0VwxbX0zM7sqD\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поселение полу эльфов\">Поселение полу эльфов\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"9vX5OZIpdIeJV8XQ","cluebookId":"9vX5OZIpdIeJV8XQ","num":22,"title":"Валаки","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Хорошо защищённый деревни дальше по дороге мимо шатра Праздник каждый день","pagesCount":1,"pages":[{"id":"9vX5OZIpdIeJV8XQ-p1","name":"Локация","html":"\u003cp>\u003cstrong>Владелец:\u003c/strong> Валкас\u003c/p>\n\u003cp>Хорошо защищённый деревни дальше по дороге мимо шатра\u003cbr>Праздник каждый день\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"KfSl8AmmweCnZrny\" role=\"link\" tabindex=\"0\" title=\"Открыть: Помочь Ирине добраться до Валаки\">Помочь Ирине добраться до Валаки\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"JBeZfLvkJB9QWlfA\" role=\"link\" tabindex=\"0\" title=\"Открыть: Барон Варгас Волакович\">Барон Варгас Волакович\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"BmhkAHVg1EOEIij1\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мистр в крутой Шляпе\">Мистр в крутой Шляпе\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"MvrYVNa2QTQ2XJuU\" role=\"link\" tabindex=\"0\" title=\"Открыть: Постоялый Двор Синяя Вода\">Постоялый Двор Синяя Вода\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"HUL1B1OAFNVQ1aq0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Джэк\">Джэк\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"y9V0VwxbX0zM7sqD\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поселение полу эльфов\">Поселение полу эльфов\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"D1wKDvC5ZnBxPBBt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Аргин Восхольд\">Аргин Восхольд\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"RSgzSLTLGF6uxLzs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мельница\">Мельница\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"EwMfnS6s95h5nrj5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Склад Арасаки\">Склад Арасаки\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"1wCz3qwxfm2pn1hG\" role=\"link\" tabindex=\"0\" title=\"Открыть: Подкормленный Висельник\">Подкормленный Висельник\u003c/a>\u003c/p>"}]},{"id":"MvrYVNa2QTQ2XJuU","cluebookId":"MvrYVNa2QTQ2XJuU","num":23,"title":"Постоялый Двор Синяя Вода","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"3,5 зм на двоих 3мм вино","pagesCount":1,"pages":[{"id":"MvrYVNa2QTQ2XJuU-p1","name":"Локация","html":"\u003cp>3,5 зм на двоих\u003cbr>3мм вино\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"EwMfnS6s95h5nrj5","cluebookId":"EwMfnS6s95h5nrj5","num":24,"title":"Склад Арасаки","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"У восточных ворот цены х5","pagesCount":1,"pages":[{"id":"EwMfnS6s95h5nrj5-p1","name":"Локация","html":"\u003cp>У восточных  ворот цены х5\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"I4BxaobglpN0U202\" role=\"link\" tabindex=\"0\" title=\"Открыть: Повозка Весёлый Шатёр Рики-Тави\">Повозка Весёлый Шатёр Рики-Тави\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"gQWMleOCSzGDYBz1\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гюнтер Арасек\">Гюнтер Арасек\u003c/a>\u003c/p>"}]},{"id":"zp67s1WXkL0EZkV0","cluebookId":"zp67s1WXkL0EZkV0","num":25,"title":"Вистани","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Народ постоянных странствий и деревня 2 часа торгует зелье от тумана","pagesCount":1,"pages":[{"id":"zp67s1WXkL0EZkV0-p1","name":"Локация","html":"\u003cp>Народ постоянных странствий и деревня 2 часа торгует зелье от тумана\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"jMQnnHKez5J6GpSS\" role=\"link\" tabindex=\"0\" title=\"Открыть: Съездить В Вистани\">Съездить В Вистани\u003c/a>\u003c/p>"}]},{"id":"RSgzSLTLGF6uxLzs","cluebookId":"RSgzSLTLGF6uxLzs","num":26,"title":"Мельница","category":"Локации","categoryLabel":"Локации","badgeClass":"tag-locations","icon":"📍","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Там обитают злобные бабки очень проклятая штука","pagesCount":1,"pages":[{"id":"RSgzSLTLGF6uxLzs-p1","name":"Локация","html":"\u003cp>Там обитают злобные бабки очень проклятая штука\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"bfPPaJ7IAvPcnVgs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Карги\">Карги\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"kZmWPbaYRIJgV9ui","cluebookId":"kZmWPbaYRIJgV9ui","num":27,"title":"Найти Гертруду","category":"Задачи","categoryLabel":"Задачи","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Активно] Найти Гертруду","pagesCount":1,"pages":[{"id":"kZmWPbaYRIJgV9ui-p1","name":"Задача","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Активно\u003c/p>\n\u003cp>Найти Гертруду\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"8XUBqfce2qsH1soY\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гертруда\">Гертруда\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла\u003c/a>\u003c/p>"}]},{"id":"KfSl8AmmweCnZrny","cluebookId":"KfSl8AmmweCnZrny","num":28,"title":"Помочь Ирине добраться до Валаки","category":"Задачи","categoryLabel":"Задачи","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Выполнено] Помочь Ирине добраться до Валаки","pagesCount":1,"pages":[{"id":"KfSl8AmmweCnZrny-p1","name":"Задача","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Выполнено\u003c/p>\n\u003cp>Помочь Ирине добраться до Валаки\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки\u003c/a>\u003c/p>"}]},{"id":"QNJqmsgjXqyOGPzV","cluebookId":"QNJqmsgjXqyOGPzV","num":29,"title":"Снять проклятие с Ирины","category":"Задачи","categoryLabel":"Задачи","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Выполнено] Снять проклятие с Ирины","pagesCount":1,"pages":[{"id":"QNJqmsgjXqyOGPzV-p1","name":"Задача","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Выполнено\u003c/p>\n\u003cp>Снять проклятие с Ирины\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина\u003c/a>\u003c/p>"}]},{"id":"jMQnnHKez5J6GpSS","cluebookId":"jMQnnHKez5J6GpSS","num":30,"title":"Съездить В Вистани","category":"Задачи","categoryLabel":"Задачи","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Активно] Съездить В Вистани","pagesCount":1,"pages":[{"id":"jMQnnHKez5J6GpSS-p1","name":"Задача","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Активно\u003c/p>\n\u003cp>Съездить В Вистани\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"zp67s1WXkL0EZkV0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вистани\">Вистани\u003c/a>\u003c/p>"}]},{"id":"Vcwkv0TaLltCZjL0","cluebookId":"Vcwkv0TaLltCZjL0","num":31,"title":"Помочь Леди Вархаус","category":"Задачи","categoryLabel":"Задачи","badgeClass":"tag-quests","icon":"📜","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"[Выполнено] Помочь Леди Вархаус Решить свергнуть бургамистра","pagesCount":1,"pages":[{"id":"Vcwkv0TaLltCZjL0-p1","name":"Задача","html":"\u003cp>\u003cstrong>Статус:\u003c/strong> Выполнено\u003c/p>\n\u003cp>Помочь Леди Вархаус\u003cbr>Решить свергнуть бургамистра\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус\u003c/a>\u003c/p>"}]},{"id":"AO8qmlpsb98tjJjs","cluebookId":"AO8qmlpsb98tjJjs","num":32,"title":"Поход на Страда (повторился нежитью)","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Поход на Страда (повторился нежитью)","pagesCount":1,"pages":[{"id":"AO8qmlpsb98tjJjs-p1","name":"Событие","html":"\u003cp>Поход на Страда (повторился нежитью)\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"TGACSebHGU8geeG5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Равенловт\">Равенловт\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"glruVJI27o6ndwIt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Волшебник\">Волшебник\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"jHuz3XP9xmkhu60O\" role=\"link\" tabindex=\"0\" title=\"Открыть: Сын Доновича прокляли\">Сын Доновича прокляли\u003c/a>\u003c/p>"}]},{"id":"Phu61z2MYJ4biUxN","cluebookId":"Phu61z2MYJ4biUxN","num":33,"title":"Волшебник пришёл","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Волшебник пришёл","pagesCount":1,"pages":[{"id":"Phu61z2MYJ4biUxN-p1","name":"Событие","html":"\u003cp>Волшебник пришёл\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"glruVJI27o6ndwIt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Волшебник\">Волшебник\u003c/a>\u003c/p>"}]},{"id":"jHuz3XP9xmkhu60O","cluebookId":"jHuz3XP9xmkhu60O","num":34,"title":"Сын Доновича прокляли","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Сын Доновича прокляли","pagesCount":1,"pages":[{"id":"jHuz3XP9xmkhu60O-p1","name":"Событие","html":"\u003cp>Сын Доновича прокляли\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"UrsMUl1hoiKUKabh\" role=\"link\" tabindex=\"0\" title=\"Открыть: Дору\">Дору\u003c/a>, \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"AO8qmlpsb98tjJjs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поход на Страда (повторился нежитью)\">Поход на Страда (повторился нежитью)\u003c/a>\u003c/p>"}]},{"id":"KSr1w4R7Q68zJiXS","cluebookId":"KSr1w4R7Q68zJiXS","num":35,"title":"Умер Коляныч","category":"Хронология","categoryLabel":"Хронология","badgeClass":"tag-timeline","icon":"🕰️","gameDate":"Без даты","date":"Без даты","thesis":"","excerpt":"Умер Коляныч","pagesCount":1,"pages":[{"id":"KSr1w4R7Q68zJiXS-p1","name":"Событие","html":"\u003cp>Умер Коляныч\u003c/p>\n\u003cp>\u003cstrong>Связанные записи:\u003c/strong> \u003ca class=\"cb-inline-link\" data-cluebook-entry=\"99KdJ4t5goYJcGoi\" role=\"link\" tabindex=\"0\" title=\"Открыть: Коляныч\">Коляныч\u003c/a>\u003c/p>"}]}],"cluebook":{"entries":[{"id":"CB2m58AbwAw3Vky5","tab":"notes","color":"red","onBoard":true,"boardX":-678,"boardY":345,"text":"Элизабет Густав Розавальди Шипболту\n\nСлуги Страда\n\nДети Умерли 150 лет назад (призраки)\n\nРодители ушли и сказали в подвале монстры\n\nЭлизабет Густав Розавальди Шипболту\n\nСлуги Страда\n\nДети Умерли 150 лет назад (призраки)\n\nРодители ушли и сказали в подвале монстры","sort":3,"textColor":"dark","tags":[],"name":"Дёрзт","sceneUuid":"","folderId":"","pinned":false},{"id":"3TJkudhGfYRnoO2a","tab":"notes","color":"brown","onBoard":true,"boardX":350,"boardY":228,"text":"\n@UUID[Item.XrvHNsTc4U1urqDe]{Письмо Страда}","sort":1,"folderId":"","textColor":"dark","tags":[],"name":"Письмо Страда","sceneUuid":""},{"id":"pTiPy9lJ8x9uYe83","tab":"notes","color":"yellow","onBoard":false,"boardX":390,"boardY":-32,"text":"","sort":1797104846293,"textColor":"dark","tags":[],"name":"Фон Заровичи","folderId":""},{"id":"K8ElTjQCRJogZ4qT","tab":"notes","color":"yellow","onBoard":true,"boardX":2498,"boardY":2377,"text":"Я написал предысторию в формате скандинавской саги (сам):\nУслышьте историю о подвигах ратных!\nЕсть там печали и невзгоды, и радость житейская.\nНачну я началом, закончу концом,\nкак положено истории славной.\n\nВ фьордах узорных произошла история эта:\nповстречал рыцарь отважный деву прекрасную.\nИз рода троллей была дева,\nно, ночь отоспавши у ней в объятьях,\nушёл воин с лучами светила небесного,\nоставив лишь плащ да щит обрамлённый.\n\nОт союза того малыш уродился,\nчто сей песни герой, наследник трона пещерного.\nМного подвигов ему судьба уготовила.\n\nПервая беда пришла от отца нового:\nневзлюбил он сына старшего,\nи невзлюбили его братья младшие.\nРаз поспорил сын своевольный с родителем крупным,\nда кинул тот полукровку в костровище  жалящее.\nУшёл отрок, щит родной захвативши,\nогонь проклиная отныне.\n\nДолго скитался изгой из обоих миров.\nПришёл в поселение людское —\nне сразу приняли странника, монстром считали,\nно убедил он народ в намереньях праведных,\nпринял люд его, как подобает разумному.\n\nОднако понял герой, что не мил ему уют городской\nи не каждый суть его готов принять,\nи отправился он в набеги былинные\nза славой долгожданной —\nотца отыскать истинного и показать удаль Вапракову.\n\nСтранствовал долго герой по морю бурному,\nмного повидал городов,\nно завела судьба его в земли невиданные,\nв туман зачарованный.","sort":1797090146465,"folderId":"","textColor":"dark","tags":[],"name":"Сага"},{"id":"jNa9rddmTI8JCuZD","tab":"notes","color":"pink","onBoard":true,"boardX":-572,"boardY":1558,"text":"С дамой в белом одеянии","sort":4,"textColor":"dark","tags":[],"name":"Медальён","folderId":""},{"id":"ZMl3tNvfSdmm5HYs","tab":"notes","color":"yellow","onBoard":true,"boardX":2549,"boardY":27,"text":"она осталось у Мэри принадлежала Гертруды\n\"Нет веселья без Блинского\"","sort":7,"textColor":"dark","tags":[],"name":"Кукла","folderId":""},{"id":"huTfq6PqjX43xRAF","tab":"notes","color":"yellow","onBoard":true,"boardX":2990,"boardY":5,"text":"","sort":8,"textColor":"dark","tags":[],"name":"Блиские","folderId":""},{"id":"bfPPaJ7IAvPcnVgs","tab":"notes","color":"red","onBoard":true,"boardX":-2008,"boardY":1356,"text":"повязаны с демонами\n3","sort":6,"textColor":"dark","tags":[],"name":"Карги","folderId":""},{"id":"eR2BLBlMBACWivNA","tab":"notes","color":"yellow","onBoard":true,"boardX":-2296,"boardY":1582,"text":"Магическое(очерование)","sort":5,"textColor":"dark","tags":[],"name":"Сонное печенье","folderId":""},{"id":"uPCMjZxQeSrszwAF","tab":"notes","color":"yellow","onBoard":false,"boardX":-1287,"boardY":1266,"text":"","sort":9,"folderId":"","tags":[]},{"id":"3ZRuXcGzwryMZttT","tab":"notes","color":"yellow","onBoard":false,"boardX":160,"boardY":2277,"text":"","sort":1795287338415,"textColor":"dark","tags":[],"name":""},{"id":"rHxVwMkSVVTEMXSq","tab":"notes","color":"yellow","onBoard":true,"boardX":1258,"boardY":-1189,"text":"","sort":1797696688180,"textColor":"dark","tags":[],"name":"Костыль","boardW":181,"boardH":44},{"id":"I4BxaobglpN0U202","tab":"notes","color":"yellow","onBoard":true,"boardX":-1178,"boardY":2668,"text":"","sort":1796487729261,"textColor":"dark","tags":[],"name":"Повозка Весёлый Шатёр Рики-Тави"},{"id":"4h8wvQ5nmXBEwoK3","tab":"notes","color":"yellow","onBoard":true,"boardX":2012,"boardY":2550,"text":"Догматы клятвы славы побуждают паладина совершать героические подвиги, которые в один прекрасный день могут воплотиться в легенды. \n\nДействия превыше слов. Стремитесь быть известными по своим славным делам, а не словам.\n\nИспытания — это всего лишь испытания. Смело ","sort":9999,"textColor":"dark","tags":[],"name":"Догматы Славы"},{"id":"KDCpaJJylunTiHF1","tab":"notes","color":"yellow","onBoard":true,"boardX":19,"boardY":4660,"text":"Дюжина Бойцов\n2слуг","sort":1797702834163,"textColor":"dark","tags":[],"name":""},{"id":"8hHacKfanLTT4diT","tab":"notes","color":"yellow","onBoard":true,"boardX":5,"boardY":4472,"text":"","sort":1797702838341,"textColor":"dark","tags":[],"name":"Вороньи Пляски"},{"id":"31aaCJqfl0BaaLvp","tab":"gallery","color":"purple","onBoard":true,"boardX":-66,"boardY":-108,"name":"Письмо Страда","img":"icons/sundries/documents/document-sealed-red-tan.webp","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797104838261,"folderId":"","textColor":"dark","tags":[],"rotation":-3.9,"boardW":296,"boardH":357,"pinned":false},{"id":"QsqOQwJF9Beri2CK","tab":"gallery","color":"red","onBoard":true,"boardX":-496,"boardY":-236,"name":"Портрет Семейство Дёрст","img":"worlds/nu-chyo-pogna/cluebook-gallery/9d81db1587f4f8731d192a3e2980d319.jpg","caption":"","frameStyle":"polaroid","cropMode":"cover","cropPosition":"center","text":"","sort":1794677039754,"textColor":"light","tags":[],"folderId":"","rotation":2.5},{"id":"ArUZODmYLQ5aEMPc","tab":"gallery","color":"teal","onBoard":true,"boardX":298,"boardY":594,"name":"Равенловт и Боровия","img":"123/%D0%91%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%8F.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1793439418834,"textColor":"dark","tags":[],"rotation":3.8},{"id":"dKtrH7Txz8kqopWg","tab":"gallery","color":"teal","onBoard":true,"boardX":2164,"boardY":492,"name":"Исморк","img":"123/tumblr_7ee6cea577d7f044e29c4c07cec52f0c_a82c6cab_540.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794669235537,"textColor":"dark","tags":[],"rotation":3.5,"boardW":262,"boardH":429},{"id":"n33fnLTrk85S66zw","tab":"gallery","color":"teal","onBoard":true,"boardX":-388,"boardY":3009,"name":"Ирина","img":"123/f9552be216b80d27c4a85da8355ba4a4.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797698607824,"textColor":"dark","tags":[],"rotation":-2.2,"boardW":124,"boardH":245},{"id":"SU2AyzVtmW95G2Su","tab":"gallery","color":"teal","onBoard":true,"boardX":-1391,"boardY":321,"name":"Священик Донавич","img":"123/%D0%94%D0%BE%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%D1%87%D0%B12.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794671539414,"textColor":"dark","tags":[],"rotation":3.8},{"id":"7tGbnNsLKjyvw68R","tab":"gallery","color":"teal","onBoard":true,"boardX":-2015,"boardY":500,"name":"Дору","img":"123/%D0%94%D0%BE%D1%80%D1%83%20%D1%87%D0%B1.jpg","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794672860905,"rotation":-3.2,"textColor":"dark","tags":[],"boardW":335,"boardH":323},{"id":"OJvC9xk1RCvcTIYK","tab":"gallery","color":"teal","onBoard":true,"boardX":2508,"boardY":-826,"name":"","img":"123/%D0%91%D0%B5%D0%B7%D1%83%D0%BC%D0%BD%D0%B0%D1%8F%20%D0%9C%D1%8D%D1%80%D0%B8.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1794071852039,"rotation":3.5,"textColor":"dark","tags":[]},{"id":"cREJR0rKqFy9YFRZ","tab":"gallery","color":"teal","onBoard":true,"boardX":629,"boardY":2566,"name":"","img":"123/%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE.png","caption":"","frameStyle":"frameless","cropMode":"contain","cropPosition":"center","text":"","sort":1796488722218,"textColor":"dark","tags":[],"boardW":496,"boardH":367,"rotation":-2.6,"pinned":false},{"id":"Fev763NgMmO40FuJ","tab":"gallery","color":"teal","onBoard":true,"boardX":-768,"boardY":-1871,"name":"","img":"123/15c980688097991300f0d780e88b1acb.jpg","caption":"","frameStyle":"frameless","cropMode":"contain","cropPosition":"center","text":"","sort":1795289692467,"textColor":"dark","tags":[],"boardW":1978,"boardH":1058,"pinned":true},{"id":"Gvk2cwX1fvI9RV9e","tab":"gallery","color":"teal","onBoard":true,"boardX":-2948,"boardY":3599,"name":"Хэлбой","img":"123/%D0%A5%D1%8D%D0%BB%D0%B1%D0%BE%D0%B9.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797698051302,"rotation":2.4,"textColor":"dark","tags":[],"boardW":368,"boardH":383},{"id":"hNXAyEPyAgtFC3JG","tab":"gallery","color":"teal","onBoard":true,"boardX":769,"boardY":-443,"name":"","img":"123/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-12-12%20194413.png","caption":"","frameStyle":"polaroid","cropMode":"contain","cropPosition":"center","text":"","sort":1797093940954,"rotation":3.4,"textColor":"dark","tags":[],"boardW":635,"boardH":356},{"id":"b5gBI4P6kP5jDG0e","tab":"npc","sourceTab":"npc","color":"green","onBoard":true,"isHidden":false,"sort":1797697186500,"name":"Виктор","location":"Вистани","attitude":"","note":"Торговец припасами спас нас из Дома смерти едет В Вистани","boardX":-572,"boardY":969,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"oH7bdGrMOYL6CHTL","tab":"npc","color":"red","onBoard":true,"boardX":82,"boardY":-437,"name":"Страд Фон Зарович III","location":"","attitude":"","note":"","sort":1797104853731,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"99KdJ4t5goYJcGoi","tab":"npc","color":"green","onBoard":true,"boardX":1164,"boardY":1035,"name":"Коляныч","location":"Боровия","attitude":"","note":"Бургамистр с ним беда","sort":1795284953688,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true,"pinned":false},{"id":"YJvNzy7uiqRp8squ","tab":"npc","color":"red","onBoard":true,"boardX":367,"boardY":1927,"name":"Торговец Бильдред","location":"","attitude":"ЗОЛ","note":"Большая наценка Любит деньги не готов ничего делать бесплатно","sort":1792866122460,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"sDaM7GUfeu7AdE8J","tab":"npc","color":"green","onBoard":true,"boardX":-447,"boardY":3786,"name":"Ирина","location":"","attitude":"","note":"Сестра\nПо слухам приманивает беды\nТуманная память(проклятие)\nТёмная фигура двери открывались возможно укушена вампиром месяц назад\n","sort":1797698613631,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"EIGgh2XsoUZpXg9D","tab":"npc","sourceTab":"npc","color":"green","onBoard":true,"isHidden":false,"sort":1793467124718,"name":"Исмарк","location":"","attitude":"","note":"Бургамистр","boardX":1981,"boardY":1038,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false,"actorUuid":""},{"id":"WHTVZsoHHdJBcZ5Q","tab":"npc","color":"yellow","onBoard":true,"boardX":-1408,"boardY":808,"name":"Священик Донавич","location":"","attitude":"","note":"Солнечному богу\nСын проклят(нежить)","sort":1792867279134,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"glruVJI27o6ndwIt","tab":"npc","color":"yellow","onBoard":true,"boardX":1597,"boardY":-69,"name":"Волшебник","location":"","attitude":"","note":"","sort":1794070030996,"textColor":"dark","tags":[],"lifeStatus":"unknown","isDead":false},{"id":"UrsMUl1hoiKUKabh","tab":"npc","color":"green","onBoard":true,"boardX":-1769,"boardY":867,"name":"Дору","location":"","attitude":"","note":"Проклят после похода к страду остался один","sort":1792867279134,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"JBeZfLvkJB9QWlfA","tab":"npc","color":"green","onBoard":true,"boardX":-2218,"boardY":3917,"name":"Барон Варгас Волакович","location":"","attitude":"+","note":"Бургамистр Валакии//\nУ него киса-нежить\nДеспот","sort":1797699126324,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"BmhkAHVg1EOEIij1","tab":"npc","color":"green","onBoard":true,"boardX":-1827,"boardY":3150,"name":"Мистр в крутой Шляпе","location":"","attitude":"","note":"Такие только тут и продаются","sort":1796488997956,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"8XUBqfce2qsH1soY","tab":"npc","color":"green","onBoard":true,"boardX":2208,"boardY":-84,"name":"Гертруда","location":"Боровия","attitude":"","note":"пропавшая дочь Подросток\nКаштановые волосы\nярко голубые глаза","sort":1794070936357,"textColor":"dark","tags":[],"lifeStatus":"unknown","isDead":false},{"id":"wiZ0phgcrxf5Usui","tab":"npc","color":"green","onBoard":true,"boardX":2364,"boardY":-327,"name":"Безумная Мэри","location":"","attitude":"","note":"Пропала дочь неделю назад","sort":1794070936357,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"TsVLrbJuMsQh1QC8","tab":"npc","color":"green","onBoard":true,"boardX":2677,"boardY":-217,"name":"Фёдр","location":"","attitude":"","note":"Муж тиран уехал давно","sort":1794070936357,"textColor":"dark","tags":[],"lifeStatus":"unknown","isDead":false},{"id":"HUL1B1OAFNVQ1aq0","tab":"npc","color":"green","onBoard":true,"boardX":-78,"boardY":3717,"name":"Джэк","location":"Валаки","attitude":"Агресивное","note":"С группой ищет мужчину лет 30 (враньё)\nЛикантрпы","sort":1797698616918,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"gQWMleOCSzGDYBz1","tab":"npc","color":"green","onBoard":true,"boardX":-1433,"boardY":2427,"name":"Гюнтер Арасек","location":"","attitude":"","note":"","sort":1796487738124,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"WLoGitGo8QvLniiT","tab":"npc","color":"red","onBoard":true,"boardX":-2912,"boardY":4055,"name":"стражник(хелбой)  Айзек","location":"","attitude":"","note":"пахнет исчадием от руки Левая Рука\nРука источает огонь договор с дьяволом\nПриёмный сын барона","sort":1797698010354,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"QUjzGQBHHmw25KIu","tab":"npc","color":"green","onBoard":true,"boardX":-450,"boardY":4237,"name":"Мисс Фиона Вахтерхаус","location":"","attitude":"","note":"Вызвала нас Против","sort":1797699123982,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"iGmGlLV56dgmwXaj","tab":"npc","color":"green","onBoard":true,"boardX":-353,"boardY":4633,"name":"Эрнст Лорнар слуга","location":"","attitude":"","note":"","sort":1796488693614,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"1sdanL4cjHj22UPW","tab":"npc","color":"yellow","onBoard":true,"boardX":-1702,"boardY":4454,"name":"Виктор Сын барона","location":"","attitude":"","note":"","sort":1797700962295,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"3UrBKp2LwOt0uHmX","tab":"npc","color":"green","onBoard":true,"boardX":-957,"boardY":4416,"name":"Дочь  Стелла","location":"","attitude":"","note":"Сошла с ума после помолвки с Виктором","sort":1797705952785,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"bVeNiEeMync4s6Of","tab":"npc","color":"green","onBoard":true,"boardX":-306,"boardY":4464,"name":"Халик","location":"","attitude":"","note":"Дворецкий","sort":1796488693614,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"1wCz3qwxfm2pn1hG","tab":"npc","color":"green","onBoard":true,"boardX":-1468,"boardY":3580,"name":"Подкормленный Висельник","location":"","attitude":"","note":"","sort":1796489045201,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"O3aiquRUuEGxHRYo","tab":"npc","color":"green","onBoard":true,"boardX":-73,"boardY":1893,"name":"Паривампл","location":"","attitude":"","note":"Мы его уби","sort":1796489271888,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"9WMDuyniSr9C2EQa","tab":"npc","color":"green","onBoard":true,"boardX":-922,"boardY":1878,"name":"Берсерк Степан","location":"","attitude":"","note":"Сын Леса","sort":1797088142902,"textColor":"dark","tags":[],"lifeStatus":"dead","isDead":true},{"id":"2QvxDT1zrUA3up2u","tab":"npc","color":"green","onBoard":true,"boardX":2139,"boardY":2216,"name":"Вегур","location":"","attitude":"","note":"","sort":1797090141297,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"3FYxltNk0B6IJnYV","tab":"npc","color":"green","onBoard":false,"boardX":-3,"boardY":-1985,"name":"","location":"","attitude":"","note":"","sort":9999,"tags":[]},{"id":"0BR4vL0SpAkTwxKf","tab":"npc","color":"green","onBoard":true,"boardX":-184,"boardY":723,"name":"Эсмиральда","location":"Вистани","attitude":"","note":"Обладает боевыми навыками защищает","sort":1797697189380,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"GnPky2zNHHmGV1YB","tab":"npc","color":"green","onBoard":true,"boardX":-2228,"boardY":4319,"name":"Татьяна Служанка","location":"","attitude":"","note":"","sort":9999,"textColor":"dark","tags":[],"lifeStatus":"alive","isDead":false},{"id":"A7FV4Nw6XIrsR3p4","tab":"labels","color":"#ffffff","onBoard":false,"boardX":-1202,"boardY":487,"name":"","fontSize":28,"fontFamily":"caveat","bgStyle":"glass","textColor":"#ffffff","sort":1792854821967,"tags":[]},{"id":"JuFjNCBmhSLsoWAZ","tab":"labels","color":"#ffffff","onBoard":false,"boardX":994,"boardY":319,"name":"","fontSize":28,"fontFamily":"caveat","bgStyle":"glass","textColor":"#ffffff","sort":9999,"tags":[]},{"id":"R9VRtSimGfCZ3PWO","tab":"labels","color":"#ffffff","onBoard":true,"boardX":-964,"boardY":1337,"name":"Деревни","fontSize":72,"fontFamily":"caveat","bgStyle":"glass","textColor":"#ffffff","sort":1794678316226,"tags":[]},{"id":"SoTR0qTP0v6Ydb3Z","tab":"pins","color":"#ff5252","onBoard":false,"boardX":-1178,"boardY":385,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"MOhdx1xn6W3d5uOu","tab":"pins","color":"#ff5252","onBoard":false,"boardX":494,"boardY":-27,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"joRWtGfizvnXdkbC","tab":"pins","color":"#ff5252","onBoard":false,"boardX":-705,"boardY":200,"name":"","note":"Семья Дёрзт","icon":"fa-map-pin","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"zWTOg0QY9e2LqRY1","tab":"pins","color":"#ff5252","onBoard":false,"boardX":150,"boardY":546,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","pinned":false,"tags":[]},{"id":"tpjA45a3cYafwIjx","tab":"pins","color":"#ff5252","onBoard":false,"boardX":717,"boardY":2356,"name":"Валаки","note":"","icon":"fa-map-pin","bgStyle":"transparent","sort":1793461653353,"tags":[]},{"id":"yS78kxqfa9DylQSq","tab":"pins","color":"#ff5252","onBoard":false,"boardX":-567,"boardY":1349,"name":"Деревни","note":"","icon":"fa-map-marker-alt","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"jwD7ydW7zoHfU7Hu","tab":"pins","color":"#ff5252","onBoard":false,"boardX":492,"boardY":2517,"name":"кук","note":"","icon":"fa-map-pin","bgStyle":"transparent","sort":1795286844714,"tags":[],"pinned":false},{"id":"Y6CFFLYhVwQlxead","tab":"pins","color":"#4b25e4","onBoard":true,"boardX":685,"boardY":-1234,"name":"Боровия","note":"[[qnmention:wF9cYazGacVXcheI:Боровия]] ","icon":"fa-heart","bgStyle":"transparent","sort":1797696946199,"tags":[]},{"id":"G9gOVkLiUv03pqyP","tab":"pins","color":"#f31212","onBoard":true,"boardX":208,"boardY":-1425,"name":"Костедробилка","note":"[[qnmention:RSgzSLTLGF6uxLzs:Мельница]] ","icon":"fa-skull","bgStyle":"transparent","sort":1797696914242,"tags":[]},{"id":"OwEpxvcVpfO6jrHv","tab":"pins","color":"#ff5252","onBoard":true,"boardX":1352,"boardY":-1196,"name":"","note":"","icon":"fa-thumbtack","bgStyle":"transparent","sort":9999,"tags":[]},{"id":"NFU0wx0qVwOtV7kk","tab":"pins","color":"#1915ef","onBoard":true,"boardX":467,"boardY":-1245,"name":"Вистани","note":"[[qnmention:zp67s1WXkL0EZkV0:Вистани]] ","icon":"fa-heart","bgStyle":"transparent","sort":1797696926392,"tags":[]},{"id":"sMdqs4K50YYdIVjx","tab":"pins","color":"#faf200","onBoard":true,"boardX":493,"boardY":-1141,"name":"Висельный прекрёсток","note":"","icon":"fa-map-pin","bgStyle":"transparent","sort":1797696950468,"tags":[]},{"id":"dACK8bAVGrqKCZwd","tab":"pins","color":"#526eff","onBoard":true,"boardX":79,"boardY":-1546,"name":"Валаки","note":"[[qnmention:9vX5OZIpdIeJV8XQ:Валаки]] ","icon":"fa-shield-alt","bgStyle":"transparent","sort":1797697381628,"tags":[]},{"id":"Tc2U2Zuy8gUOVeGz","tab":"pins","color":"#f50000","onBoard":true,"boardX":564,"boardY":-1382,"name":"Равенловт","note":"[[qnmention:TGACSebHGU8geeG5:Равенловт]] ","icon":"fa-skull","bgStyle":"transparent","sort":1797698321248,"tags":[]},{"id":"wF9cYazGacVXcheI","tab":"locations","sourceTab":"locations","color":"red","onBoard":true,"isHidden":false,"sort":1794070637335,"name":"Боровия","note":"Древня \nне платить серебром","folderId":"","boardX":325,"boardY":1062,"textColor":"dark","tags":[],"subtitle":"","owner":"Исморк"},{"id":"TGACSebHGU8geeG5","tab":"locations","sourceTab":"locations","color":"brown","onBoard":true,"isHidden":false,"sort":1793439538284,"name":"Равенловт","note":"Замок Рядом","boardX":1166,"boardY":207,"textColor":"dark","tags":[],"subtitle":"","owner":""},{"id":"zp67s1WXkL0EZkV0","tab":"locations","sourceTab":"locations","color":"yellow","onBoard":true,"isHidden":false,"sort":1797696652347,"name":"Вистани","note":"Народ постоянных странствий и деревня 2 часа торгует зелье от тумана","boardX":-860,"boardY":1172,"textColor":"dark","tags":[],"subtitle":"","owner":""},{"id":"yKjK0UikZSHvdK2a","tab":"locations","color":"blue","onBoard":true,"boardX":-336,"boardY":1343,"name":"Рвания","subtitle":"","sceneUuid":"","owner":"","note":"Деревня откуда ехал Виктор","sort":1793439437028,"textColor":"dark","tags":[]},{"id":"yGpql5D7aTdCQJec","tab":"locations","color":"red","onBoard":true,"boardX":761,"boardY":1588,"name":"Кровь и вина","subtitle":"","sceneUuid":"","owner":"","note":"Кров и вины\n3мм - Стакан Вина\n 30мм Кувшин\nСидят Демоны\n","sort":1792873175846,"textColor":"dark","tags":[]},{"id":"9vX5OZIpdIeJV8XQ","tab":"locations","color":"blue","onBoard":true,"boardX":-1939,"boardY":2823,"name":"Валаки","subtitle":"","sceneUuid":"","owner":"Валкас","note":"Хорошо защищённый деревни дальше по дороге мимо шатра \nПраздник каждый день","sort":1796487729261,"textColor":"dark","tags":[]},{"id":"HUtZ42aP7CZFtikn","tab":"locations","color":"blue","onBoard":true,"boardX":-1435,"boardY":1396,"name":"Крэск","subtitle":"","sceneUuid":"","owner":"","note":"Много священиков на другой части Боровии","sort":1794069144930,"textColor":"dark","tags":[]},{"id":"MvrYVNa2QTQ2XJuU","tab":"locations","color":"blue","onBoard":true,"boardX":-2317,"boardY":3175,"name":"Постоялый Двор Синяя Вода","subtitle":"","sceneUuid":"","owner":"","note":"3,5 зм на двоих\n3мм вино","sort":1796487729261,"textColor":"dark","tags":[]},{"id":"D1wKDvC5ZnBxPBBt","tab":"locations","color":"blue","onBoard":true,"boardX":-1395,"boardY":1061,"name":"Аргин Восхольд","subtitle":"","sceneUuid":"","owner":"","note":"Крепость с призраками","sort":1795285803736,"textColor":"dark","tags":[]},{"id":"4WhYDnmSQJqcIhb1","tab":"locations","color":"blue","onBoard":false,"boardX":712,"boardY":1023,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1794070573053,"tags":[]},{"id":"RSgzSLTLGF6uxLzs","tab":"locations","color":"red","onBoard":true,"boardX":-1642,"boardY":1582,"name":"Мельница","subtitle":"","sceneUuid":"","owner":"","note":"Там обитают злобные бабки очень проклятая штука","sort":9999,"textColor":"dark","tags":[]},{"id":"y9V0VwxbX0zM7sqD","tab":"locations","color":"blue","onBoard":true,"boardX":-1288,"boardY":1213,"name":"Поселение полу эльфов","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1794683248546,"textColor":"dark","tags":[]},{"id":"EwMfnS6s95h5nrj5","tab":"locations","color":"blue","onBoard":true,"boardX":-1438,"boardY":2817,"name":"Склад Арасаки","subtitle":"","sceneUuid":"","owner":"","note":"У восточных  ворот цены х5","sort":1796487729261,"textColor":"dark","tags":[]},{"id":"ScyvDEaLLcfLXLAe","tab":"locations","color":"blue","onBoard":false,"boardX":1126,"boardY":-1400,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1795290173418,"tags":[]},{"id":"Z7SkXT9fR3XRFwlQ","tab":"locations","color":"blue","onBoard":false,"boardX":1072,"boardY":-1061,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1797696682824,"tags":[]},{"id":"ggMmfJIQT6vigBEf","tab":"locations","color":"blue","onBoard":false,"boardX":-62,"boardY":-1967,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1797696801710,"tags":[]},{"id":"pHCSbtUDw5rE4ojD","tab":"locations","color":"blue","onBoard":false,"boardX":1436,"boardY":-1430,"name":"","subtitle":"","sceneUuid":"","owner":"","note":"","sort":1797698219704,"tags":[]},{"id":"jHuz3XP9xmkhu60O","tab":"timeline","color":"red","onBoard":true,"boardX":-1800,"boardY":-453,"time":"","event":"Сын Доновича прокляли","sort":1792867654617,"textColor":"dark","tags":[],"startTimestamp":338256000,"endTimestamp":null,"folderId":""},{"id":"KSr1w4R7Q68zJiXS","tab":"timeline","color":"red","onBoard":true,"boardX":1135,"boardY":814,"time":"","event":"Умер Коляныч","sort":1794683288108,"tags":[],"startTimestamp":340934580,"endTimestamp":null,"folderId":""},{"id":"Phu61z2MYJ4biUxN","tab":"timeline","color":"red","onBoard":true,"boardX":1756,"boardY":-217,"time":"","event":"Волшебник пришёл","sort":1795284950102,"textColor":"dark","tags":[],"startTimestamp":337824000,"endTimestamp":null,"folderId":""},{"id":"AO8qmlpsb98tjJjs","tab":"timeline","color":"red","onBoard":true,"boardX":1491,"boardY":-719,"time":"","event":"Поход на Страда (повторился нежитью)","sort":1797093932202,"textColor":"dark","tags":[],"startTimestamp":-31218912000,"endTimestamp":null,"folderId":""},{"id":"KfSl8AmmweCnZrny","tab":"quests","sourceTab":"quests","color":"yellow","onBoard":true,"isHidden":false,"sort":1796487749323,"status":"completed","text":"Помочь Ирине добраться до Валаки","boardX":-927,"boardY":2893,"pinned":false,"tags":[]},{"id":"kZmWPbaYRIJgV9ui","tab":"quests","color":"purple","onBoard":true,"boardX":2134,"boardY":115,"text":"Найти Гертруду","status":"active","deadline":"","sort":1794070936357,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null},{"id":"QNJqmsgjXqyOGPzV","tab":"quests","color":"purple","onBoard":true,"boardX":-337,"boardY":3263,"text":"Снять проклятие с Ирины","status":"completed","deadline":"","sort":1796497127529,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null},{"id":"Vcwkv0TaLltCZjL0","tab":"quests","color":"purple","onBoard":true,"boardX":-753,"boardY":4628,"text":"Помочь Леди Вархаус\nРешить свергнуть бургамистра","status":"completed","deadline":"","sort":1797702576832,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null},{"id":"jMQnnHKez5J6GpSS","tab":"quests","color":"purple","onBoard":true,"boardX":-958,"boardY":862,"text":"Съездить В Вистани","status":"active","deadline":"","sort":1797697107756,"textColor":"dark","tags":[],"timeMode":"by","completedTime":"","deadlineTimestamp":null}],"links":[{"source":"3TJkudhGfYRnoO2a","target":"31aaCJqfl0BaaLvp","label":"","style":"solid","color":"#ffd6d6"},{"source":"wF9cYazGacVXcheI","target":"b5gBI4P6kP5jDG0e","label":"","style":"solid","color":""},{"source":"TGACSebHGU8geeG5","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"31aaCJqfl0BaaLvp","target":"QsqOQwJF9Beri2CK","label":"","style":"solid","color":""},{"source":"ArUZODmYLQ5aEMPc","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"ArUZODmYLQ5aEMPc","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"wF9cYazGacVXcheI","target":"yKjK0UikZSHvdK2a","label":"","style":"solid","color":""},{"source":"b5gBI4P6kP5jDG0e","target":"yKjK0UikZSHvdK2a","label":"","style":"solid","color":""},{"source":"b5gBI4P6kP5jDG0e","target":"zp67s1WXkL0EZkV0","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"yGpql5D7aTdCQJec","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"KfSl8AmmweCnZrny","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"EIGgh2XsoUZpXg9D","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"dKtrH7Txz8kqopWg","target":"EIGgh2XsoUZpXg9D","label":"","style":"solid","color":""},{"source":"n33fnLTrk85S66zw","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"oH7bdGrMOYL6CHTL","target":"3TJkudhGfYRnoO2a","label":"","style":"solid","color":""},{"source":"oH7bdGrMOYL6CHTL","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"oH7bdGrMOYL6CHTL","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"WHTVZsoHHdJBcZ5Q","target":"SU2AyzVtmW95G2Su","label":"","style":"solid","color":""},{"source":"SU2AyzVtmW95G2Su","target":"wF9cYazGacVXcheI","label":"","style":"solid","color":""},{"source":"UrsMUl1hoiKUKabh","target":"SU2AyzVtmW95G2Su","label":"","style":"solid","color":""},{"source":"jHuz3XP9xmkhu60O","target":"UrsMUl1hoiKUKabh","label":"","style":"solid","color":""},{"source":"AO8qmlpsb98tjJjs","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"AO8qmlpsb98tjJjs","target":"glruVJI27o6ndwIt","label":"","style":"solid","color":""},{"source":"glruVJI27o6ndwIt","target":"Phu61z2MYJ4biUxN","label":"","style":"solid","color":""},{"source":"AO8qmlpsb98tjJjs","target":"jHuz3XP9xmkhu60O","label":"","style":"solid","color":""},{"source":"7tGbnNsLKjyvw68R","target":"UrsMUl1hoiKUKabh","label":"","style":"solid","color":""},{"source":"CB2m58AbwAw3Vky5","target":"QsqOQwJF9Beri2CK","label":"","style":"solid","color":""},{"source":"KfSl8AmmweCnZrny","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"zp67s1WXkL0EZkV0","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"HUtZ42aP7CZFtikn","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"yKjK0UikZSHvdK2a","label":"","style":"solid","color":""},{"source":"R9VRtSimGfCZ3PWO","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"KSr1w4R7Q68zJiXS","label":"","style":"solid","color":""},{"source":"JBeZfLvkJB9QWlfA","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"BmhkAHVg1EOEIij1","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"MvrYVNa2QTQ2XJuU","label":"","style":"solid","color":""},{"source":"JBeZfLvkJB9QWlfA","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"EIGgh2XsoUZpXg9D","label":"","style":"solid","color":""},{"source":"b5gBI4P6kP5jDG0e","target":"D1wKDvC5ZnBxPBBt","label":"","style":"solid","color":""},{"source":"WHTVZsoHHdJBcZ5Q","target":"UrsMUl1hoiKUKabh","label":"","style":"solid","color":""},{"source":"wF9cYazGacVXcheI","target":"wiZ0phgcrxf5Usui","label":"","style":"solid","color":""},{"source":"wiZ0phgcrxf5Usui","target":"8XUBqfce2qsH1soY","label":"","style":"solid","color":""},{"source":"8XUBqfce2qsH1soY","target":"kZmWPbaYRIJgV9ui","label":"","style":"solid","color":""},{"source":"kZmWPbaYRIJgV9ui","target":"ZMl3tNvfSdmm5HYs","label":"","style":"solid","color":""},{"source":"wiZ0phgcrxf5Usui","target":"TsVLrbJuMsQh1QC8","label":"","style":"solid","color":""},{"source":"ZMl3tNvfSdmm5HYs","target":"huTfq6PqjX43xRAF","label":"","style":"solid","color":""},{"source":"wiZ0phgcrxf5Usui","target":"OJvC9xk1RCvcTIYK","label":"","style":"solid","color":""},{"source":"bfPPaJ7IAvPcnVgs","target":"RSgzSLTLGF6uxLzs","label":"","style":"solid","color":""},{"source":"eR2BLBlMBACWivNA","target":"bfPPaJ7IAvPcnVgs","label":"","style":"solid","color":""},{"source":"HUL1B1OAFNVQ1aq0","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"D1wKDvC5ZnBxPBBt","target":"y9V0VwxbX0zM7sqD","label":"","style":"solid","color":""},{"source":"y9V0VwxbX0zM7sqD","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"D1wKDvC5ZnBxPBBt","label":"","style":"solid","color":""},{"source":"RSgzSLTLGF6uxLzs","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"99KdJ4t5goYJcGoi","target":"cREJR0rKqFy9YFRZ","label":"","style":"solid","color":""},{"source":"cREJR0rKqFy9YFRZ","target":"n33fnLTrk85S66zw","label":"","style":"solid","color":""},{"source":"QNJqmsgjXqyOGPzV","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"EwMfnS6s95h5nrj5","label":"","style":"solid","color":""},{"source":"I4BxaobglpN0U202","target":"EwMfnS6s95h5nrj5","label":"","style":"solid","color":""},{"source":"EwMfnS6s95h5nrj5","target":"gQWMleOCSzGDYBz1","label":"","style":"solid","color":""},{"source":"Gvk2cwX1fvI9RV9e","target":"WLoGitGo8QvLniiT","label":"","style":"solid","color":""},{"source":"WLoGitGo8QvLniiT","target":"JBeZfLvkJB9QWlfA","label":"","style":"solid","color":""},{"source":"9vX5OZIpdIeJV8XQ","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"iGmGlLV56dgmwXaj","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"QUjzGQBHHmw25KIu","target":"Vcwkv0TaLltCZjL0","label":"","style":"solid","color":""},{"source":"1sdanL4cjHj22UPW","target":"JBeZfLvkJB9QWlfA","label":"","style":"solid","color":""},{"source":"3UrBKp2LwOt0uHmX","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"3UrBKp2LwOt0uHmX","target":"1sdanL4cjHj22UPW","label":"","style":"solid","color":""},{"source":"QUjzGQBHHmw25KIu","target":"JBeZfLvkJB9QWlfA","label":"","style":"solid","color":""},{"source":"bVeNiEeMync4s6Of","target":"QUjzGQBHHmw25KIu","label":"","style":"solid","color":""},{"source":"1wCz3qwxfm2pn1hG","target":"9vX5OZIpdIeJV8XQ","label":"","style":"solid","color":""},{"source":"O3aiquRUuEGxHRYo","target":"YJvNzy7uiqRp8squ","label":"","style":"solid","color":""},{"source":"HUL1B1OAFNVQ1aq0","target":"sDaM7GUfeu7AdE8J","label":"","style":"solid","color":""},{"source":"K8ElTjQCRJogZ4qT","target":"2QvxDT1zrUA3up2u","label":"","style":"solid","color":""},{"source":"hNXAyEPyAgtFC3JG","target":"TGACSebHGU8geeG5","label":"","style":"solid","color":""},{"source":"zp67s1WXkL0EZkV0","target":"jMQnnHKez5J6GpSS","label":"","style":"solid","color":""},{"source":"0BR4vL0SpAkTwxKf","target":"b5gBI4P6kP5jDG0e","label":"","style":"solid","color":""},{"source":"JBeZfLvkJB9QWlfA","target":"GnPky2zNHHmGV1YB","label":"","style":"solid","color":""}],"folders":[],"tags":[],"foundryDocs":[]}};
 </script>
   <script>
 /**
@@ -4832,7 +4987,7 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
 
   // Application State
   const AppState = {
-    activeTab: 'handouts',
+    activeTab: 'notes',
     filters: {
       storyline: 'all',
       transcriptStoryline: 'all',
@@ -5271,45 +5426,49 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
   // Encapsulated Navigation Manager
   const Navigation = {
     switchTab(tabKey, push = true) {
+      // Совместимость со старыми хешами и ссылками
+      if (tabKey === 'handouts') tabKey = 'notes';
+      if (['dice', 'games', 'transcripts', 'quotes', 'player-notes', 'npc-os'].includes(tabKey)) tabKey = 'notes';
+      if (tabKey === 'npc') tabKey = 'characters';
       AppState.activeTab = tabKey;
 
       DOM.navLinks.forEach(link => {
-        const isTarget = link.getAttribute('data-tab') === tabKey;
-        link.classList.toggle('active', isTarget);
+        link.classList.toggle('active', link.getAttribute('data-tab') === tabKey);
       });
-
-      DOM.viewPanels.forEach(panel => {
-        panel.classList.remove('active');
-      });
+      DOM.viewPanels.forEach(panel => panel.classList.remove('active'));
 
       if (tabKey === 'reader') {
         if (DOM.viewReader) DOM.viewReader.classList.add('active');
-      } else {
-        const activePanel = document.getElementById('view-' + tabKey);
-        if (activePanel) activePanel.classList.add('active');
-
-        // Re-render corresponding grid with individual error boundary
-        try {
-          if (tabKey === 'games') Grids.renderGames();
-          else if (tabKey === 'transcripts') Grids.renderTranscripts();
-          else if (tabKey === 'quotes') Grids.renderQuotes();
-          else if (tabKey === 'handouts') Grids.renderHandouts();
-          else if (tabKey === 'board') BoardView.render();
-          else if (tabKey === 'gallery') GalleryView.render();
-          else if (tabKey === 'player-notes') Grids.renderFeedbacks();
-          else if (tabKey === 'npc-os') Grids.renderNpcOs();
-          else if (tabKey === 'all-notes') Grids.renderAllNotes();
-          else if (tabKey === 'characters') Grids.renderCharacters();
-          else if (tabKey === 'dice') DiceRoller.render();
-        } catch (err) {
-          console.error(`Error rendering tab ${tabKey}:`, err);
-        }
-
-        if (push) {
-          history.pushState({ view: 'tab', tab: tabKey }, '', '#' + tabKey);
-        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
 
+      const categoryTabs = ['notes', 'locations', 'quests', 'timeline', 'docs'];
+      const panelMap = {
+        characters: 'view-characters',
+        gallery: 'view-gallery',
+        board: 'view-board',
+        search: 'view-search',
+        'all-notes': 'view-all-notes'
+      };
+      let activePanel = null;
+      if (categoryTabs.includes(tabKey)) activePanel = document.getElementById('view-handouts');
+      else if (panelMap[tabKey]) activePanel = document.getElementById(panelMap[tabKey]);
+      if (!activePanel) activePanel = document.getElementById('view-' + tabKey);
+      if (activePanel) activePanel.classList.add('active');
+
+      try {
+        if (categoryTabs.includes(tabKey)) CategoryView.render(tabKey);
+        else if (tabKey === 'search') SearchView.render();
+        else if (tabKey === 'characters') Grids.renderCharacters();
+        else if (tabKey === 'gallery') GalleryView.render();
+        else if (tabKey === 'board') BoardView.render();
+        else if (tabKey === 'all-notes') Grids.renderAllNotes();
+      } catch (err) {
+        console.error('Error rendering tab ' + tabKey + ':', err);
+      }
+
+      if (push) history.pushState({ view: 'tab', tab: tabKey }, '', '#' + tabKey);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -5863,8 +6022,11 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
         return matchFilter && matchSearch;
       });
 
+      const categoryCountEl = document.getElementById('categoryCount');
+      if (categoryCountEl) categoryCountEl.textContent = items.length;
+
       if (items.length === 0) {
-        DOM.handoutsGrid.innerHTML = '<div style="grid-column:1/-1; padding:4rem 1rem; text-align:center; color:var(--text-tertiary);">Материалы и улики не найдены</div>';
+        DOM.handoutsGrid.innerHTML = '<div style="grid-column:1/-1; padding:4rem 1rem; text-align:center; color:var(--text-tertiary);">В этом разделе пока нет материалов</div>';
         return;
       }
 
@@ -6380,6 +6542,121 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
     }
   };
 
+  // =========================================================================
+  // CATEGORY VIEWS & GLOBAL SEARCH (module-like tabs)
+  // =========================================================================
+  const CategoryView = {
+    config: {
+      notes: { category: 'Заметки', title: 'Заметки', desc: 'Записи, улики, наблюдения и слухи кампании' },
+      locations: { category: 'Локации', title: 'Локации', desc: 'Места, здания и поселения кампании' },
+      quests: { category: 'Задачи', title: 'Задачи', desc: 'Активные и завершённые задачи расследования' },
+      timeline: { category: 'Хронология', title: 'Хронология', desc: 'События и важные даты кампании' },
+      docs: { category: 'Документы', title: 'Документы', desc: 'Предметы, письма и журналы, синхронизированные из Foundry' }
+    },
+    render(tabKey) {
+      const cfg = this.config[tabKey];
+      if (!cfg) return;
+      const titleEl = document.getElementById('categoryTitle');
+      const descEl = document.getElementById('categoryDesc');
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (descEl) descEl.textContent = cfg.desc;
+      AppState.filters.handoutCategory = cfg.category;
+      Grids.renderHandouts();
+    }
+  };
+
+  const SearchView = {
+    query: '',
+    bound: false,
+    clean(value) {
+      return String(value ?? '').replace(/<[^>]*>/g, ' ')
+        .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\s+/g, ' ').trim();
+    },
+    bind() {
+      if (this.bound) return;
+      const input = document.getElementById('cbGlobalSearchInput');
+      const box = document.getElementById('cbSearchResults');
+      if (input) input.addEventListener('input', () => { this.query = input.value; this.renderResults(); });
+      if (box) box.addEventListener('click', (ev) => {
+        const item = ev.target.closest('.cb-search-item');
+        if (item) this.openResult(item.dataset.kind, item.dataset.id);
+      });
+      this.bound = true;
+    },
+    render() {
+      this.bind();
+      const input = document.getElementById('cbGlobalSearchInput');
+      if (input) {
+        if (document.activeElement !== input) input.value = this.query;
+        setTimeout(() => { try { input.focus(); } catch (e) {} }, 40);
+      }
+      this.renderResults();
+    },
+    groupItems(q, category) {
+      return (DataStore.handouts || []).filter(h => h.category === category).filter(h => {
+        const text = [h.title, h.excerpt, (h.pages || []).map(p => this.clean(p.html)).join(' ')].join(' ').toLowerCase();
+        return text.includes(q);
+      }).map(h => ({ kind: 'handout', id: h.id, title: h.title, snippet: h.excerpt || '' }));
+    },
+    renderResults() {
+      const box = document.getElementById('cbSearchResults');
+      if (!box) return;
+      const rawQuery = this.query.trim();
+      const q = rawQuery.toLowerCase();
+      if (!q) {
+        box.innerHTML = '<div class="cb-search-empty">Введите запрос — поиск идёт по заметкам, персонажам, локациям, задачам, хронологии, галерее и документам.</div>';
+        return;
+      }
+      const groups = [];
+      const pushGroup = (title, icon, items) => { if (items.length) groups.push({ title, icon, items }); };
+      pushGroup('Заметки', '📝', this.groupItems(q, 'Заметки'));
+      const npcItems = (DataStore.characters || []).filter(c =>
+        [c.name, c.role, c.bio, c.faction, c.relations].join(' ').toLowerCase().includes(q)
+      ).map(c => ({ kind: 'npc', id: c.id, title: c.name, snippet: [c.role, c.status, c.faction].filter(Boolean).join(' · ') }));
+      pushGroup('Персонажи', '🎭', npcItems);
+      pushGroup('Локации', '🗺️', this.groupItems(q, 'Локации'));
+      pushGroup('Задачи', '📜', this.groupItems(q, 'Задачи'));
+      pushGroup('Хронология', '⏳', this.groupItems(q, 'Хронология'));
+      const galleryItems = (((DataStore.cluebook && DataStore.cluebook.entries) || []).filter(e => e.tab === 'gallery'))
+        .filter(e => [e.name, e.caption, e.img].join(' ').toLowerCase().includes(q))
+        .map(e => {
+          let file = String(e.img || '').split('/').pop() || '';
+          try { file = decodeURIComponent(file); } catch (err) { /* keep */ }
+          return { kind: 'gallery', id: e.id, title: (e.name || '').trim() || 'Изображение', snippet: e.caption || file };
+        });
+      pushGroup('Галерея', '📸', galleryItems);
+      pushGroup('Документы', '🎒', this.groupItems(q, 'Документы'));
+      if (!groups.length) {
+        box.innerHTML = `<div class="cb-search-empty">По запросу «${Utils.escapeHtml(rawQuery)}» ничего не найдено.</div>`;
+        return;
+      }
+      const total = groups.reduce((n, g) => n + g.items.length, 0);
+      box.innerHTML = `<div class="cb-search-summary">Найдено: ${total}</div>` + groups.map(g => `
+        <div class="cb-search-group">
+          <div class="cb-search-group-head"><span>${g.icon}</span><span>${g.title}</span><span class="cb-search-count">${g.items.length}</span></div>
+          <div class="cb-search-list">
+            ${g.items.map(item => `<button type="button" class="cb-search-item" data-kind="${item.kind}" data-id="${Utils.escapeHtml(item.id)}">
+              <span class="cb-search-item-icon">${g.icon}</span>
+              <span class="cb-search-item-body"><strong>${Utils.escapeHtml(item.title)}</strong>${item.snippet ? `<small>${Utils.escapeHtml(item.snippet)}</small>` : ''}</span>
+            </button>`).join('')}
+          </div>
+        </div>`).join('');
+    },
+    openResult(kind, id) {
+      if (kind === 'npc') {
+        const char = (DataStore.characters || []).find(c => c.id === id);
+        if (char) {
+          Navigation.switchTab('characters', false);
+          CharactersModal.open(char, true);
+        }
+        return;
+      }
+      if (kind === 'gallery') { GalleryView.openById(id); return; }
+      const idx = (DataStore.handouts || []).findIndex(h => h.id === id);
+      if (idx >= 0) UnifiedReader.open('handout', idx, true);
+    }
+  };
+
   // Unified Single Reader Engine
   const UnifiedReader = {
     open(docType, index, push = true) {
@@ -6414,8 +6691,10 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
       } else if (docType === 'handout') {
         doc = (DataStore.handouts || [])[index];
         totalCount = (DataStore.handouts || []).length;
-        backTab = 'handouts';
-        backLabel = '← К материалам';
+        const sectionNames = { search: 'Поиск', notes: 'Заметки', locations: 'Локации', quests: 'Задачи', timeline: 'Хронология', docs: 'Документы', gallery: 'Галерея', board: 'Доска', characters: 'Персонажи', 'all-notes': 'Заметки на полях' };
+        const currentSection = sectionNames[AppState.activeTab] ? AppState.activeTab : (sectionNames[AppState.reader.sourceTab] ? AppState.reader.sourceTab : 'notes');
+        backTab = currentSection;
+        backLabel = '← ' + sectionNames[currentSection];
       }
 
       if (!doc) return;
@@ -6429,7 +6708,7 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
 
       // Update Toolbar & Back Buttons
       DOM.btnBack.textContent = backLabel;
-      DOM.btnBackBottom.textContent = backLabel.replace('← ', 'Назад к ');
+      DOM.btnBackBottom.textContent = backLabel;
 
       // Context switcher (Стенограмма <-> Саммари)
       if (docType === 'chapter') {
@@ -8335,8 +8614,6 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
     // Initialize Notes & Annotations Controller
     NotesUI.init();
 
-    // Initialize SWADE Dice Roller
-    DiceRoller.init();
 
     // Initialize ClueBook Board & Gallery
     BoardView.init();
@@ -8344,11 +8621,7 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
   }
 
   function restoreFromHash(hash) {
-    if (hash.startsWith('quotes:')) {
-      const sessionId = decodeURIComponent(hash.replace('quotes:', ''));
-      AppState.quotesSelectedSession = sessionId;
-      Navigation.switchTab('quotes', false);
-    } else if (hash.startsWith('reader:')) {
+    if (hash.startsWith('reader:')) {
       const parts = hash.split(':');
       const docType = parts[1];
       const idx = parseInt(parts[2] || '0', 10);
@@ -8360,34 +8633,37 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
         Navigation.switchTab('characters', false);
         CharactersModal.open(char, false);
       } else {
-        Navigation.switchTab('handouts', false);
+        Navigation.switchTab('notes', false);
       }
-    } else if (hash && ['games', 'transcripts', 'quotes', 'all-notes', 'handouts', 'board', 'gallery', 'player-notes', 'characters', 'npc-os', 'dice'].includes(hash)) {
-      if (hash === 'quotes') AppState.quotesSelectedSession = null;
+    } else if (hash && ['search', 'notes', 'characters', 'locations', 'quests', 'timeline', 'gallery', 'docs', 'board', 'all-notes'].includes(hash)) {
       Navigation.switchTab(hash, false);
     } else {
-      Navigation.switchTab('handouts', false);
+      Navigation.switchTab('notes', false);
     }
   }
 
-  // Update counts
-  if (DOM.gamesCount) DOM.gamesCount.textContent = DataStore.summaries.length;
-  if (DOM.transcriptsCount) DOM.transcriptsCount.textContent = DataStore.transcripts.length;
-  if (DOM.feedbacksCount) DOM.feedbacksCount.textContent = DataStore.feedbacks.length;
-  if (DOM.charsCount) DOM.charsCount.textContent = DataStore.characters.length;
-  if (DOM.handoutsCount) DOM.handoutsCount.textContent = (DataStore.handouts || []).length;
-  if (DOM.allNotesCount) DOM.allNotesCount.textContent = AnnotationsService.getAllNotesFlat().length;
-  const handoutAllBtn = document.querySelector('#handoutCategoryControls [data-category="all"]');
-  if (handoutAllBtn) handoutAllBtn.textContent = `Все материалы (${(DataStore.handouts || []).length})`;
-  const cbEntries = (DataStore.cluebook && DataStore.cluebook.entries) || [];
-  const boardCountEl = document.getElementById('boardCount');
-  if (boardCountEl) boardCountEl.textContent = cbEntries.filter((e) => e.onBoard).length;
-  const galleryCountEl = document.getElementById('galleryCount');
-  if (galleryCountEl) galleryCountEl.textContent = cbEntries.filter((e) => e.tab === 'gallery').length;
-  if (DOM.quotesCount) {
-    const totalQuotesAll = (DataStore.quotes || []).reduce((sum, q) => sum + (q.totalQuotesCount || 0), 0);
-    DOM.quotesCount.textContent = totalQuotesAll;
-  }
+  // Update counts (module-like badges in the icon rail)
+  const setRailBadge = (id, count) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(count);
+    el.style.display = count > 0 ? '' : 'none';
+  };
+  const allHandoutsForCount = DataStore.handouts || [];
+  const countCategory = (cat) => allHandoutsForCount.filter(h => h.category === cat).length;
+  const cbEntriesForCount = (DataStore.cluebook && DataStore.cluebook.entries) || [];
+  setRailBadge('notesCount', countCategory('Заметки'));
+  setRailBadge('charsCount', (DataStore.characters || []).length);
+  setRailBadge('locationsCount', countCategory('Локации'));
+  setRailBadge('questsCount', countCategory('Задачи'));
+  setRailBadge('timelineCount', countCategory('Хронология'));
+  setRailBadge('galleryCount', cbEntriesForCount.filter(e => e.tab === 'gallery').length);
+  const docsCount = countCategory('Документы');
+  setRailBadge('docsCount', docsCount);
+  const docsNavBtn = document.getElementById('navDocs');
+  if (docsNavBtn) docsNavBtn.style.display = docsCount > 0 ? '' : 'none';
+  setRailBadge('boardCount', cbEntriesForCount.filter(e => e.onBoard).length);
+  setRailBadge('allNotesCount', AnnotationsService.getAllNotesFlat().length);
 
   // Initialize
   initEvents();

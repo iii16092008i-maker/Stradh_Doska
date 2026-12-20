@@ -10,7 +10,7 @@
 
   // Application State
   const AppState = {
-    activeTab: 'handouts',
+    activeTab: 'notes',
     filters: {
       storyline: 'all',
       transcriptStoryline: 'all',
@@ -449,45 +449,49 @@
   // Encapsulated Navigation Manager
   const Navigation = {
     switchTab(tabKey, push = true) {
+      // Совместимость со старыми хешами и ссылками
+      if (tabKey === 'handouts') tabKey = 'notes';
+      if (['dice', 'games', 'transcripts', 'quotes', 'player-notes', 'npc-os'].includes(tabKey)) tabKey = 'notes';
+      if (tabKey === 'npc') tabKey = 'characters';
       AppState.activeTab = tabKey;
 
       DOM.navLinks.forEach(link => {
-        const isTarget = link.getAttribute('data-tab') === tabKey;
-        link.classList.toggle('active', isTarget);
+        link.classList.toggle('active', link.getAttribute('data-tab') === tabKey);
       });
-
-      DOM.viewPanels.forEach(panel => {
-        panel.classList.remove('active');
-      });
+      DOM.viewPanels.forEach(panel => panel.classList.remove('active'));
 
       if (tabKey === 'reader') {
         if (DOM.viewReader) DOM.viewReader.classList.add('active');
-      } else {
-        const activePanel = document.getElementById('view-' + tabKey);
-        if (activePanel) activePanel.classList.add('active');
-
-        // Re-render corresponding grid with individual error boundary
-        try {
-          if (tabKey === 'games') Grids.renderGames();
-          else if (tabKey === 'transcripts') Grids.renderTranscripts();
-          else if (tabKey === 'quotes') Grids.renderQuotes();
-          else if (tabKey === 'handouts') Grids.renderHandouts();
-          else if (tabKey === 'board') BoardView.render();
-          else if (tabKey === 'gallery') GalleryView.render();
-          else if (tabKey === 'player-notes') Grids.renderFeedbacks();
-          else if (tabKey === 'npc-os') Grids.renderNpcOs();
-          else if (tabKey === 'all-notes') Grids.renderAllNotes();
-          else if (tabKey === 'characters') Grids.renderCharacters();
-          else if (tabKey === 'dice') DiceRoller.render();
-        } catch (err) {
-          console.error(`Error rendering tab ${tabKey}:`, err);
-        }
-
-        if (push) {
-          history.pushState({ view: 'tab', tab: tabKey }, '', '#' + tabKey);
-        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
 
+      const categoryTabs = ['notes', 'locations', 'quests', 'timeline', 'docs'];
+      const panelMap = {
+        characters: 'view-characters',
+        gallery: 'view-gallery',
+        board: 'view-board',
+        search: 'view-search',
+        'all-notes': 'view-all-notes'
+      };
+      let activePanel = null;
+      if (categoryTabs.includes(tabKey)) activePanel = document.getElementById('view-handouts');
+      else if (panelMap[tabKey]) activePanel = document.getElementById(panelMap[tabKey]);
+      if (!activePanel) activePanel = document.getElementById('view-' + tabKey);
+      if (activePanel) activePanel.classList.add('active');
+
+      try {
+        if (categoryTabs.includes(tabKey)) CategoryView.render(tabKey);
+        else if (tabKey === 'search') SearchView.render();
+        else if (tabKey === 'characters') Grids.renderCharacters();
+        else if (tabKey === 'gallery') GalleryView.render();
+        else if (tabKey === 'board') BoardView.render();
+        else if (tabKey === 'all-notes') Grids.renderAllNotes();
+      } catch (err) {
+        console.error('Error rendering tab ' + tabKey + ':', err);
+      }
+
+      if (push) history.pushState({ view: 'tab', tab: tabKey }, '', '#' + tabKey);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -1041,8 +1045,11 @@
         return matchFilter && matchSearch;
       });
 
+      const categoryCountEl = document.getElementById('categoryCount');
+      if (categoryCountEl) categoryCountEl.textContent = items.length;
+
       if (items.length === 0) {
-        DOM.handoutsGrid.innerHTML = '<div style="grid-column:1/-1; padding:4rem 1rem; text-align:center; color:var(--text-tertiary);">Материалы и улики не найдены</div>';
+        DOM.handoutsGrid.innerHTML = '<div style="grid-column:1/-1; padding:4rem 1rem; text-align:center; color:var(--text-tertiary);">В этом разделе пока нет материалов</div>';
         return;
       }
 
@@ -1558,6 +1565,121 @@
     }
   };
 
+  // =========================================================================
+  // CATEGORY VIEWS & GLOBAL SEARCH (module-like tabs)
+  // =========================================================================
+  const CategoryView = {
+    config: {
+      notes: { category: 'Заметки', title: 'Заметки', desc: 'Записи, улики, наблюдения и слухи кампании' },
+      locations: { category: 'Локации', title: 'Локации', desc: 'Места, здания и поселения кампании' },
+      quests: { category: 'Задачи', title: 'Задачи', desc: 'Активные и завершённые задачи расследования' },
+      timeline: { category: 'Хронология', title: 'Хронология', desc: 'События и важные даты кампании' },
+      docs: { category: 'Документы', title: 'Документы', desc: 'Предметы, письма и журналы, синхронизированные из Foundry' }
+    },
+    render(tabKey) {
+      const cfg = this.config[tabKey];
+      if (!cfg) return;
+      const titleEl = document.getElementById('categoryTitle');
+      const descEl = document.getElementById('categoryDesc');
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (descEl) descEl.textContent = cfg.desc;
+      AppState.filters.handoutCategory = cfg.category;
+      Grids.renderHandouts();
+    }
+  };
+
+  const SearchView = {
+    query: '',
+    bound: false,
+    clean(value) {
+      return String(value ?? '').replace(/<[^>]*>/g, ' ')
+        .replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\s+/g, ' ').trim();
+    },
+    bind() {
+      if (this.bound) return;
+      const input = document.getElementById('cbGlobalSearchInput');
+      const box = document.getElementById('cbSearchResults');
+      if (input) input.addEventListener('input', () => { this.query = input.value; this.renderResults(); });
+      if (box) box.addEventListener('click', (ev) => {
+        const item = ev.target.closest('.cb-search-item');
+        if (item) this.openResult(item.dataset.kind, item.dataset.id);
+      });
+      this.bound = true;
+    },
+    render() {
+      this.bind();
+      const input = document.getElementById('cbGlobalSearchInput');
+      if (input) {
+        if (document.activeElement !== input) input.value = this.query;
+        setTimeout(() => { try { input.focus(); } catch (e) {} }, 40);
+      }
+      this.renderResults();
+    },
+    groupItems(q, category) {
+      return (DataStore.handouts || []).filter(h => h.category === category).filter(h => {
+        const text = [h.title, h.excerpt, (h.pages || []).map(p => this.clean(p.html)).join(' ')].join(' ').toLowerCase();
+        return text.includes(q);
+      }).map(h => ({ kind: 'handout', id: h.id, title: h.title, snippet: h.excerpt || '' }));
+    },
+    renderResults() {
+      const box = document.getElementById('cbSearchResults');
+      if (!box) return;
+      const rawQuery = this.query.trim();
+      const q = rawQuery.toLowerCase();
+      if (!q) {
+        box.innerHTML = '<div class="cb-search-empty">Введите запрос — поиск идёт по заметкам, персонажам, локациям, задачам, хронологии, галерее и документам.</div>';
+        return;
+      }
+      const groups = [];
+      const pushGroup = (title, icon, items) => { if (items.length) groups.push({ title, icon, items }); };
+      pushGroup('Заметки', '📝', this.groupItems(q, 'Заметки'));
+      const npcItems = (DataStore.characters || []).filter(c =>
+        [c.name, c.role, c.bio, c.faction, c.relations].join(' ').toLowerCase().includes(q)
+      ).map(c => ({ kind: 'npc', id: c.id, title: c.name, snippet: [c.role, c.status, c.faction].filter(Boolean).join(' · ') }));
+      pushGroup('Персонажи', '🎭', npcItems);
+      pushGroup('Локации', '🗺️', this.groupItems(q, 'Локации'));
+      pushGroup('Задачи', '📜', this.groupItems(q, 'Задачи'));
+      pushGroup('Хронология', '⏳', this.groupItems(q, 'Хронология'));
+      const galleryItems = (((DataStore.cluebook && DataStore.cluebook.entries) || []).filter(e => e.tab === 'gallery'))
+        .filter(e => [e.name, e.caption, e.img].join(' ').toLowerCase().includes(q))
+        .map(e => {
+          let file = String(e.img || '').split('/').pop() || '';
+          try { file = decodeURIComponent(file); } catch (err) { /* keep */ }
+          return { kind: 'gallery', id: e.id, title: (e.name || '').trim() || 'Изображение', snippet: e.caption || file };
+        });
+      pushGroup('Галерея', '📸', galleryItems);
+      pushGroup('Документы', '🎒', this.groupItems(q, 'Документы'));
+      if (!groups.length) {
+        box.innerHTML = `<div class="cb-search-empty">По запросу «${Utils.escapeHtml(rawQuery)}» ничего не найдено.</div>`;
+        return;
+      }
+      const total = groups.reduce((n, g) => n + g.items.length, 0);
+      box.innerHTML = `<div class="cb-search-summary">Найдено: ${total}</div>` + groups.map(g => `
+        <div class="cb-search-group">
+          <div class="cb-search-group-head"><span>${g.icon}</span><span>${g.title}</span><span class="cb-search-count">${g.items.length}</span></div>
+          <div class="cb-search-list">
+            ${g.items.map(item => `<button type="button" class="cb-search-item" data-kind="${item.kind}" data-id="${Utils.escapeHtml(item.id)}">
+              <span class="cb-search-item-icon">${g.icon}</span>
+              <span class="cb-search-item-body"><strong>${Utils.escapeHtml(item.title)}</strong>${item.snippet ? `<small>${Utils.escapeHtml(item.snippet)}</small>` : ''}</span>
+            </button>`).join('')}
+          </div>
+        </div>`).join('');
+    },
+    openResult(kind, id) {
+      if (kind === 'npc') {
+        const char = (DataStore.characters || []).find(c => c.id === id);
+        if (char) {
+          Navigation.switchTab('characters', false);
+          CharactersModal.open(char, true);
+        }
+        return;
+      }
+      if (kind === 'gallery') { GalleryView.openById(id); return; }
+      const idx = (DataStore.handouts || []).findIndex(h => h.id === id);
+      if (idx >= 0) UnifiedReader.open('handout', idx, true);
+    }
+  };
+
   // Unified Single Reader Engine
   const UnifiedReader = {
     open(docType, index, push = true) {
@@ -1592,8 +1714,10 @@
       } else if (docType === 'handout') {
         doc = (DataStore.handouts || [])[index];
         totalCount = (DataStore.handouts || []).length;
-        backTab = 'handouts';
-        backLabel = '← К материалам';
+        const sectionNames = { search: 'Поиск', notes: 'Заметки', locations: 'Локации', quests: 'Задачи', timeline: 'Хронология', docs: 'Документы', gallery: 'Галерея', board: 'Доска', characters: 'Персонажи', 'all-notes': 'Заметки на полях' };
+        const currentSection = sectionNames[AppState.activeTab] ? AppState.activeTab : (sectionNames[AppState.reader.sourceTab] ? AppState.reader.sourceTab : 'notes');
+        backTab = currentSection;
+        backLabel = '← ' + sectionNames[currentSection];
       }
 
       if (!doc) return;
@@ -1607,7 +1731,7 @@
 
       // Update Toolbar & Back Buttons
       DOM.btnBack.textContent = backLabel;
-      DOM.btnBackBottom.textContent = backLabel.replace('← ', 'Назад к ');
+      DOM.btnBackBottom.textContent = backLabel;
 
       // Context switcher (Стенограмма <-> Саммари)
       if (docType === 'chapter') {
@@ -3513,8 +3637,6 @@
     // Initialize Notes & Annotations Controller
     NotesUI.init();
 
-    // Initialize SWADE Dice Roller
-    DiceRoller.init();
 
     // Initialize ClueBook Board & Gallery
     BoardView.init();
@@ -3522,11 +3644,7 @@
   }
 
   function restoreFromHash(hash) {
-    if (hash.startsWith('quotes:')) {
-      const sessionId = decodeURIComponent(hash.replace('quotes:', ''));
-      AppState.quotesSelectedSession = sessionId;
-      Navigation.switchTab('quotes', false);
-    } else if (hash.startsWith('reader:')) {
+    if (hash.startsWith('reader:')) {
       const parts = hash.split(':');
       const docType = parts[1];
       const idx = parseInt(parts[2] || '0', 10);
@@ -3538,34 +3656,37 @@
         Navigation.switchTab('characters', false);
         CharactersModal.open(char, false);
       } else {
-        Navigation.switchTab('handouts', false);
+        Navigation.switchTab('notes', false);
       }
-    } else if (hash && ['games', 'transcripts', 'quotes', 'all-notes', 'handouts', 'board', 'gallery', 'player-notes', 'characters', 'npc-os', 'dice'].includes(hash)) {
-      if (hash === 'quotes') AppState.quotesSelectedSession = null;
+    } else if (hash && ['search', 'notes', 'characters', 'locations', 'quests', 'timeline', 'gallery', 'docs', 'board', 'all-notes'].includes(hash)) {
       Navigation.switchTab(hash, false);
     } else {
-      Navigation.switchTab('handouts', false);
+      Navigation.switchTab('notes', false);
     }
   }
 
-  // Update counts
-  if (DOM.gamesCount) DOM.gamesCount.textContent = DataStore.summaries.length;
-  if (DOM.transcriptsCount) DOM.transcriptsCount.textContent = DataStore.transcripts.length;
-  if (DOM.feedbacksCount) DOM.feedbacksCount.textContent = DataStore.feedbacks.length;
-  if (DOM.charsCount) DOM.charsCount.textContent = DataStore.characters.length;
-  if (DOM.handoutsCount) DOM.handoutsCount.textContent = (DataStore.handouts || []).length;
-  if (DOM.allNotesCount) DOM.allNotesCount.textContent = AnnotationsService.getAllNotesFlat().length;
-  const handoutAllBtn = document.querySelector('#handoutCategoryControls [data-category="all"]');
-  if (handoutAllBtn) handoutAllBtn.textContent = `Все материалы (${(DataStore.handouts || []).length})`;
-  const cbEntries = (DataStore.cluebook && DataStore.cluebook.entries) || [];
-  const boardCountEl = document.getElementById('boardCount');
-  if (boardCountEl) boardCountEl.textContent = cbEntries.filter((e) => e.onBoard).length;
-  const galleryCountEl = document.getElementById('galleryCount');
-  if (galleryCountEl) galleryCountEl.textContent = cbEntries.filter((e) => e.tab === 'gallery').length;
-  if (DOM.quotesCount) {
-    const totalQuotesAll = (DataStore.quotes || []).reduce((sum, q) => sum + (q.totalQuotesCount || 0), 0);
-    DOM.quotesCount.textContent = totalQuotesAll;
-  }
+  // Update counts (module-like badges in the icon rail)
+  const setRailBadge = (id, count) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(count);
+    el.style.display = count > 0 ? '' : 'none';
+  };
+  const allHandoutsForCount = DataStore.handouts || [];
+  const countCategory = (cat) => allHandoutsForCount.filter(h => h.category === cat).length;
+  const cbEntriesForCount = (DataStore.cluebook && DataStore.cluebook.entries) || [];
+  setRailBadge('notesCount', countCategory('Заметки'));
+  setRailBadge('charsCount', (DataStore.characters || []).length);
+  setRailBadge('locationsCount', countCategory('Локации'));
+  setRailBadge('questsCount', countCategory('Задачи'));
+  setRailBadge('timelineCount', countCategory('Хронология'));
+  setRailBadge('galleryCount', cbEntriesForCount.filter(e => e.tab === 'gallery').length);
+  const docsCount = countCategory('Документы');
+  setRailBadge('docsCount', docsCount);
+  const docsNavBtn = document.getElementById('navDocs');
+  if (docsNavBtn) docsNavBtn.style.display = docsCount > 0 ? '' : 'none';
+  setRailBadge('boardCount', cbEntriesForCount.filter(e => e.onBoard).length);
+  setRailBadge('allNotesCount', AnnotationsService.getAllNotesFlat().length);
 
   // Initialize
   initEvents();
