@@ -4876,7 +4876,7 @@ window.PORTO_DATA = {
         "boardX": 347,
         "boardY": 1463,
         "name": "Торговец Бильдред",
-        "img": "https://static.wikia.nocookie.net/alberons-mistake/images/8/87/Silas_Aldrebb_(2).jpg/revision/latest?cb=20180605031452",
+        "img": "portraits/torgovets-bildred.webp",
         "caption": "Большая наценка",
         "frameStyle": "polaroid",
         "cropMode": "cover",

@@ -38,6 +38,16 @@ const entries = Array.isArray(raw.entries) ? raw.entries : [];
 const links = Array.isArray(raw.links) ? raw.links : [];
 const foundryDocsRaw = Array.isArray(raw.foundryDocs) ? raw.foundryDocs : [];
 
+// Исключения для внешних картинок, которые Foundry продолжает хранить как URL:
+// на сайте они всегда заменяются на локальную копию в assets/cluebook/...
+const IMAGE_URL_EXCEPTIONS = Object.freeze({
+  'https://static.wikia.nocookie.net/alberons-mistake/images/8/87/Silas_Aldrebb_(2).jpg/revision/latest?cb=20180605031452': 'portraits/torgovets-bildred.webp'
+});
+const resolveImageRef = (value) => {
+  const key = String(value ?? '').trim();
+  return IMAGE_URL_EXCEPTIONS[key] || value;
+};
+
 // ---------------------------------------------------------------------------
 // Утилиты
 // ---------------------------------------------------------------------------
@@ -519,6 +529,7 @@ for (const d of foundryDocsRaw) {
 const cluebookEntries = entries.map((e) => {
   const copy = { ...e };
   delete copy.gmNotes;
+  if (copy.img) copy.img = resolveImageRef(copy.img);
   return copy;
 });
 

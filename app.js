@@ -8,6 +8,15 @@
   // Master Data Store
   const DataStore = window.PORTO_DATA || { summaries: [], characters: [], transcripts: [], feedbacks: [], npcFeedbacks: [], quotes: [], handouts: [] };
 
+  // Внешние ссылки на картинки, для которых на сайте используется локальная копия
+  const CB_IMAGE_URL_EXCEPTIONS = {
+    'https://static.wikia.nocookie.net/alberons-mistake/images/8/87/Silas_Aldrebb_(2).jpg/revision/latest?cb=20180605031452': 'portraits/torgovets-bildred.webp'
+  };
+  const resolveCluebookImage = (img) => {
+    const raw = String(img ?? '').trim();
+    return CB_IMAGE_URL_EXCEPTIONS[raw] || raw.replace(/^\/+/, '');
+  };
+
   // Application State
   const AppState = {
     activeTab: 'handouts',
@@ -1123,7 +1132,7 @@
         .trim();
     },
     imgUrl(img) {
-      return './assets/cluebook/' + String(img || '').replace(/^\/+/, '');
+      return './assets/cluebook/' + resolveCluebookImage(img);
     },
     colorGradient(color) {
       const c = this.COLORS[color];
@@ -1451,7 +1460,7 @@
       return (((DataStore.cluebook && DataStore.cluebook.entries) || []).filter((e) => e.tab === 'gallery'));
     },
     imgUrl(img) {
-      return './assets/cluebook/' + String(img || '').replace(/^\/+/, '');
+      return './assets/cluebook/' + resolveCluebookImage(img);
     },
     esc(text) {
       return Utils.escapeHtml(String(text ?? ''));
