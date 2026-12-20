@@ -394,7 +394,7 @@ const characters = npcList.map((e) => {
 const CATEGORIES = {
   notes: { label: 'Заметки', badgeClass: 'tag-notes', icon: '🗒️', pageName: 'Заметка' },
   locations: { label: 'Локации', badgeClass: 'tag-locations', icon: '📍', pageName: 'Локация' },
-  quests: { label: 'Задачи', badgeClass: 'tag-quests', icon: '📜', pageName: 'Задача' },
+  quests: { label: 'Задания', badgeClass: 'tag-quests', icon: '📜', pageName: 'Задание' },
   timeline: { label: 'Хронология', badgeClass: 'tag-timeline', icon: '🕰️', pageName: 'Событие' },
   foundryDocs: { label: 'Документы', badgeClass: 'tag-foundry', icon: '📦', pageName: 'Документ' }
 };
