@@ -6889,9 +6889,23 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
 
       viewport.addEventListener('wheel', (ev) => {
         ev.preventDefault();
+        if (ev.ctrlKey) {
+          const rect = viewport.getBoundingClientRect();
+          const factor = Math.exp(-ev.deltaY * 0.0014);
+          this.zoomAt(factor, ev.clientX - rect.left, ev.clientY - rect.top);
+          return;
+        }
         const rect = viewport.getBoundingClientRect();
-        const factor = Math.exp(-ev.deltaY * 0.0014);
-        this.zoomAt(factor, ev.clientX - rect.left, ev.clientY - rect.top);
+        const unit = ev.deltaMode === 1 ? 16 : (ev.deltaMode === 2 ? rect.height : 1);
+        const dx = ev.deltaX * unit;
+        const dy = ev.deltaY * unit;
+        if (ev.shiftKey && !dx) {
+          this.state.panX -= dy;
+        } else {
+          this.state.panX -= dx;
+          this.state.panY -= dy;
+        }
+        this.applyTransform();
       }, { passive: false });
 
       viewport.addEventListener('pointerdown', (ev) => {
