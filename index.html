@@ -4245,9 +4245,9 @@ html[data-theme="dark"] {
   --cb-modal-close-border: rgba(212, 175, 55, 0.2);
   --cb-modal-close-text: #d1b887;
 
-  --cb-gallery-bg: #faf8f5;
-  --cb-gallery-border: rgba(212, 175, 55, 0.18);
-  --cb-gallery-shadow: 0 10px 25px rgba(0, 0, 0, 0.48), inset 0 0 10px rgba(60, 30, 15, 0.06);
+  --cb-gallery-bg: linear-gradient(160deg, #1d1215 0%, #120b0d 100%);
+  --cb-gallery-border: #060405;
+  --cb-gallery-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.25);
 
   --cb-board-bg:
     radial-gradient(ellipse at 18% 18%, rgba(165, 31, 43, 0.16), transparent 46%),
@@ -4794,7 +4794,16 @@ html[data-theme="dark"] .cb-board-photo img {
 html[data-theme="dark"] .cb-gallery-card:not(.frame-frameless),
 html[data-theme="dark"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
   border-color: #060405;
+  background: linear-gradient(160deg, #1d1215 0%, #120b0d 100%);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.25);
 }
+html[data-theme="dark"] .cb-gallery-cap { color: #e6d4b8; }
+html[data-theme="dark"] .cb-gallery-cap span { color: #c6b49d; }
+html[data-theme="dark"] .cb-gallery-missing { color: #b9a48b; }
+html[data-theme="dark"] .cb-gallery-missing b { color: #f0e4d0; }
+html[data-theme="dark"] .cb-board-photo-cap { color: #e6d4b8; }
+html[data-theme="dark"] .cb-board-photo-fallback { color: #b9a48b; }
+html[data-theme="dark"] .cb-board-photo-fallback b { color: #f0e4d0; }
 html[data-theme="dark"] .cb-lightbox-imgwrap img {
   border: 2px solid #060405;
   box-shadow: 0 0 0 2px #060405, 0 20px 60px rgba(0, 0, 0, 0.65);
