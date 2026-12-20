@@ -4457,7 +4457,7 @@ body::before {
   content: "";
   position: fixed;
   inset: -8%;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background: var(--cb-fog-bg);
   opacity: var(--cb-fog-opacity);
@@ -4468,7 +4468,7 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background: var(--cb-vignette-bg);
 }
@@ -4479,7 +4479,7 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
 }
-.app-container { position: relative; z-index: 1; }
+.app-container { position: relative; }
 ::selection { background: var(--cb-selection-bg); color: var(--cb-selection-text); }
 ::-webkit-scrollbar-thumb { background: var(--cb-scroll-thumb); border: 1px solid var(--border-subtle); }
 ::-webkit-scrollbar-thumb:hover { background: var(--cb-scroll-thumb-hover); }
@@ -5028,5 +5028,67 @@ html[data-theme="light"] .cb-board-card.cb-btype-timeline { box-shadow: 0 10px 2
     height: 100vh;
     min-height: 0;
     border-radius: 0;
+  }
+}
+
+/* ---------- Mobile: board fills the screen under the site header ---------- */
+@media (max-width: 900px) {
+  html.cb-board-fullscreen,
+  body.cb-board-fullscreen {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    height: 100%;
+  }
+  body.cb-board-fullscreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  body.cb-board-fullscreen .mobile-top-header {
+    position: relative;
+    flex: 0 0 56px;
+    height: 56px;
+    width: 100%;
+  }
+  body.cb-board-fullscreen .app-container {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body.cb-board-fullscreen .app-main {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body.cb-board-fullscreen #view-board.active {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  body.cb-board-fullscreen #view-board .cb-board-header {
+    display: none;
+  }
+  body.cb-board-fullscreen #view-board .cb-board-viewport {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+    border: 0;
+    touch-action: none;
+    overscroll-behavior: none;
   }
 }

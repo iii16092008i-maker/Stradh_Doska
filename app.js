@@ -460,6 +460,7 @@
     switchTab(tabKey, push = true) {
       AppState.activeTab = tabKey;
       document.body.classList.toggle('cb-board-fullscreen', tabKey === 'board');
+      document.documentElement.classList.toggle('cb-board-fullscreen', tabKey === 'board');
 
       DOM.navLinks.forEach(link => {
         const isTarget = link.getAttribute('data-tab') === tabKey;
@@ -1091,7 +1092,7 @@
   // CLUEBOOK BOARD VIEW (read-only whiteboard built from exported data)
   // =========================================================================
   const BoardView = {
-    state: { zoom: 1, panX: 0, panY: 0, initialized: false, drag: null },
+    state: { zoom: 1, panX: 0, panY: 0, initialized: false, drag: null, touches: new Map(), pinch: null, suppressClick: false, suppressClickTimer: null },
     COLORS: {
       yellow: ['#fff7c2', '#ffd940'], red: ['#ffd1d1', '#ff6b6b'], green: ['#d3f9d4', '#7add80'],
       blue: ['#d8f3ff', '#6bccff'], purple: ['#f7dfff', '#d47aec'], orange: ['#fff0c7', '#ffb642'],
@@ -1260,7 +1261,43 @@
         if (ev.button === 1) ev.preventDefault();
       });
 
+      const getPinchPoints = () => Array.from(this.state.touches.values());
+      const suppressNextClick = () => {
+        this.state.suppressClick = true;
+        clearTimeout(this.state.suppressClickTimer);
+        this.state.suppressClickTimer = setTimeout(() => { this.state.suppressClick = false; }, 400);
+      };
+      const startPinch = () => {
+        const pts = getPinchPoints();
+        if (pts.length < 2) { this.state.pinch = null; return; }
+        const [a, b] = pts;
+        const rect = viewport.getBoundingClientRect();
+        const midX = (a.x + b.x) / 2 - rect.left;
+        const midY = (a.y + b.y) / 2 - rect.top;
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        this.state.pinch = {
+          dist,
+          zoom: this.state.zoom,
+          worldX: (midX - this.state.panX) / this.state.zoom,
+          worldY: (midY - this.state.panY) / this.state.zoom
+        };
+      };
+
       viewport.addEventListener('pointerdown', (ev) => {
+        if (ev.pointerType === 'touch') {
+          if (ev.cancelable) ev.preventDefault();
+          this.state.touches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+          try { viewport.setPointerCapture(ev.pointerId); } catch (err) {}
+          if (this.state.touches.size >= 2) {
+            this.state.drag = null;
+            suppressNextClick();
+            viewport.classList.remove('is-panning');
+            startPinch();
+            return;
+          }
+          this.state.drag = { x: ev.clientX, y: ev.clientY, panX: this.state.panX, panY: this.state.panY, pointerId: ev.pointerId, button: 0, moved: false };
+          return;
+        }
         if (ev.button !== 0 && ev.button !== 1) return;
         // Left drag pans from empty board space; middle-button drag pans from anywhere.
         if (ev.button === 0 && ev.target.closest('.cb-board-card')) return;
@@ -1270,6 +1307,24 @@
         try { viewport.setPointerCapture(ev.pointerId); } catch (err) {}
       });
       viewport.addEventListener('pointermove', (ev) => {
+        if (ev.pointerType === 'touch' && this.state.touches.has(ev.pointerId)) {
+          this.state.touches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+          if (this.state.pinch && this.state.touches.size >= 2) {
+            if (ev.cancelable) ev.preventDefault();
+            const [a, b] = getPinchPoints();
+            const rect = viewport.getBoundingClientRect();
+            const midX = (a.x + b.x) / 2 - rect.left;
+            const midY = (a.y + b.y) / 2 - rect.top;
+            const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+            const pinch = this.state.pinch;
+            const newZoom = Math.min(2.6, Math.max(0.1, pinch.zoom * (dist / pinch.dist)));
+            this.state.zoom = newZoom;
+            this.state.panX = midX - pinch.worldX * newZoom;
+            this.state.panY = midY - pinch.worldY * newZoom;
+            this.applyTransform();
+            return;
+          }
+        }
         const drag = this.state.drag;
         if (!drag || ev.pointerId !== drag.pointerId) return;
         const dx = ev.clientX - drag.x;
@@ -1279,16 +1334,35 @@
         this.state.panY = drag.panY + dy;
         this.applyTransform();
       });
-      const endDrag = (ev) => {
+      const finishPointer = (ev) => {
+        if (ev && ev.pointerType === 'touch') {
+          this.state.touches.delete(ev.pointerId);
+          if (this.state.pinch && this.state.touches.size < 2) {
+            this.state.pinch = null;
+            suppressNextClick();
+          }
+          if (this.state.touches.size >= 2) return;
+          if (this.state.touches.size === 1) {
+            const [id, pt] = this.state.touches.entries().next().value;
+            this.state.drag = { x: pt.x, y: pt.y, panX: this.state.panX, panY: this.state.panY, pointerId: id, button: 0, moved: true };
+            suppressNextClick();
+            return;
+          }
+        }
         if (!this.state.drag) return;
         if (ev && ev.pointerId !== undefined && ev.pointerId !== this.state.drag.pointerId) return;
-        if (this.state.drag.moved) this.state.suppressClick = true;
-        if (this.state.drag.button === 1) this.state.suppressClick = true;
+        if (this.state.drag.moved) suppressNextClick();
+        if (this.state.drag.button === 1) suppressNextClick();
         this.state.drag = null;
         viewport.classList.remove('is-panning');
       };
-      viewport.addEventListener('pointerup', endDrag);
-      viewport.addEventListener('pointercancel', endDrag);
+      viewport.addEventListener('pointerup', finishPointer);
+      viewport.addEventListener('pointercancel', finishPointer);
+
+      // Prevent iOS/Safari page scrolling and page pinch-zoom while manipulating the board.
+      viewport.addEventListener('touchmove', (ev) => {
+        if (ev.cancelable) ev.preventDefault();
+      }, { passive: false });
 
       viewport.addEventListener('click', (ev) => {
         if (ev.button !== 0) return;
