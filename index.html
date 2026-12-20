@@ -6889,42 +6889,43 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
 
       viewport.addEventListener('wheel', (ev) => {
         ev.preventDefault();
-        if (ev.ctrlKey) {
-          const rect = viewport.getBoundingClientRect();
-          const factor = Math.exp(-ev.deltaY * 0.0014);
-          this.zoomAt(factor, ev.clientX - rect.left, ev.clientY - rect.top);
-          return;
-        }
         const rect = viewport.getBoundingClientRect();
-        const unit = ev.deltaMode === 1 ? 16 : (ev.deltaMode === 2 ? rect.height : 1);
-        const dx = ev.deltaX * unit;
-        const dy = ev.deltaY * unit;
-        if (ev.shiftKey && !dx) {
-          this.state.panX -= dy;
-        } else {
-          this.state.panX -= dx;
-          this.state.panY -= dy;
-        }
-        this.applyTransform();
+        const factor = Math.exp(-ev.deltaY * 0.0014);
+        this.zoomAt(factor, ev.clientX - rect.left, ev.clientY - rect.top);
       }, { passive: false });
 
+      // Prevent browser middle-click autoscroll when panning with the mouse wheel button.
+      viewport.addEventListener('mousedown', (ev) => {
+        if (ev.button === 1) ev.preventDefault();
+      });
+      viewport.addEventListener('auxclick', (ev) => {
+        if (ev.button === 1) ev.preventDefault();
+      });
+
       viewport.addEventListener('pointerdown', (ev) => {
-        if (ev.button !== 0) return;
-        if (ev.target.closest('.cb-board-card')) return;
-        this.state.drag = { x: ev.clientX, y: ev.clientY, panX: this.state.panX, panY: this.state.panY, pointerId: ev.pointerId };
+        if (ev.button !== 0 && ev.button !== 1) return;
+        // Left drag pans from empty board space; middle-button drag pans from anywhere.
+        if (ev.button === 0 && ev.target.closest('.cb-board-card')) return;
+        if (ev.button === 1) ev.preventDefault();
+        this.state.drag = { x: ev.clientX, y: ev.clientY, panX: this.state.panX, panY: this.state.panY, pointerId: ev.pointerId, button: ev.button, moved: false };
         viewport.classList.add('is-panning');
         try { viewport.setPointerCapture(ev.pointerId); } catch (err) {}
       });
       viewport.addEventListener('pointermove', (ev) => {
         const drag = this.state.drag;
         if (!drag || ev.pointerId !== drag.pointerId) return;
-        this.state.panX = drag.panX + (ev.clientX - drag.x);
-        this.state.panY = drag.panY + (ev.clientY - drag.y);
+        const dx = ev.clientX - drag.x;
+        const dy = ev.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
+        this.state.panX = drag.panX + dx;
+        this.state.panY = drag.panY + dy;
         this.applyTransform();
       });
       const endDrag = (ev) => {
         if (!this.state.drag) return;
         if (ev && ev.pointerId !== undefined && ev.pointerId !== this.state.drag.pointerId) return;
+        if (this.state.drag.moved) this.state.suppressClick = true;
+        if (this.state.drag.button === 1) this.state.suppressClick = true;
         this.state.drag = null;
         viewport.classList.remove('is-panning');
       };
@@ -6932,6 +6933,11 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"торговец-бил
       viewport.addEventListener('pointercancel', endDrag);
 
       viewport.addEventListener('click', (ev) => {
+        if (ev.button !== 0) return;
+        if (this.state.suppressClick) {
+          this.state.suppressClick = false;
+          return;
+        }
         const pin = ev.target.closest('.cb-btype-pins');
         if (pin) {
           pin.classList.toggle('is-open');
