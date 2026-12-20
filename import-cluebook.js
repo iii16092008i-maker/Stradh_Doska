@@ -132,6 +132,12 @@ function tokenizeLinks(rawValue) {
   };
   let s = String(rawValue ?? '');
 
+  // Foundry-enriched content links: <a class="content-link" data-uuid="Item.xxx">…</a>
+  s = s.replace(/<a\b[^>]*\bdata-uuid\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (match, uuid, inner) => {
+    const text = plainText(inner) || uuidFallbackLabel(uuid);
+    return placeholder(`<a class="cb-inline-link" data-foundry-uuid="${esc(uuid)}" title="${esc(text)}" role="link" tabindex="0">${esc(text)}</a>`);
+  });
+
   s = s.replace(MENTION_RE, (match, id, name, custom) => {
     const label = (custom && custom.trim()) || name || id || 'Запись';
     return placeholder(`<a class="cb-inline-link" data-cluebook-entry="${esc(id)}" title="${esc(name || '')}" role="link" tabindex="0">${esc(label)}</a>`);
