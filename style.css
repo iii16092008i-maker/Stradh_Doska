@@ -4779,9 +4779,9 @@ html[data-theme="dark"] .cb-board-photo img {
 }
 html[data-theme="dark"] .cb-gallery-card:not(.frame-frameless),
 html[data-theme="dark"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
-  border-color: #060405;
+  border: 2px solid #a51f2b;
   background: linear-gradient(160deg, #1d1215 0%, #120b0d 100%);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 1px #060405, 0 0 16px rgba(165, 31, 43, 0.35), 0 10px 25px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.25);
 }
 html[data-theme="dark"] .cb-gallery-cap { color: #e6d4b8; }
 html[data-theme="dark"] .cb-gallery-cap span { color: #c6b49d; }
