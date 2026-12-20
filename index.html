@@ -4784,15 +4784,20 @@ html[data-theme="dark"] .cb-gallery-img,
 html[data-theme="dark"] .cb-board-photo {
   border: 2px solid #060405;
   background-color: #0b0709;
-  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 1px #060405, 0 0 12px rgba(0, 0, 0, 0.45);
 }
 html[data-theme="dark"] .cb-gallery-img img,
 html[data-theme="dark"] .cb-board-photo img {
   border: 1px solid rgba(0, 0, 0, 0.85);
   background-color: #0b0709;
 }
+html[data-theme="dark"] .cb-gallery-card:not(.frame-frameless),
+html[data-theme="dark"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
+  border-color: #060405;
+}
 html[data-theme="dark"] .cb-lightbox-imgwrap img {
   border: 2px solid #060405;
+  box-shadow: 0 0 0 2px #060405, 0 20px 60px rgba(0, 0, 0, 0.65);
 }
 
 /* ==========================================================================
