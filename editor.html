@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClueBook Editor | Редактор кампании</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+
+<header class="ed-topbar">
+  <div class="ed-brand">
+    <div class="ed-logo">📖</div>
+    <div class="ed-brand-text">
+      <h1>ClueBook <span>Editor</span></h1>
+      <small id="edFileLabel">cluebook.json</small>
+    </div>
+  </div>
+  <div class="ed-top-actions">
+    <span class="ed-save-status" id="edSaveStatus">Загрузка…</span>
+    <button class="ed-btn" id="edBtnTags" title="Управление тегами">🏷️ Теги</button>
+    <button class="ed-btn" id="edBtnFolders" title="Папки текущей вкладки">📁 Папки</button>
+    <button class="ed-btn" id="edBtnImport" title="Импорт JSON ClueBook">📥 Импорт</button>
+    <button class="ed-btn" id="edBtnExport" title="Экспорт JSON ClueBook">📤 Экспорт</button>
+    <button class="ed-btn primary" id="edBtnSave" title="Сохранить на сервере (Ctrl+S)">💾 Сохранить</button>
+    <a class="ed-btn" href="index.html" target="_blank" rel="noopener" title="Открыть читателя">👁 Читатель</a>
+  </div>
+</header>
+
+<div class="ed-layout">
+  <aside class="ed-sidebar">
+    <div class="ed-sidebar-title">Разделы</div>
+    <nav id="edTabs" class="ed-tabs"></nav>
+
+    <div class="ed-sidebar-footer">
+      <div class="ed-sidebar-title">Вид списка</div>
+      <div class="ed-viewmodes" id="edViewModes">
+        <button class="ed-mode-btn active" data-mode="grid" title="Сетка">▦ Сетка</button>
+        <button class="ed-mode-btn" data-mode="compact" title="Компактно">☰ Список</button>
+        <button class="ed-mode-btn" data-mode="list" title="Подробно">📋 Карточки</button>
+      </div>
+      <div class="ed-side-stats" id="edSideStats"></div>
+    </div>
+  </aside>
+
+  <main class="ed-main">
+    <div class="ed-view-header">
+      <div class="ed-view-title">
+        <h2 id="edViewTitle">Заметки</h2>
+        <p id="edViewDesc">Записи, улики и наблюдения кампании</p>
+      </div>
+      <button class="ed-btn primary" id="edAddEntryBtn">＋ Добавить</button>
+    </div>
+
+    <div class="ed-toolbar" id="edListToolbar">
+      <div class="ed-search">
+        <span>🔍</span>
+        <input type="text" id="edSearch" placeholder="Поиск по названию и тексту...">
+      </div>
+      <div id="edFilterChips" class="ed-chips"></div>
+      <select id="edFolderFilter" class="ed-select" title="Папка"></select>
+      <select id="edSortSelect" class="ed-select" title="Сортировка">
+        <option value="manual">Сортировка: вручную</option>
+        <option value="newest">Сначала новые</option>
+        <option value="oldest">Сначала старые</option>
+        <option value="alpha">По алфавиту</option>
+      </select>
+    </div>
+
+    <section id="edListView">
+      <div id="edListContent"></div>
+    </section>
+
+    <section id="edBoardView" style="display: none;">
+      <div class="ed-board-toolbar">
+        <div class="ed-board-tools-group">
+          <button class="ed-btn" data-board-action="fit" title="Показать всю доску">⤢ Вписать</button>
+          <button class="ed-btn" data-board-action="zoom-out" title="Уменьшить">−</button>
+          <span class="ed-zoom-label" id="edZoomLabel">100%</span>
+          <button class="ed-btn" data-board-action="zoom-in" title="Увеличить">＋</button>
+        </div>
+        <div class="ed-board-tools-group">
+          <button class="ed-btn" id="edBtnConnect" title="Кликните по двум карточкам, чтобы создать связь">🔗 Связать</button>
+          <button class="ed-btn" id="edBtnAddPin" title="Кликните по доске, чтобы поставить пин (Alt+клик тоже работает)">📌 Добавить пин</button>
+          <button class="ed-btn" id="edBtnAddLabel" title="Кликните по доске, чтобы добавить подпись">🏷️ Добавить подпись</button>
+        </div>
+        <div class="ed-board-hint" id="edBoardHint">Перетаскивайте карточки, тяните за угол для размера, клик открывает редактор. Связи: «Связать» → две карточки.</div>
+      </div>
+      <div class="ed-board-viewport" id="edBoardViewport">
+        <div class="ed-board-stage" id="edBoardStage"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button class="ed-fab" id="edFab" title="Создать карточку">＋</button>
+<div class="ed-fab-menu" id="edFabMenu" style="display: none;"></div>
+
+<!-- Модальные окна (наполняются из JS) -->
+<div class="ed-modal-overlay" id="edEditModal" style="display: none;"></div>
+<div class="ed-modal-overlay" id="edLinkModal" style="display: none;"></div>
+<div class="ed-manage-modal-overlay" id="edManageModal" style="display: none;"></div>
+
+<input type="file" id="edImportFile" accept="application/json,.json" hidden>
+<div class="ed-toast" id="edToast"></div>
+
+<div class="ed-error-overlay" id="edErrorOverlay" style="display: none;">
+  <div class="ed-error-card">
+    <div class="ed-error-icon">⚙️</div>
+    <h2>Редактору нужен локальный сервер</h2>
+    <p id="edErrorText">Не удалось подключиться к API редактора.</p>
+    <p>Запустите в папке сайта команду:</p>
+    <pre>node server.js</pre>
+    <p>и откройте <b>http://127.0.0.1:8765/editor.html</b>. Сервер будет напрямую сохранять изменения в <code>cluebook.json</code> и пересобирать сайт.</p>
+    <button class="ed-btn primary" onclick="location.reload()">Повторить</button>
+  </div>
+</div>
+
+<script src="editor.js"></script>
+</body>
+</html>
