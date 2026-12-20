@@ -1107,6 +1107,8 @@
       return String(value ?? '')
         .replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g, '$1')
         .replace(/\[\[qnmention:[^\]]*?:([^\]]+)\]\]/g, '$1')
+        .replace(/\{\s*"type"\s*:\s*"[^"]+"\s*,\s*"uuid"\s*:\s*"([^"]+)"\s*\}/g, '$1')
+        .replace(/\{\s*"uuid"\s*:\s*"([^"]+)"\s*,\s*"type"\s*:\s*"[^"]+"\s*\}/g, '$1')
         .replace(/<br\s*\/?>/gi, '\n')
         .replace(/<\/(p|div|li|h[1-6])>/gi, '\n')
         .replace(/<[^>]+>/g, '')
@@ -3374,6 +3376,48 @@
     // Interactive Markdown Links in Reader
     if (DOM.readerBody) {
       DOM.readerBody.addEventListener('click', (e) => {
+        // Inline ClueBook links: [[qnmention:...]] / @UUID[...] / {"type":"Item","uuid":...}
+        const cbLink = e.target.closest('a.cb-inline-link');
+        if (cbLink) {
+          e.preventDefault();
+          const linkedEntryId = cbLink.getAttribute('data-cluebook-entry');
+          const linkedUuid = cbLink.getAttribute('data-foundry-uuid');
+          if (linkedEntryId) {
+            const entry = (BoardView.getEntries() || []).find((entry) => entry.id === linkedEntryId);
+            if (!entry) {
+              Utils.showToast('Карточка ClueBook не найдена в публичном архиве');
+              return;
+            }
+            if (entry.tab === 'gallery') {
+              GalleryView.openById(entry.id);
+              return;
+            }
+            if (entry.tab === 'npc') {
+              const char = (DataStore.characters || []).find((c) => c.cluebookId === entry.id);
+              if (char) {
+                Navigation.switchTab('characters', false);
+                CharactersModal.open(char, true);
+              } else {
+                Utils.showToast('Персонаж не найден в публичном архиве');
+              }
+              return;
+            }
+            const idx = (DataStore.handouts || []).findIndex((h) => h.cluebookId === entry.id || h.id === entry.id);
+            if (idx >= 0) UnifiedReader.open('handout', idx, true);
+            else Utils.showToast('Материал не найден в публичном архиве');
+            return;
+          }
+          if (linkedUuid) {
+            const idx = (DataStore.handouts || []).findIndex((h) =>
+              h.foundryUuid === linkedUuid || (Array.isArray(h.foundryAliases) && h.foundryAliases.includes(linkedUuid))
+            );
+            if (idx >= 0) UnifiedReader.open('handout', idx, true);
+            else Utils.showToast('Документ Foundry ещё не синхронизирован на сайт — нажмите «Синхронизировать» в модуле');
+            return;
+          }
+          return;
+        }
+
         const link = e.target.closest('a.reader-link');
         if (!link) return;
         const href = decodeURIComponent(link.getAttribute('data-href') || link.getAttribute('href') || '');
@@ -3398,6 +3442,14 @@
         if (char) {
           CharactersModal.open(char, true);
           return;
+        }
+      });
+      DOM.readerBody.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const cbLink = e.target.closest && e.target.closest('a.cb-inline-link');
+        if (cbLink) {
+          e.preventDefault();
+          cbLink.click();
         }
       });
     }

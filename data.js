@@ -333,7 +333,7 @@ window.PORTO_DATA = {
         {
           "id": "3TJkudhGfYRnoO2a-p1",
           "name": "Заметка",
-          "html": "<p>Письмо Страда</p>\n<p><strong>Связанные записи:</strong> Страд Фон Зарович III</p>"
+          "html": "<p><a class=\"cb-inline-link\" data-foundry-uuid=\"Item.XrvHNsTc4U1urqDe\" title=\"Письмо Страда\" role=\"link\" tabindex=\"0\">Письмо Страда</a></p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III</a></p>"
         }
       ]
     },
@@ -399,7 +399,7 @@ window.PORTO_DATA = {
         {
           "id": "eR2BLBlMBACWivNA-p1",
           "name": "Заметка",
-          "html": "<p>Магическое(очерование)</p>\n<p><strong>Связанные записи:</strong> Карги</p>"
+          "html": "<p>Магическое(очерование)</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"bfPPaJ7IAvPcnVgs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Карги\">Карги</a></p>"
         }
       ]
     },
@@ -421,7 +421,7 @@ window.PORTO_DATA = {
         {
           "id": "bfPPaJ7IAvPcnVgs-p1",
           "name": "Заметка",
-          "html": "<p>повязаны с демонами<br>3</p>\n<p><strong>Связанные записи:</strong> Мельница, Сонное печенье</p>"
+          "html": "<p>повязаны с демонами<br>3</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"RSgzSLTLGF6uxLzs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мельница\">Мельница</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"eR2BLBlMBACWivNA\" role=\"link\" tabindex=\"0\" title=\"Открыть: Сонное печенье\">Сонное печенье</a></p>"
         }
       ]
     },
@@ -443,7 +443,7 @@ window.PORTO_DATA = {
         {
           "id": "ZMl3tNvfSdmm5HYs-p1",
           "name": "Заметка",
-          "html": "<p>она осталось у Мэри принадлежала Гертруды<br>&quot;Нет веселья без Блинского&quot;</p>\n<p><strong>Связанные записи:</strong> Найти Гертруду, Блиские</p>"
+          "html": "<p>она осталось у Мэри принадлежала Гертруды<br>&quot;Нет веселья без Блинского&quot;</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"kZmWPbaYRIJgV9ui\" role=\"link\" tabindex=\"0\" title=\"Открыть: Найти Гертруду\">Найти Гертруду</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"huTfq6PqjX43xRAF\" role=\"link\" tabindex=\"0\" title=\"Открыть: Блиские\">Блиские</a></p>"
         }
       ]
     },
@@ -465,7 +465,7 @@ window.PORTO_DATA = {
         {
           "id": "huTfq6PqjX43xRAF-p1",
           "name": "Заметка",
-          "html": "<p><em>Текст заметки отсутствует.</em></p>\n<p><strong>Связанные записи:</strong> Кукла</p>"
+          "html": "<p><em>Текст заметки отсутствует.</em></p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла</a></p>"
         }
       ]
     },
@@ -487,7 +487,7 @@ window.PORTO_DATA = {
         {
           "id": "I4BxaobglpN0U202-p1",
           "name": "Заметка",
-          "html": "<p><em>Текст заметки отсутствует.</em></p>\n<p><strong>Связанные записи:</strong> Склад Арасаки</p>"
+          "html": "<p><em>Текст заметки отсутствует.</em></p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"EwMfnS6s95h5nrj5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Склад Арасаки\">Склад Арасаки</a></p>"
         }
       ]
     },
@@ -509,7 +509,7 @@ window.PORTO_DATA = {
         {
           "id": "K8ElTjQCRJogZ4qT-p1",
           "name": "Заметка",
-          "html": "<p>Я написал предысторию в формате скандинавской саги (сам):<br>Услышьте историю о подвигах ратных!<br>Есть там печали и невзгоды, и радость житейская.<br>Начну я началом, закончу концом,<br>как положено истории славной.</p>\n<p>В фьордах узорных произошла история эта:<br>повстречал рыцарь отважный деву прекрасную.<br>Из рода троллей была дева,<br>но, ночь отоспавши у ней в объятьях,<br>ушёл воин с лучами светила небесного,<br>оставив лишь плащ да щит обрамлённый.</p>\n<p>От союза того малыш уродился,<br>что сей песни герой, наследник трона пещерного.<br>Много подвигов ему судьба уготовила.</p>\n<p>Первая беда пришла от отца нового:<br>невзлюбил он сына старшего,<br>и невзлюбили его братья младшие.<br>Раз поспорил сын своевольный с родителем крупным,<br>да кинул тот полукровку в костровище  жалящее.<br>Ушёл отрок, щит родной захвативши,<br>огонь проклиная отныне.</p>\n<p>Долго скитался изгой из обоих миров.<br>Пришёл в поселение людское —<br>не сразу приняли странника, монстром считали,<br>но убедил он народ в намереньях праведных,<br>принял люд его, как подобает разумному.</p>\n<p>Однако понял герой, что не мил ему уют городской<br>и не каждый суть его готов принять,<br>и отправился он в набеги былинные<br>за славой долгожданной —<br>отца отыскать истинного и показать удаль Вапракову.</p>\n<p>Странствовал долго герой по морю бурному,<br>много повидал городов,<br>но завела судьба его в земли невиданные,<br>в туман зачарованный.</p>\n<p><strong>Связанные записи:</strong> Вегур</p>"
+          "html": "<p>Я написал предысторию в формате скандинавской саги (сам):<br>Услышьте историю о подвигах ратных!<br>Есть там печали и невзгоды, и радость житейская.<br>Начну я началом, закончу концом,<br>как положено истории славной.</p>\n<p>В фьордах узорных произошла история эта:<br>повстречал рыцарь отважный деву прекрасную.<br>Из рода троллей была дева,<br>но, ночь отоспавши у ней в объятьях,<br>ушёл воин с лучами светила небесного,<br>оставив лишь плащ да щит обрамлённый.</p>\n<p>От союза того малыш уродился,<br>что сей песни герой, наследник трона пещерного.<br>Много подвигов ему судьба уготовила.</p>\n<p>Первая беда пришла от отца нового:<br>невзлюбил он сына старшего,<br>и невзлюбили его братья младшие.<br>Раз поспорил сын своевольный с родителем крупным,<br>да кинул тот полукровку в костровище  жалящее.<br>Ушёл отрок, щит родной захвативши,<br>огонь проклиная отныне.</p>\n<p>Долго скитался изгой из обоих миров.<br>Пришёл в поселение людское —<br>не сразу приняли странника, монстром считали,<br>но убедил он народ в намереньях праведных,<br>принял люд его, как подобает разумному.</p>\n<p>Однако понял герой, что не мил ему уют городской<br>и не каждый суть его готов принять,<br>и отправился он в набеги былинные<br>за славой долгожданной —<br>отца отыскать истинного и показать удаль Вапракову.</p>\n<p>Странствовал долго герой по морю бурному,<br>много повидал городов,<br>но завела судьба его в земли невиданные,<br>в туман зачарованный.</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"2QvxDT1zrUA3up2u\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вегур\">Вегур</a></p>"
         }
       ]
     },
@@ -641,7 +641,7 @@ window.PORTO_DATA = {
         {
           "id": "yGpql5D7aTdCQJec-p1",
           "name": "Локация",
-          "html": "<p>Кров и вины<br>3мм - Стакан Вина<br> 30мм Кувшин<br>Сидят Демоны</p>\n<p><strong>Связанные записи:</strong> Боровия</p>"
+          "html": "<p>Кров и вины<br>3мм - Стакан Вина<br> 30мм Кувшин<br>Сидят Демоны</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия</a></p>"
         }
       ]
     },
@@ -663,7 +663,7 @@ window.PORTO_DATA = {
         {
           "id": "yKjK0UikZSHvdK2a-p1",
           "name": "Локация",
-          "html": "<p>Деревня откуда ехал Виктор</p>\n<p><strong>Связанные записи:</strong> Боровия, Виктор</p>"
+          "html": "<p>Деревня откуда ехал Виктор</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор</a></p>"
         }
       ]
     },
@@ -685,7 +685,7 @@ window.PORTO_DATA = {
         {
           "id": "TGACSebHGU8geeG5-p1",
           "name": "Локация",
-          "html": "<p>Замок Рядом</p>\n<p><strong>Связанные записи:</strong> Боровия, Страд Фон Зарович III, Поход на Страда (повторился нежитью)</p>"
+          "html": "<p>Замок Рядом</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"wF9cYazGacVXcheI\" role=\"link\" tabindex=\"0\" title=\"Открыть: Боровия\">Боровия</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"AO8qmlpsb98tjJjs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поход на Страда (повторился нежитью)\">Поход на Страда (повторился нежитью)</a></p>"
         }
       ]
     },
@@ -729,7 +729,7 @@ window.PORTO_DATA = {
         {
           "id": "wF9cYazGacVXcheI-p1",
           "name": "Локация",
-          "html": "<p><strong>Владелец:</strong> Исморк</p>\n<p>Древня<br>не платить серебром</p>\n<p><strong>Связанные записи:</strong> Виктор, Равенловт, Рвания, Коляныч, Кровь и вина, Страд Фон Зарович III, Безумная Мэри</p>"
+          "html": "<p><strong>Владелец:</strong> Исморк</p>\n<p>Древня<br>не платить серебром</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"TGACSebHGU8geeG5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Равенловт\">Равенловт</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"yKjK0UikZSHvdK2a\" role=\"link\" tabindex=\"0\" title=\"Открыть: Рвания\">Рвания</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"99KdJ4t5goYJcGoi\" role=\"link\" tabindex=\"0\" title=\"Открыть: Коляныч\">Коляныч</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"yGpql5D7aTdCQJec\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кровь и вина\">Кровь и вина</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"oH7bdGrMOYL6CHTL\" role=\"link\" tabindex=\"0\" title=\"Открыть: Страд Фон Зарович III\">Страд Фон Зарович III</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"wiZ0phgcrxf5Usui\" role=\"link\" tabindex=\"0\" title=\"Открыть: Безумная Мэри\">Безумная Мэри</a></p>"
         }
       ]
     },
@@ -751,7 +751,7 @@ window.PORTO_DATA = {
         {
           "id": "y9V0VwxbX0zM7sqD-p1",
           "name": "Локация",
-          "html": "<p><em>Описание отсутствует.</em></p>\n<p><strong>Связанные записи:</strong> Аргин Восхольд, Валаки</p>"
+          "html": "<p><em>Описание отсутствует.</em></p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"D1wKDvC5ZnBxPBBt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Аргин Восхольд\">Аргин Восхольд</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a></p>"
         }
       ]
     },
@@ -773,7 +773,7 @@ window.PORTO_DATA = {
         {
           "id": "D1wKDvC5ZnBxPBBt-p1",
           "name": "Локация",
-          "html": "<p>Крепость с призраками</p>\n<p><strong>Связанные записи:</strong> Виктор, Поселение полу эльфов, Валаки</p>"
+          "html": "<p>Крепость с призраками</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"y9V0VwxbX0zM7sqD\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поселение полу эльфов\">Поселение полу эльфов</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a></p>"
         }
       ]
     },
@@ -795,7 +795,7 @@ window.PORTO_DATA = {
         {
           "id": "9vX5OZIpdIeJV8XQ-p1",
           "name": "Локация",
-          "html": "<p><strong>Владелец:</strong> Валкас</p>\n<p>Хорошо защищённый деревни дальше по дороге мимо шатра<br>Праздник каждый день</p>\n<p><strong>Связанные записи:</strong> Помочь Ирине добраться до Валаки, Барон Варгас Волакович, Мистр в крутой Шляпе, Постоялый Двор Синяя Вода, Джэк, Поселение полу эльфов, Аргин Восхольд, Мельница, Склад Арасаки, Мисс Фиона Вахтерхаус, Подкормленный Висельник</p>"
+          "html": "<p><strong>Владелец:</strong> Валкас</p>\n<p>Хорошо защищённый деревни дальше по дороге мимо шатра<br>Праздник каждый день</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"KfSl8AmmweCnZrny\" role=\"link\" tabindex=\"0\" title=\"Открыть: Помочь Ирине добраться до Валаки\">Помочь Ирине добраться до Валаки</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"JBeZfLvkJB9QWlfA\" role=\"link\" tabindex=\"0\" title=\"Открыть: Барон Варгас Волакович\">Барон Варгас Волакович</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"BmhkAHVg1EOEIij1\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мистр в крутой Шляпе\">Мистр в крутой Шляпе</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"MvrYVNa2QTQ2XJuU\" role=\"link\" tabindex=\"0\" title=\"Открыть: Постоялый Двор Синяя Вода\">Постоялый Двор Синяя Вода</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"HUL1B1OAFNVQ1aq0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Джэк\">Джэк</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"y9V0VwxbX0zM7sqD\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поселение полу эльфов\">Поселение полу эльфов</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"D1wKDvC5ZnBxPBBt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Аргин Восхольд\">Аргин Восхольд</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"RSgzSLTLGF6uxLzs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мельница\">Мельница</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"EwMfnS6s95h5nrj5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Склад Арасаки\">Склад Арасаки</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"1wCz3qwxfm2pn1hG\" role=\"link\" tabindex=\"0\" title=\"Открыть: Подкормленный Висельник\">Подкормленный Висельник</a></p>"
         }
       ]
     },
@@ -817,7 +817,7 @@ window.PORTO_DATA = {
         {
           "id": "MvrYVNa2QTQ2XJuU-p1",
           "name": "Локация",
-          "html": "<p>3,5 зм на двоих<br>3мм вино</p>\n<p><strong>Связанные записи:</strong> Валаки</p>"
+          "html": "<p>3,5 зм на двоих<br>3мм вино</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a></p>"
         }
       ]
     },
@@ -839,7 +839,7 @@ window.PORTO_DATA = {
         {
           "id": "EwMfnS6s95h5nrj5-p1",
           "name": "Локация",
-          "html": "<p>У восточных  ворот цены х5</p>\n<p><strong>Связанные записи:</strong> Валаки, Повозка Весёлый Шатёр Рики-Тави, Гюнтер Арасек</p>"
+          "html": "<p>У восточных  ворот цены х5</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"I4BxaobglpN0U202\" role=\"link\" tabindex=\"0\" title=\"Открыть: Повозка Весёлый Шатёр Рики-Тави\">Повозка Весёлый Шатёр Рики-Тави</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"gQWMleOCSzGDYBz1\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гюнтер Арасек\">Гюнтер Арасек</a></p>"
         }
       ]
     },
@@ -861,7 +861,7 @@ window.PORTO_DATA = {
         {
           "id": "zp67s1WXkL0EZkV0-p1",
           "name": "Локация",
-          "html": "<p>Народ постоянных странствий и деревня 2 часа торгует зелье от тумана</p>\n<p><strong>Связанные записи:</strong> Виктор, Съездить В Вистани</p>"
+          "html": "<p>Народ постоянных странствий и деревня 2 часа торгует зелье от тумана</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"b5gBI4P6kP5jDG0e\" role=\"link\" tabindex=\"0\" title=\"Открыть: Виктор\">Виктор</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"jMQnnHKez5J6GpSS\" role=\"link\" tabindex=\"0\" title=\"Открыть: Съездить В Вистани\">Съездить В Вистани</a></p>"
         }
       ]
     },
@@ -883,7 +883,7 @@ window.PORTO_DATA = {
         {
           "id": "RSgzSLTLGF6uxLzs-p1",
           "name": "Локация",
-          "html": "<p>Там обитают злобные бабки очень проклятая штука</p>\n<p><strong>Связанные записи:</strong> Карги, Валаки</p>"
+          "html": "<p>Там обитают злобные бабки очень проклятая штука</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"bfPPaJ7IAvPcnVgs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Карги\">Карги</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a></p>"
         }
       ]
     },
@@ -905,7 +905,7 @@ window.PORTO_DATA = {
         {
           "id": "kZmWPbaYRIJgV9ui-p1",
           "name": "Задание",
-          "html": "<p><strong>Статус:</strong> Активно</p>\n<p>Найти Гертруду</p>\n<p><strong>Связанные записи:</strong> Гертруда, Кукла</p>"
+          "html": "<p><strong>Статус:</strong> Активно</p>\n<p>Найти Гертруду</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"8XUBqfce2qsH1soY\" role=\"link\" tabindex=\"0\" title=\"Открыть: Гертруда\">Гертруда</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"ZMl3tNvfSdmm5HYs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Кукла\">Кукла</a></p>"
         }
       ]
     },
@@ -927,7 +927,7 @@ window.PORTO_DATA = {
         {
           "id": "KfSl8AmmweCnZrny-p1",
           "name": "Задание",
-          "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Помочь Ирине добраться до Валаки</p>\n<p><strong>Связанные записи:</strong> Ирина, Валаки</p>"
+          "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Помочь Ирине добраться до Валаки</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"9vX5OZIpdIeJV8XQ\" role=\"link\" tabindex=\"0\" title=\"Открыть: Валаки\">Валаки</a></p>"
         }
       ]
     },
@@ -949,7 +949,7 @@ window.PORTO_DATA = {
         {
           "id": "QNJqmsgjXqyOGPzV-p1",
           "name": "Задание",
-          "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Снять проклятие с Ирины</p>\n<p><strong>Связанные записи:</strong> Ирина</p>"
+          "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Снять проклятие с Ирины</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"sDaM7GUfeu7AdE8J\" role=\"link\" tabindex=\"0\" title=\"Открыть: Ирина\">Ирина</a></p>"
         }
       ]
     },
@@ -971,7 +971,7 @@ window.PORTO_DATA = {
         {
           "id": "jMQnnHKez5J6GpSS-p1",
           "name": "Задание",
-          "html": "<p><strong>Статус:</strong> Активно</p>\n<p>Съездить В Вистани</p>\n<p><strong>Связанные записи:</strong> Вистани</p>"
+          "html": "<p><strong>Статус:</strong> Активно</p>\n<p>Съездить В Вистани</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"zp67s1WXkL0EZkV0\" role=\"link\" tabindex=\"0\" title=\"Открыть: Вистани\">Вистани</a></p>"
         }
       ]
     },
@@ -993,7 +993,7 @@ window.PORTO_DATA = {
         {
           "id": "Vcwkv0TaLltCZjL0-p1",
           "name": "Задание",
-          "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Помочь Леди Вархаус<br>Решить свергнуть бургамистра</p>\n<p><strong>Связанные записи:</strong> Мисс Фиона Вахтерхаус</p>"
+          "html": "<p><strong>Статус:</strong> Выполнено</p>\n<p>Помочь Леди Вархаус<br>Решить свергнуть бургамистра</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"QUjzGQBHHmw25KIu\" role=\"link\" tabindex=\"0\" title=\"Открыть: Мисс Фиона Вахтерхаус\">Мисс Фиона Вахтерхаус</a></p>"
         }
       ]
     },
@@ -1015,7 +1015,7 @@ window.PORTO_DATA = {
         {
           "id": "AO8qmlpsb98tjJjs-p1",
           "name": "Событие",
-          "html": "<p>Поход на Страда (повторился нежитью)</p>\n<p><strong>Связанные записи:</strong> Равенловт, Волшебник, Сын Доновича прокляли</p>"
+          "html": "<p>Поход на Страда (повторился нежитью)</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"TGACSebHGU8geeG5\" role=\"link\" tabindex=\"0\" title=\"Открыть: Равенловт\">Равенловт</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"glruVJI27o6ndwIt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Волшебник\">Волшебник</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"jHuz3XP9xmkhu60O\" role=\"link\" tabindex=\"0\" title=\"Открыть: Сын Доновича прокляли\">Сын Доновича прокляли</a></p>"
         }
       ]
     },
@@ -1037,7 +1037,7 @@ window.PORTO_DATA = {
         {
           "id": "Phu61z2MYJ4biUxN-p1",
           "name": "Событие",
-          "html": "<p>Волшебник пришёл</p>\n<p><strong>Связанные записи:</strong> Волшебник</p>"
+          "html": "<p>Волшебник пришёл</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"glruVJI27o6ndwIt\" role=\"link\" tabindex=\"0\" title=\"Открыть: Волшебник\">Волшебник</a></p>"
         }
       ]
     },
@@ -1059,7 +1059,7 @@ window.PORTO_DATA = {
         {
           "id": "jHuz3XP9xmkhu60O-p1",
           "name": "Событие",
-          "html": "<p>Сын Доновича прокляли</p>\n<p><strong>Связанные записи:</strong> Дору, Поход на Страда (повторился нежитью)</p>"
+          "html": "<p>Сын Доновича прокляли</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"UrsMUl1hoiKUKabh\" role=\"link\" tabindex=\"0\" title=\"Открыть: Дору\">Дору</a>, <a class=\"cb-inline-link\" data-cluebook-entry=\"AO8qmlpsb98tjJjs\" role=\"link\" tabindex=\"0\" title=\"Открыть: Поход на Страда (повторился нежитью)\">Поход на Страда (повторился нежитью)</a></p>"
         }
       ]
     },
@@ -1081,7 +1081,7 @@ window.PORTO_DATA = {
         {
           "id": "KSr1w4R7Q68zJiXS-p1",
           "name": "Событие",
-          "html": "<p>Умер Коляныч</p>\n<p><strong>Связанные записи:</strong> Коляныч</p>"
+          "html": "<p>Умер Коляныч</p>\n<p><strong>Связанные записи:</strong> <a class=\"cb-inline-link\" data-cluebook-entry=\"99KdJ4t5goYJcGoi\" role=\"link\" tabindex=\"0\" title=\"Открыть: Коляныч\">Коляныч</a></p>"
         }
       ]
     }
@@ -3276,6 +3276,7 @@ window.PORTO_DATA = {
       }
     ],
     "folders": [],
-    "tags": []
+    "tags": [],
+    "foundryDocs": []
   }
 };

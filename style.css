@@ -2850,6 +2850,28 @@ html, body {
   border: 1px solid rgba(229, 169, 60, 0.28);
 }
 
+.tag-foundry {
+  background: rgba(112, 161, 255, 0.14);
+  color: #8ab4ff;
+  border: 1px solid rgba(112, 161, 255, 0.3);
+}
+
+/* Clickable inline links in ClueBook materials (notes <-> notes/images/Foundry docs) */
+.cb-inline-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.cb-inline-link:hover { color: #1e40af; text-decoration-style: solid; }
+.noir-letter-wrap .cb-inline-link,
+.handout-sheet-dark .cb-inline-link,
+#readerBody.handout-dark .cb-inline-link { color: #9ecbff; }
+.handout-sheet-light .cb-inline-link,
+#readerBody.handout-light .cb-inline-link { color: #1d4ed8; }
+
 /* Preserve line breaks in character notes and dossiers */
 .char-summary,
 #modalBio {
