@@ -3473,11 +3473,9 @@
       });
     });
 
-    const savedTheme = localStorage.getItem('porto_theme') || 'dark';
-    if (savedTheme !== 'dark') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      DOM.themeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-theme') === savedTheme));
-    }
+    const savedTheme = localStorage.getItem('porto_theme') === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    DOM.themeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-theme') === savedTheme));
 
     // Native Browser / Mobile Gesture "Back" Navigation Listener
     window.addEventListener('popstate', (e) => {
