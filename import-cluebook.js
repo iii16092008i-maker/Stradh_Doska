@@ -364,6 +364,10 @@ for (const l of links) {
   if (!list.includes(gallery)) list.push(gallery);
 }
 
+const CHARACTER_AVATAR_FALLBACKS = Object.freeze({
+  'торговец бильдред': 'portraits/torgovets-bildred.webp'
+});
+
 function findCharacterAvatar(e) {
   const normName = cleanName(e.name).toLowerCase();
   const linked = linkedGalleryByNpc.get(e.id) || [];
@@ -374,7 +378,12 @@ function findCharacterAvatar(e) {
     String(g.img || '').trim() && cleanName(g.name).toLowerCase() === normName
   );
   if (byName) return resolveImageRef(byName.img);
-  return linked.length ? resolveImageRef(linked[0].img) : '';
+  if (linked.length) return resolveImageRef(linked[0].img);
+  const fallback = normName && CHARACTER_AVATAR_FALLBACKS[normName];
+  if (fallback && fs.existsSync(path.join(__dirname, 'assets', 'cluebook', fallback))) {
+    return resolveImageRef(fallback);
+  }
+  return '';
 }
 
 function mapStatus(e) {

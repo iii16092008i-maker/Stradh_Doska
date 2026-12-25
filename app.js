@@ -17,6 +17,65 @@
     return CB_IMAGE_URL_EXCEPTIONS[raw] || raw.replace(/^\/+/, '');
   };
 
+  // Набор тем оформления: старая тема «Страд», светлая и темы из официального модуля ClueBook
+  const THEMES = [
+    {
+      id: 'dark',
+      name: 'Страд (старая)',
+      description: 'Ночь Равенлофта: кровь и золото',
+      preview: { bg: 'radial-gradient(circle at 80% 0%, #3a1116 0%, #0c0709 65%)', sidebar: 'rgba(14, 9, 11, 0.94)', card: '#2a1a1d', card2: '#7a1b24', accent: '#d4af37', border: 'rgba(212, 175, 55, 0.32)' }
+    },
+    {
+      id: 'light',
+      name: 'Светлая',
+      description: 'Старая светлая тема: белая роза и кровь',
+      preview: { bg: 'linear-gradient(135deg, #ffffff 0%, #fff3f2 100%)', sidebar: 'rgba(255, 255, 255, 0.94)', card: '#ffffff', card2: '#fbe3e5', accent: '#a1121d', border: 'rgba(161, 18, 29, 0.28)' }
+    },
+    {
+      id: 'default',
+      name: 'Стандартная',
+      description: 'Современное тёмное стекло',
+      preview: { bg: '#1a1a24', sidebar: 'rgba(0, 0, 0, 0.4)', card: '#fff185', card2: '#bdebff', accent: '#7b61ff', border: 'rgba(255, 255, 255, 0.22)' }
+    },
+    {
+      id: 'noir',
+      name: 'Детектив 1920',
+      description: 'Пробковая доска, архивные досье и печатная машинка',
+      texture: './assets/themes/noir/board-cork.jpg',
+      preview: { bg: 'linear-gradient(135deg, #2b1e16 0%, #1a120d 100%)', sidebar: 'rgba(12, 8, 6, 0.72)', card: '#e8d5a8', card2: '#e2b4ab', accent: '#c0392b', border: 'rgba(214, 181, 136, 0.4)' }
+    },
+    {
+      id: 'cthulhu',
+      name: 'Зов Ктулху',
+      description: 'Астральная карта, сырой пергамент и оккультный нефрит',
+      texture: './assets/themes/cthulhu/board-slate.jpg',
+      preview: { bg: 'linear-gradient(135deg, #152b29 0%, #0a1413 100%)', sidebar: 'rgba(6, 12, 12, 0.78)', card: '#dcd9be', card2: '#bed1c6', accent: '#2ea88e', border: 'rgba(181, 154, 91, 0.45)' }
+    },
+    {
+      id: 'fantasy',
+      name: 'Фэнтези',
+      description: 'Пергамент, сургучные печати и карта с розой ветров',
+      texture: './assets/themes/fantasy/board-map.jpg',
+      preview: { bg: 'linear-gradient(135deg, #3c2616 0%, #22140b 100%)', sidebar: 'rgba(22, 12, 7, 0.8)', card: '#f4e5be', card2: '#e8c4be', accent: '#d4a243', border: 'rgba(212, 162, 67, 0.55)' }
+    },
+    {
+      id: 'steampunk',
+      name: 'Стимпанк',
+      description: 'Синька-чертёж, клёпаная латунь и шестерёнки',
+      texture: './assets/themes/steampunk/board-blueprint.jpg',
+      preview: { bg: 'linear-gradient(135deg, #16324a 0%, #141920 100%)', sidebar: 'rgba(14, 17, 22, 0.85)', card: '#ead8b5', card2: '#c2d8e4', accent: '#d98a36', border: 'rgba(217, 138, 54, 0.55)' }
+    },
+    {
+      id: 'cyber',
+      name: 'Киберпанк / Sci-Fi',
+      description: 'Тактический HUD, неоновые голо-карточки и радар',
+      texture: './assets/themes/cyber/board-pcb.jpg',
+      preview: { bg: 'linear-gradient(135deg, #0b1629 0%, #050912 100%)', sidebar: 'rgba(4, 7, 14, 0.9)', card: 'linear-gradient(135deg, #161d2e 0%, #242112 100%)', card2: 'linear-gradient(135deg, #1a1224 0%, #2b1020 100%)', accent: '#00e5ff', border: 'rgba(0, 229, 255, 0.55)' }
+    }
+  ];
+  const DEFAULT_THEME_ID = 'dark';
+  const getTheme = (id) => THEMES.find(t => t.id === id) || THEMES.find(t => t.id === DEFAULT_THEME_ID);
+
   // Application State
   const AppState = {
     activeTab: 'handouts',
@@ -184,7 +243,12 @@
     modalRelationsWrap: document.getElementById('modalRelationsWrap'),
     modalRelationsList: document.getElementById('modalRelationsList'),
 
-    themeBtns: document.querySelectorAll('.theme-btn')
+    // Settings modal / theme picker
+    settingsOpenBtn: document.getElementById('btnOpenSettings'),
+    settingsModal: document.getElementById('settingsModal'),
+    settingsCloseBtn: document.getElementById('settingsCloseBtn'),
+    themePickerGrid: document.getElementById('themePickerGrid'),
+    sidebarThemeLabel: document.getElementById('sidebarThemeLabel')
   };
 
   // Utilities
@@ -3583,19 +3647,79 @@
       if (e.target === DOM.charModal) CharactersModal.close(true);
     });
 
-    // Theme Switcher
-    DOM.themeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const theme = btn.getAttribute('data-theme');
-        document.documentElement.setAttribute('data-theme', theme);
-        DOM.themeBtns.forEach(b => b.classList.toggle('active', b === btn));
-        localStorage.setItem('porto_theme', theme);
+    // Theme Switcher / Settings
+    const applyTheme = (themeId, persist = true) => {
+      const theme = getTheme(themeId);
+      document.documentElement.setAttribute('data-theme', theme.id);
+      if (persist) localStorage.setItem('porto_theme', theme.id);
+      if (DOM.sidebarThemeLabel) DOM.sidebarThemeLabel.textContent = theme.name;
+      if (DOM.themePickerGrid) {
+        DOM.themePickerGrid.querySelectorAll('.theme-card').forEach(card => {
+          const selected = card.getAttribute('data-theme-id') === theme.id;
+          card.classList.toggle('is-selected', selected);
+          card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+      }
+    };
+
+    const renderThemePicker = () => {
+      if (!DOM.themePickerGrid) return;
+      DOM.themePickerGrid.innerHTML = THEMES.map(theme => {
+        const p = theme.preview;
+        const canvasStyle = theme.texture
+          ? `background-image:linear-gradient(rgba(8,8,8,.25),rgba(8,8,8,.4)),url('${theme.texture}');background-size:cover;background-position:center;`
+          : `background:${p.bg};`;
+        return `
+          <button type="button" class="theme-card" data-theme-id="${theme.id}" aria-pressed="false">
+            <span class="theme-swatch" style="background:${p.bg};border-color:${p.border};">
+              <span class="theme-swatch-sidebar" style="background:${p.sidebar};"></span>
+              <span class="theme-swatch-canvas" style="${canvasStyle}">
+                <span class="theme-swatch-note" style="background:${p.card};"></span>
+                <span class="theme-swatch-note secondary" style="background:${p.card2};"></span>
+              </span>
+              <span class="theme-swatch-accent" style="background:${p.accent};"></span>
+            </span>
+            <span class="theme-card-meta">
+              <span class="theme-card-name">${Utils.escapeHtml(theme.name)}</span>
+              <span class="theme-card-desc">${Utils.escapeHtml(theme.description)}</span>
+            </span>
+            <span class="theme-card-check" aria-hidden="true">✓</span>
+          </button>`;
+      }).join('');
+    };
+
+    const openSettingsModal = () => {
+      if (!DOM.settingsModal) return;
+      DOM.settingsModal.style.display = 'flex';
+    };
+    const closeSettingsModal = () => {
+      if (!DOM.settingsModal) return;
+      DOM.settingsModal.style.display = 'none';
+    };
+
+    renderThemePicker();
+    if (DOM.themePickerGrid) {
+      DOM.themePickerGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.theme-card');
+        if (!card) return;
+        applyTheme(card.getAttribute('data-theme-id'));
       });
+    }
+    if (DOM.settingsOpenBtn) DOM.settingsOpenBtn.addEventListener('click', openSettingsModal);
+    if (DOM.settingsCloseBtn) DOM.settingsCloseBtn.addEventListener('click', closeSettingsModal);
+    if (DOM.settingsModal) {
+      DOM.settingsModal.addEventListener('click', (e) => {
+        if (e.target === DOM.settingsModal) closeSettingsModal();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && DOM.settingsModal && DOM.settingsModal.style.display === 'flex') {
+        closeSettingsModal();
+      }
     });
 
-    const savedTheme = localStorage.getItem('porto_theme') === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    DOM.themeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-theme') === savedTheme));
+    const storedTheme = localStorage.getItem('porto_theme');
+    applyTheme(storedTheme && THEMES.some(t => t.id === storedTheme) ? storedTheme : DEFAULT_THEME_ID, false);
 
     // Native Browser / Mobile Gesture "Back" Navigation Listener
     window.addEventListener('popstate', (e) => {

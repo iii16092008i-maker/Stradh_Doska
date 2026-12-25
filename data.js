@@ -5,7 +5,7 @@ window.PORTO_DATA = {
       "id": "торговец-бильдред",
       "cluebookId": "j0dnJZQjq53MewTU",
       "name": "Торговец Бильдред",
-      "avatar": "",
+      "avatar": "portraits/torgovets-bildred.webp",
       "role": "Отношение: ЗОЛ",
       "bio": "Большая наценка Любит деньги не готов ничего делать бесплатно",
       "status": "Жив",
