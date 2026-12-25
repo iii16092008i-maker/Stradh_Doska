@@ -346,6 +346,37 @@ function relatedHtml(id) {
 // ---------------------------------------------------------------------------
 // Персонажи (NPC)
 // ---------------------------------------------------------------------------
+// Картинка-аватар для NPC: берём изображение из связанной записи галереи,
+// а если связи нет — из записи галереи с тем же названием.
+const linkedGalleryByNpc = new Map(); // npcId -> [gallery entries with img]
+for (const l of links) {
+  if (!l || !l.source || !l.target || l.source === l.target) continue;
+  const a = byId.get(l.source);
+  const b = byId.get(l.target);
+  if (!a || !b) continue;
+  let npc = null;
+  let gallery = null;
+  if (a.tab === 'npc' && b.tab === 'gallery') { npc = a; gallery = b; }
+  else if (b.tab === 'npc' && a.tab === 'gallery') { npc = b; gallery = a; }
+  if (!npc || !gallery || !String(gallery.img || '').trim()) continue;
+  if (!linkedGalleryByNpc.has(npc.id)) linkedGalleryByNpc.set(npc.id, []);
+  const list = linkedGalleryByNpc.get(npc.id);
+  if (!list.includes(gallery)) list.push(gallery);
+}
+
+function findCharacterAvatar(e) {
+  const normName = cleanName(e.name).toLowerCase();
+  const linked = linkedGalleryByNpc.get(e.id) || [];
+  // Если с персонажем связано несколько картинок, предпочитаем ту, что названа как он сам.
+  const linkedNameMatch = normName && linked.find((g) => cleanName(g.name).toLowerCase() === normName);
+  if (linkedNameMatch) return resolveImageRef(linkedNameMatch.img);
+  const byName = normName && (byTab.gallery || []).find((g) =>
+    String(g.img || '').trim() && cleanName(g.name).toLowerCase() === normName
+  );
+  if (byName) return resolveImageRef(byName.img);
+  return linked.length ? resolveImageRef(linked[0].img) : '';
+}
+
 function mapStatus(e) {
   if (e.isDead === true || e.lifeStatus === 'dead') return 'Погиб';
   if (e.lifeStatus === 'alive') return 'Жив';
@@ -395,6 +426,7 @@ const characters = npcList.map((e) => {
     id: makeCharId(name),
     cluebookId: e.id,
     name,
+    avatar: findCharacterAvatar(e),
     role,
     bio,
     status,

@@ -1088,6 +1088,37 @@ html, body {
   flex-shrink: 0;
 }
 
+.char-avatar,
+.modal-big-avatar {
+  position: relative;
+  overflow: hidden;
+}
+
+.char-avatar .avatar-img,
+.modal-big-avatar .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  border-radius: 50%;
+}
+
+.char-avatar.has-avatar .avatar-fallback,
+.modal-big-avatar.has-avatar .avatar-fallback {
+  display: none;
+}
+
+.char-avatar .avatar-img.is-broken,
+.modal-big-avatar .avatar-img.is-broken {
+  display: none;
+}
+
+.char-avatar .avatar-img.is-broken + .avatar-fallback,
+.modal-big-avatar .avatar-img.is-broken + .avatar-fallback {
+  display: inline;
+}
+
 .char-name-group {
   display: flex;
   flex-direction: column;

@@ -455,6 +455,23 @@
     }
   };
 
+  // Аватар персонажа: картинка (если есть у персонажа), иначе первая буква имени
+  const characterAvatarHtml = (char) => {
+    const name = String((char && char.name) || '').trim();
+    const initial = Utils.escapeHtml((name.charAt(0) || '?').toUpperCase());
+    const avatar = String((char && char.avatar) || '').trim();
+    if (!avatar) return `<span class="avatar-fallback">${initial}</span>`;
+    const src = Utils.escapeHtml('./assets/cluebook/' + resolveCluebookImage(avatar));
+    return `<img class="avatar-img" src="${src}" alt="" loading="lazy" onerror="this.classList.add('is-broken')"><span class="avatar-fallback">${initial}</span>`;
+  };
+
+  const applyCharacterAvatar = (el, char) => {
+    if (!el) return;
+    const hasAvatar = !!(char && String(char.avatar || '').trim());
+    el.classList.toggle('has-avatar', hasAvatar);
+    el.innerHTML = characterAvatarHtml(char);
+  };
+
   // Encapsulated Navigation Manager
   const Navigation = {
     switchTab(tabKey, push = true) {
@@ -1013,7 +1030,7 @@
         card.innerHTML = `
           <div>
             <div class="char-header">
-              <div class="char-avatar">${char.name.charAt(0).toUpperCase()}</div>
+              <div class="char-avatar${char.avatar ? ' has-avatar' : ''}">${characterAvatarHtml(char)}</div>
               <div class="char-name-group">
                 <h3 class="char-name">${char.name}</h3>
                 <span class="char-role">${char.role || 'Персонаж'}</span>
@@ -2815,7 +2832,7 @@
   const CharactersModal = {
     open(char, push = true) {
       if (!DOM.charModal) return;
-      DOM.modalAvatar.textContent = char.name.charAt(0).toUpperCase();
+      applyCharacterAvatar(DOM.modalAvatar, char);
       DOM.modalName.textContent = char.name;
       DOM.modalRole.textContent = char.role || 'Персонаж';
 
