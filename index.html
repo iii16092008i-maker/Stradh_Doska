@@ -3907,10 +3907,6 @@ html, body {
 /* ==========================================================================
    CLUEBOOK BOARD VIEW
    ========================================================================== */
-.cb-board-header { align-items: flex-start; margin-bottom: 1rem; }
-.cb-board-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.cb-board-zoom { min-width: 46px; text-align: center; font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-
 .cb-board-viewport {
   position: relative;
   width: 100%;
@@ -6927,20 +6923,6 @@ body::after {
   border-color: var(--cb-board-border);
   box-shadow: var(--cb-board-shadow);
 }
-.cb-board-header .cb-board-tools .tool-pill-btn,
-.cb-board-header .tool-pill-btn {
-  background: var(--cb-board-btn-bg);
-  border-color: var(--cb-board-btn-border);
-  color: var(--cb-board-btn-text);
-}
-.cb-board-header .cb-board-tools .tool-pill-btn:hover,
-.cb-board-header .tool-pill-btn:hover {
-  background: var(--cb-board-btn-hover-bg);
-  border-color: var(--cb-board-btn-hover-border);
-  color: var(--cb-board-btn-hover-text);
-}
-.cb-board-header .view-title-group h2 { color: var(--cb-board-heading); }
-.cb-board-zoom { color: var(--cb-nav-text); }
 .cb-board-link-label { background: rgba(13, 8, 10, 0.88); }
 
 /* ---------- Dark theme: dark outline around images ---------- */
@@ -7162,43 +7144,6 @@ html[data-theme="light"] .cb-board-card.cb-btype-timeline { box-shadow: 0 10px 2
     margin: 0;
     padding: 0;
   }
-  #view-board .cb-board-header {
-    position: absolute;
-    top: 14px;
-    left: 16px;
-    right: 16px;
-    z-index: 60;
-    margin: 0;
-    padding: 10px 16px;
-    border-radius: 12px;
-    align-items: center;
-    flex-wrap: nowrap;
-    background: var(--cb-board-head-bg);
-    border: 1px solid var(--cb-board-head-border);
-    box-shadow: var(--cb-board-head-shadow);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    pointer-events: none;
-  }
-  #view-board .cb-board-header::after { display: none; }
-  #view-board .cb-board-header .view-title-group {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    min-width: 0;
-  }
-  #view-board .cb-board-header .view-title-group h2 {
-    font-size: 1.35rem;
-    white-space: nowrap;
-    color: var(--cb-board-heading);
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
-  }
-  #view-board .cb-board-header .view-title-group p { display: none; }
-  #view-board .cb-board-header .cb-board-tools {
-    pointer-events: auto;
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-  }
   #view-board .cb-board-viewport {
     position: absolute;
     inset: 0;
@@ -7254,9 +7199,6 @@ html[data-theme="light"] .cb-board-card.cb-btype-timeline { box-shadow: 0 10px 2
     min-height: 0;
     margin: 0;
     padding: 0;
-  }
-  body.cb-board-fullscreen #view-board .cb-board-header {
-    display: none;
   }
   body.cb-board-fullscreen #view-board .cb-board-viewport {
     position: absolute;
@@ -8406,6 +8348,360 @@ html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   EntryModal — увеличенная карточка записи во всплывающем окне (лайтбокс)
+   Открывается поверх текущей страницы и доски связей, без смены вкладки.
+   Разметка: .cb-entry-modal > .cb-entry-modal-close + .cb-entry-modal-scroll
+             > .cb-entry-modal-stage > article.cb-entry-card.cb-ec-modal
+   ========================================================================== */
+.cb-entry-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  background: rgba(5, 5, 8, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.2s ease;
+  overscroll-behavior: contain;
+}
+.cb-entry-modal-scroll {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4.5rem 1.25rem 2.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+.cb-entry-modal-close {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.4rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cb-entry-modal-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.cb-entry-modal-close:focus:not(:focus-visible) {
+  outline: none;
+}
+.cb-entry-modal-close:focus-visible {
+  outline: 2px solid #ffe8a3;
+  outline-offset: 2px;
+  border-color: rgba(255, 232, 163, 0.8);
+}
+.cb-entry-modal-stage {
+  display: flex;
+  justify-content: center;
+  width: min(640px, 94vw);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Увеличенная пергаментная карточка внутри окна */
+.cb-entry-modal .cb-entry-card.cb-ec-modal {
+  width: 100%;
+  max-width: 640px;
+  min-height: 0;
+  margin: 0;
+  cursor: default;
+  transform: none !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(139, 90, 43, 0.1),
+    inset 0 0 0 5px rgba(201, 151, 56, 0.42),
+    inset 0 0 28px rgba(120, 74, 24, 0.22),
+    0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.cb-entry-modal .cb-entry-card.cb-ec-modal:hover,
+.cb-entry-modal .cb-entry-card.cb-ec-modal:focus {
+  transform: none !important;
+  outline: none;
+  border-color: rgba(138, 92, 34, 0.62);
+}
+.cb-ec-modal .cb-ec-content {
+  gap: 14px;
+  min-height: 0;
+  padding: 30px 28px 26px;
+}
+.cb-ec-modal .cb-ec-title {
+  font-size: 22px;
+  padding-bottom: 12px;
+  background-size: 92% 10px;
+}
+.cb-ec-modal .cb-ec-title-icon {
+  width: 20px;
+  height: 20px;
+}
+.cb-ec-modal .cb-ec-title-icon svg {
+  width: 20px;
+  height: 20px;
+}
+/* Полный текст без обрезки (перебивает line-clamp списков и доски) */
+.cb-ec-modal .cb-ec-text {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+  overflow: visible !important;
+  max-height: none !important;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.cb-ec-modal .cb-ec-badge {
+  font-size: 12.5px;
+  padding: 4px 10px;
+}
+.cb-ec-modal .cb-ec-badge svg {
+  width: 13px;
+  height: 13px;
+}
+.cb-ec-modal .cb-ec-status {
+  align-self: center;
+  font-size: 13px;
+  padding: 4px 13px;
+}
+.cb-ec-modal .cb-ec-status svg {
+  width: 15px;
+  height: 15px;
+}
+.cb-ec-modal .cb-ec-time-badge {
+  margin-top: 0;
+}
+.cb-ec-modal .cb-ec-time-badge .cb-ec-qtb-label {
+  font-size: 11px;
+}
+.cb-ec-modal .cb-ec-time-badge .cb-ec-qtb-value {
+  font-size: 13px;
+}
+.cb-ec-modal .cb-ec-qtb-icon {
+  padding: 8px 10px;
+}
+.cb-ec-modal .cb-ec-chip {
+  height: auto;
+  padding: 5px 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: left;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.cb-ec-modal .cb-ec-chip svg {
+  width: 13px;
+  height: 13px;
+}
+.cb-ec-modal .cb-ec-chip > span {
+  min-width: 0;
+}
+
+/* Крупные портреты (crop-переменные fit-cover не трогаем) */
+.cb-ec-modal .cb-ec-portrait.fit-contain {
+  max-height: 320px;
+}
+.cb-ec-modal .cb-ec-portrait.fit-contain img {
+  max-height: 316px;
+}
+.cb-ec-modal .cb-ec-portrait.fit-cover {
+  max-height: 340px;
+}
+
+/* Явные состояния записи (жизнь/локация/отношение, подзаголовок/владелец) */
+.cb-ec-modal-states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+}
+.cb-ec-modal-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(138, 92, 34, 0.42);
+  background: rgba(138, 92, 34, 0.1);
+  color: #362010;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.cb-ec-modal-state svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+.cb-ec-modal-state.is-alive {
+  background: rgba(76, 175, 80, 0.16);
+  border-color: rgba(76, 175, 80, 0.5);
+  color: #2c6b30;
+}
+.cb-ec-modal-state.is-dead {
+  background: rgba(139, 30, 45, 0.14);
+  border-color: rgba(139, 30, 45, 0.45);
+  color: #7d1e2b;
+}
+.cb-ec-modal-state.is-unknown {
+  background: rgba(120, 100, 80, 0.14);
+  border-color: rgba(120, 100, 80, 0.4);
+  color: #5e4c3a;
+}
+.cb-ec-modal-state.is-muted {
+  opacity: 0.75;
+  border-style: dashed;
+}
+
+/* Заголовки секций «СВЕДЕНИЯ» / «СВЯЗИ» */
+.cb-ec-modal-section-title {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(90, 60, 30, 0.22);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a4a16;
+}
+.cb-ec-modal-hint {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.7;
+}
+
+/* Связи и раскрытые обратные ссылки внутри окна */
+.cb-ec-modal-relations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.cb-ec-modal .cb-ec-links,
+.cb-ec-modal .cb-ec-backlinks-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cb-ec-modal .cb-ec-links {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+}
+.cb-ec-modal .cb-ec-backlinks {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+}
+.cb-ec-backlinks-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0 0 2px;
+  padding: 1px 2px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: #4a2d12;
+}
+.cb-ec-backlinks-head svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+.cb-ec-modal .cb-ec-backlinks-chips {
+  margin-top: 6px;
+}
+.cb-ec-modal-empty {
+  padding: 1px 2px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.4;
+  color: #5e4c3a;
+  opacity: 0.8;
+}
+.cb-ec-modal .cb-ec-tags {
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(90, 60, 30, 0.22);
+}
+.cb-ec-modal .cb-ec-tag {
+  font-size: 12px;
+  padding: 3px 9px;
+}
+
+@media (max-width: 640px) {
+  .cb-entry-modal-close {
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 38px;
+    height: 38px;
+  }
+  .cb-entry-modal-scroll {
+    padding: 3.8rem 0.7rem 1.5rem;
+  }
+  .cb-entry-modal-stage {
+    width: 100%;
+  }
+  .cb-ec-modal .cb-ec-content {
+    padding: 24px 16px 18px;
+  }
+  .cb-ec-modal .cb-ec-title {
+    font-size: 19px;
+  }
+  .cb-ec-modal .cb-ec-text {
+    font-size: 15px;
+  }
+  .cb-ec-modal .cb-ec-portrait.fit-contain {
+    max-height: 250px;
+  }
+  .cb-ec-modal .cb-ec-portrait.fit-contain img {
+    max-height: 240px;
+  }
+  .cb-ec-modal .cb-ec-portrait.fit-cover {
+    max-height: 260px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-entry-modal {
+    animation: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -8697,18 +8993,6 @@ html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
 
       <!-- TAB: CLUEBOOK BOARD -->
       <section class="view-panel" id="view-board">
-        <div class="view-header cb-board-header">
-          <div class="view-title-group">
-            <h2>Доска связей</h2>
-            <p>Карта улик, персонажей и локаций кампании · перетаскивайте мышью, масштабируйте колесом, клик открывает карточку</p>
-          </div>
-          <div class="cb-board-tools">
-            <button type="button" class="tool-pill-btn" data-board-action="fit" title="Показать всю доску">⤢ Вписать</button>
-            <button type="button" class="tool-pill-btn" data-board-action="zoom-out" title="Уменьшить">−</button>
-            <span class="cb-board-zoom" id="boardZoomLabel">100%</span>
-            <button type="button" class="tool-pill-btn" data-board-action="zoom-in" title="Увеличить">+</button>
-          </div>
-        </div>
         <div class="cb-board-viewport" id="boardViewport">
           <div class="cb-board-stage" id="boardStage"></div>
         </div>
@@ -10315,31 +10599,12 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
       return card;
     },
 
+    // Клик по карточке записи (в списках, на доске, в чипах) открывает
+    // увеличенную карточку во всплывающем окне EntryModal — без смены
+    // вкладки, читалки, URL и history.
     openCard(entry, opts = {}) {
       if (!entry) return;
-      const tab = this.resolveTab(entry, opts);
-      if (tab === 'npc') {
-        let char = opts.char;
-        if (!char) char = (DataStore.characters || []).find(c => c.cluebookId === entry.id);
-        if (char) {
-          CharactersModal.open(char, true);
-          return;
-        }
-        Navigation.switchTab('characters');
-        return;
-      }
-      let idx = Number.isInteger(opts.handoutIdx) ? opts.handoutIdx : -1;
-      if (idx < 0) {
-        const handoutId = opts.handout && opts.handout.id;
-        idx = (DataStore.handouts || []).findIndex(h =>
-          (handoutId !== undefined && h.id === handoutId) || h.cluebookId === entry.id
-        );
-      }
-      if (idx >= 0) {
-        UnifiedReader.open('handout', idx, true);
-        return;
-      }
-      this.openLinked(entry.id);
+      EntryModal.openEntry(entry, opts);
     },
 
     openLinked(id) {
@@ -10347,26 +10612,16 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
       const entry = this.getEntryById(id);
       if (!entry) return;
       const tab = entry.tab;
-      if (tab === 'npc') {
-        const char = (DataStore.characters || []).find(c => c.cluebookId === id);
-        if (char) {
-          CharactersModal.open(char, true);
-          return;
-        }
-        Navigation.switchTab('characters');
-        return;
-      }
-      if (this.HANDOUT_ENTRY_TABS.includes(tab)) {
-        const idx = (DataStore.handouts || []).findIndex(h => h.cluebookId === id);
-        if (idx >= 0) {
-          UnifiedReader.open('handout', idx, true);
-          return;
-        }
-        Navigation.switchTab(tab === 'timeline' ? 'timeline' : tab === 'locations' ? 'locations' : tab === 'quests' ? 'quests' : 'notes');
+      if (tab === 'npc' || this.HANDOUT_ENTRY_TABS.includes(tab)) {
+        EntryModal.openEntry(entry);
         return;
       }
       if (tab === 'gallery') {
-        Navigation.switchTab('gallery');
+        if (typeof GalleryView !== 'undefined' && GalleryView && typeof GalleryView.openById === 'function') {
+          GalleryView.openById(id);
+        } else {
+          Navigation.switchTab('gallery');
+        }
         return;
       }
       if (tab === 'pins' || tab === 'labels') {
@@ -10484,6 +10739,254 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
       if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
         document.fonts.ready.then(() => this.relayoutVisible()).catch(() => {});
       }
+    }
+  };
+
+  // =========================================================================
+  // ENTRY MODAL — увеличенная карточка записи во всплывающем окне поверх
+  // текущей страницы/доски (как лайтбокс галереи, но с пергаментной карточкой).
+  // URL и history не меняются; закрытие — по фону, крестику или Escape.
+  // =========================================================================
+  const EntryModal = {
+    _inited: false,
+    _overlay: null,
+    _scroll: null,
+    _stage: null,
+    _closeBtn: null,
+    _keyHandler: null,
+
+    init() {
+      if (this._inited) return;
+      this._inited = true;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'cb-entry-modal';
+      overlay.id = 'cbEntryModal';
+      overlay.style.display = 'none';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Карточка записи');
+      overlay.innerHTML = `
+        <button type="button" class="cb-entry-modal-close" aria-label="Закрыть">✕</button>
+        <div class="cb-entry-modal-scroll">
+          <div class="cb-entry-modal-stage" id="cbEntryModalStage"></div>
+        </div>`;
+
+      document.body.appendChild(overlay);
+
+      this._overlay = overlay;
+      this._closeBtn = overlay.querySelector('.cb-entry-modal-close');
+      this._scroll = overlay.querySelector('.cb-entry-modal-scroll');
+      this._stage = overlay.querySelector('#cbEntryModalStage');
+
+      this._closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.close();
+      });
+
+      // Клик по фону (оверлей или пустое место скролл-контейнера), не по самой карточке
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target === this._scroll) this.close();
+      });
+
+      this._keyHandler = (e) => {
+        if (!this.isOpen()) return;
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          e.preventDefault();
+          e.stopPropagation();
+          this.close();
+        }
+      };
+      document.addEventListener('keydown', this._keyHandler, true);
+    },
+
+    isOpen() {
+      return !!(this._overlay && this._overlay.style.display !== 'none');
+    },
+
+    openEntry(entry, opts = {}) {
+      if (!entry) return;
+      this.init();
+      if (!this._stage) return;
+
+      this._stage.innerHTML = this.buildModalHtml(entry, opts);
+      this._overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      if (this._scroll) this._scroll.scrollTop = 0;
+
+      // Битая картинка портрета — прячем весь блок портрета
+      this._stage.querySelectorAll('.cb-ec-portrait img').forEach(img => {
+        const hide = () => {
+          const wrap = img.closest('.cb-ec-portrait');
+          if (wrap) wrap.style.display = 'none';
+        };
+        img.addEventListener('error', hide, { once: true });
+        if (img.complete && img.naturalWidth === 0) hide();
+      });
+
+      // Чипы связей и обратных ссылок открывают запись в этом же окне
+      this._stage.querySelectorAll('.cb-ec-chip[data-goto-entry]').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const targetId = chip.getAttribute('data-goto-entry');
+          if (targetId) this.openById(targetId);
+        });
+      });
+
+      const focusTarget = this._closeBtn || this._overlay;
+      if (focusTarget && typeof focusTarget.focus === 'function') {
+        try { focusTarget.focus({ preventScroll: true }); } catch (err) {
+          try { focusTarget.focus(); } catch (err2) {}
+        }
+      }
+    },
+
+    openById(id) {
+      if (!id) return;
+      const entry = EntryCards.getEntryById(id);
+      if (!entry) return;
+      this.openEntry(entry);
+    },
+
+    close() {
+      if (!this._overlay) return;
+      this._overlay.style.display = 'none';
+      document.body.style.overflow = '';
+      if (this._stage) this._stage.innerHTML = '';
+      if (this._closeBtn && typeof this._closeBtn.blur === 'function') this._closeBtn.blur();
+    },
+
+    buildStateBadge(iconName, text, extraClass = '') {
+      const cls = 'cb-ec-modal-state' + (extraClass ? ' ' + extraClass : '');
+      return `<span class="${cls}">${EntryCards.icon(iconName, 14)}<span>${EntryCards.esc(text)}</span></span>`;
+    },
+
+    // Явные состояния записи: жизнь/локация/отношение у NPC, подзаголовок/владелец
+    // у локаций, лента статуса у заданий, блоки времени у заданий и хронологии.
+    buildStatesHtml(entry, tab) {
+      const EC = EntryCards;
+      const items = [];
+      if (tab === 'npc') {
+        const life = EC.getLifeState(entry);
+        const meta = {
+          alive: { label: 'Жив', icon: 'heart', cls: 'is-alive' },
+          dead: { label: 'Погиб', icon: 'skull', cls: 'is-dead' },
+          unknown: { label: 'Неизвестно', icon: 'question', cls: 'is-unknown' }
+        }[life] || { label: 'Неизвестно', icon: 'question', cls: 'is-unknown' };
+        items.push(this.buildStateBadge(meta.icon, meta.label, meta.cls));
+
+        const location = EC.clean(entry.location);
+        if (location) items.push(this.buildStateBadge('pin', 'Локация: ' + location));
+        else items.push(this.buildStateBadge('pin', 'Локация не указана', 'is-muted'));
+
+        const attitude = EC.clean(entry.attitude);
+        if (attitude) items.push(this.buildStateBadge('smile', 'Отношение: ' + attitude));
+      } else if (tab === 'locations') {
+        const subtitle = EC.clean(entry.subtitle);
+        if (subtitle) items.push(this.buildStateBadge('map', 'Подзаголовок: ' + subtitle));
+
+        const owner = EC.clean(entry.owner);
+        if (owner) items.push(this.buildStateBadge('crown', 'Владелец: ' + owner));
+        else items.push(this.buildStateBadge('crown', 'Владелец не указан', 'is-muted'));
+      } else if (tab === 'quests') {
+        const st = EC.getQuestState(entry);
+        items.push(`<span class="cb-ec-status cb-ec-status-${st.state}">${EC.icon(st.icon, 14)}<span>${EC.esc(st.label)}</span></span>`);
+      }
+
+      let html = items.length ? `<div class="cb-ec-modal-states">${items.join('')}</div>` : '';
+
+      if (tab === 'quests') {
+        const deadline = EC.getQuestDeadline(entry);
+        if (deadline) {
+          const mode = entry.timeMode === 'at' ? 'at' : 'by';
+          const overdue = EC.isOverdue(entry);
+          html += EC.buildTimeBadge([deadline], mode === 'at' ? 'calendar' : 'hourglass', mode, overdue);
+        }
+      } else if (tab === 'timeline') {
+        const blocks = EC.getTimelineBlocks(entry);
+        if (blocks.length) html += EC.buildTimeBadge(blocks, 'history', null, false);
+      }
+      return html;
+    },
+
+    buildDirectLinksHtml(entry) {
+      const EC = EntryCards;
+      if (!EC.getIntegration('cardsShowExplicitLinks')) return '';
+      const ids = [];
+      const seen = new Set();
+      EC.getLinks().forEach(link => {
+        if (!link) return;
+        let other = null;
+        if (link.source === entry.id) other = link.target;
+        else if (link.target === entry.id) other = link.source;
+        if (!other || other === entry.id || seen.has(other)) return;
+        seen.add(other);
+        ids.push(other);
+      });
+      const targets = ids.map(id => EC.getEntryById(id)).filter(Boolean);
+      if (!targets.length) return '<div class="cb-ec-modal-empty">Прямых связей нет</div>';
+      const chips = targets.map(t => `<button type="button" class="cb-ec-chip" data-goto-entry="${EC.esc(t.id)}">${EC.icon('link', 12)}<span>${EC.esc(EC.getEntryTitle(t))}</span></button>`).join('');
+      return `<div class="cb-ec-links">
+        <span class="cb-ec-links-icon" aria-hidden="true">${EC.icon('link', 14)}</span>
+        ${chips}
+      </div>`;
+    },
+
+    buildBacklinksModalHtml(entry) {
+      const EC = EntryCards;
+      if (!EC.getIntegration('showBacklinks')) return '';
+      const needle = `[[qnmention:${entry.id}:`;
+      const sources = [];
+      const seen = new Set();
+      EC.getEntries().forEach(other => {
+        if (!other || other.id === entry.id) return;
+        const key = String(other.id);
+        if (seen.has(key)) return;
+        const haystack = [other.text, other.note, other.event, other.caption, other.location, other.subtitle, other.owner]
+          .map(v => (v === null || v === undefined) ? '' : String(v))
+          .join('\n');
+        if (!haystack.includes(needle)) return;
+        seen.add(key);
+        sources.push(other);
+      });
+      if (!sources.length) return '<div class="cb-ec-modal-empty">Упоминаний нет</div>';
+      const chips = sources.map(src => `<button type="button" class="cb-ec-chip cb-ec-backlink-chip" data-goto-entry="${EC.esc(src.id)}">${EC.icon('doc', 11)}<span>${EC.esc(EC.getEntryTitle(src))}</span></button>`).join('');
+      return `<div class="cb-ec-backlinks">
+        <div class="cb-ec-backlinks-head">${EC.icon('reply', 13)}<span>Упоминается в (${sources.length})</span></div>
+        <div class="cb-ec-backlinks-chips">${chips}</div>
+      </div>`;
+    },
+
+    buildRelationsHtml(entry) {
+      const direct = this.buildDirectLinksHtml(entry);
+      const back = this.buildBacklinksModalHtml(entry);
+      if (!direct && !back) return '';
+      return `<div class="cb-ec-modal-section-title">СВЯЗИ <span class="cb-ec-modal-hint">(нажмите для перехода)</span></div>
+        <div class="cb-ec-modal-relations">${direct}${back}</div>`;
+    },
+
+    buildModalHtml(entry, opts = {}) {
+      if (!entry) return '';
+      const EC = EntryCards;
+      const tab = EC.resolveTab(entry, opts);
+      const color = EC.normalizeColor(entry.color);
+      const life = tab === 'npc' ? EC.getLifeState(entry) : null;
+      const classes = ['cb-entry-card', 'cb-ec-' + tab, 'cb-ec-modal'];
+      if (tab === 'npc' && life === 'dead') classes.push('is-dead');
+      if (entry.pinned) classes.push('is-pinned');
+
+      let inner = '<span class="cb-ec-pin" aria-hidden="true"></span><div class="cb-ec-content">';
+      if (tab === 'npc' || tab === 'locations') inner += EC.buildPortrait(entry, tab);
+      inner += EC.buildTitle(entry, tab);
+      inner += this.buildStatesHtml(entry, tab);
+      inner += '<div class="cb-ec-modal-section-title">СВЕДЕНИЯ</div>';
+      inner += EC.buildText(entry, tab);
+      inner += EC.buildTags(entry);
+      inner += this.buildRelationsHtml(entry);
+      inner += '</div>';
+
+      return `<article class="${classes.join(' ')}" data-color="${color}" data-entry-id="${EC.esc(entry.id)}" data-tab="${tab}">${inner}</article>`;
     }
   };
 
@@ -11329,10 +11832,14 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
 
       // Prevent browser middle-click autoscroll when panning with the mouse wheel button.
       viewport.addEventListener('mousedown', (ev) => {
-        if (ev.button === 1) ev.preventDefault();
+        if (ev.button === 1 || ev.button === 2) ev.preventDefault();
       });
       viewport.addEventListener('auxclick', (ev) => {
-        if (ev.button === 1) ev.preventDefault();
+        if (ev.button === 1 || ev.button === 2) ev.preventDefault();
+      });
+      // Правая кнопка мыши двигает камеру по доске — системное меню не открываем.
+      viewport.addEventListener('contextmenu', (ev) => {
+        ev.preventDefault();
       });
 
       const getPinchPoints = () => Array.from(this.state.touches.values());
@@ -11372,10 +11879,9 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
           this.state.drag = { x: ev.clientX, y: ev.clientY, panX: this.state.panX, panY: this.state.panY, pointerId: ev.pointerId, button: 0, moved: false };
           return;
         }
-        if (ev.button !== 0 && ev.button !== 1) return;
-        // Left drag pans from empty board space; middle-button drag pans from anywhere.
-        if (ev.button === 0 && ev.target.closest('.cb-board-card')) return;
-        if (ev.button === 1) ev.preventDefault();
+        if (ev.button !== 1 && ev.button !== 2) return;
+        // Панорамирование камерой: правая кнопка мыши (и средняя) — с любого места доски.
+        ev.preventDefault();
         this.state.interacted = true;
         this.state.drag = { x: ev.clientX, y: ev.clientY, panX: this.state.panX, panY: this.state.panY, pointerId: ev.pointerId, button: ev.button, moved: false };
         viewport.classList.add('is-panning');
@@ -11428,7 +11934,7 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
         if (!this.state.drag) return;
         if (ev && ev.pointerId !== undefined && ev.pointerId !== this.state.drag.pointerId) return;
         if (this.state.drag.moved) suppressNextClick();
-        if (this.state.drag.button === 1) suppressNextClick();
+        if (this.state.drag.button === 1 || this.state.drag.button === 2) suppressNextClick();
         this.state.drag = null;
         viewport.classList.remove('is-panning');
       };
@@ -11468,24 +11974,10 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
         const entry = this.getEntries().find((e) => e.id === card.dataset.id);
         if (entry) this.openEntry(entry);
       });
-
-      document.querySelectorAll('[data-board-action]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const action = btn.getAttribute('data-board-action');
-          const vp = document.getElementById('boardViewport');
-          const cx = ((vp && vp.clientWidth) || 800) / 2;
-          const cy = ((vp && vp.clientHeight) || 500) / 2;
-          if (action === 'zoom-in') this.zoomAt(1.2, cx, cy);
-          else if (action === 'zoom-out') this.zoomAt(1 / 1.2, cx, cy);
-          else if (action === 'fit') this.fitView();
-        });
-      });
     },
     applyTransform() {
       const stage = document.getElementById('boardStage');
-      const label = document.getElementById('boardZoomLabel');
       if (stage) stage.style.transform = `translate(${this.state.panX}px, ${this.state.panY}px) scale(${this.state.zoom})`;
-      if (label) label.textContent = Math.round(this.state.zoom * 100) + '%';
     },
     zoomAt(factor, cx, cy) {
       this.state.interacted = true;
@@ -11615,21 +12107,15 @@ window.PORTO_DATA = {"summaries":[],"characters":[{"id":"волшебник","cl
       }
     },
     openEntry(e) {
+      if (!e) return;
       if (e.tab === 'gallery') {
         GalleryView.openById(e.id);
         return;
       }
-      if (e.tab === 'npc') {
-        const idx = DataStore.characters.findIndex((c) => c.cluebookId === e.id);
-        if (idx >= 0) {
-          Navigation.switchTab('characters', false);
-          CharactersModal.open(DataStore.characters[idx], true);
-        }
-        return;
-      }
-      if (['notes', 'locations', 'quests', 'timeline'].includes(e.tab)) {
-        const idx = DataStore.handouts.findIndex((h) => h.cluebookId === e.id);
-        if (idx >= 0) UnifiedReader.open('handout', idx, true);
+      // Карточки записей (заметки, NPC, локации, задания, хронология)
+      // раскрываются в EntryModal прямо поверх доски — без смены вкладки.
+      if (e.tab === 'npc' || EntryCards.HANDOUT_ENTRY_TABS.includes(e.tab)) {
+        EntryModal.openEntry(e);
       }
     }
   };
