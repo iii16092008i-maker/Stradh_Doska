@@ -8358,7 +8358,7 @@ html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 4.5rem 1.25rem 2.5rem;
+  padding: 1.5rem 1.25rem;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
@@ -8402,7 +8402,7 @@ html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
   justify-content: center;
   width: min(640px, 94vw);
   max-width: 100%;
-  margin: 0 auto;
+  margin: auto 0;
 }
 
 /* Увеличенная пергаментная карточка внутри окна */
@@ -8659,10 +8659,11 @@ html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
     height: 38px;
   }
   .cb-entry-modal-scroll {
-    padding: 3.8rem 0.7rem 1.5rem;
+    padding: 1rem 0.7rem;
   }
   .cb-entry-modal-stage {
     width: 100%;
+    margin: auto 0;
   }
   .cb-ec-modal .cb-ec-content {
     padding: 24px 16px 18px;
@@ -8686,5 +8687,65 @@ html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
 @media (prefers-reduced-motion: reduce) {
   .cb-entry-modal {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile performance (≤900px): лёгкое открытие бокового меню.
+   Убираем полноэкранные backdrop-filter и анимации фона на телефонах.
+   Блок в конце файла, чтобы перекрывать более ранние правила тем
+   (в т.ч. .app-sidebar с backdrop-filter из HUD-секции и тёмных тем).
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Верхняя панель: фон почти непрозрачный, размытие не видно */
+  .mobile-top-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Сайдбар: без blur, только transform-анимация (градиент фона не анимируем) */
+  .app-sidebar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.55);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Подложка: вместо полноэкранного blur — затемнение с рабочим fade.
+     display:none → block не анимируется, поэтому держим блок в DOM,
+     скрывая через visibility + pointer-events (скрытая подложка не ловит клики). */
+  .sidebar-backdrop {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .sidebar-backdrop.visible {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
+  }
+
+  /* Туман: статичный, без filter и бесконечной анимации */
+  body::before {
+    animation: none;
+    -webkit-animation: none;
+    filter: none;
+    -webkit-filter: none;
+  }
+
+  /* Виньетка не нужна: она уже есть в фоновом градиенте .app-bg */
+  body::after {
+    display: none;
+  }
+
+  /* Фон и так position: fixed — fixed-attachment на мобильных не нужен */
+  .app-bg {
+    background-attachment: scroll;
   }
 }

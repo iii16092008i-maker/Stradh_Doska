@@ -2651,6 +2651,12 @@
       const viewport = document.getElementById('boardViewport');
       const stage = document.getElementById('boardStage');
       if (!viewport || !stage) return;
+      // Токен рендера: отложенные пересчёты прошлого рендера (таймеры/rAF) становятся no-op,
+      // если доску уже перерисовали или ушли с вкладки.
+      const token = (this._renderToken = (this._renderToken || 0) + 1);
+      if (this._refreshTimer) { clearTimeout(this._refreshTimer); this._refreshTimer = 0; }
+      if (this._fitTimer) { clearTimeout(this._fitTimer); this._fitTimer = 0; }
+      const isCurrent = () => token === this._renderToken && stage.isConnected;
       const boardEntries = this.getEntries().filter((e) => e.onBoard);
       if (!boardEntries.length) {
         stage.innerHTML = '';
@@ -2681,18 +2687,35 @@
         this.drawLinks(stage, computePositions(), boardLinks);
         if (!this.state.interacted && this.state.initialized) this.fitView();
       };
+      // Батчинг: пачка событий load/error портретов в пределах ~90 мс схлопывается
+      // в один пересчёт (drawLinks + fitView) в следующем кадре — вместо пересборки
+      // SVG и принудительного layout на каждую из ~16 картинок.
+      const scheduleRefresh = () => {
+        clearTimeout(this._refreshTimer);
+        this._refreshTimer = setTimeout(() => {
+          this._refreshTimer = 0;
+          requestAnimationFrame(() => {
+            if (!isCurrent() || !viewport.clientWidth) return;
+            refreshLayout();
+          });
+        }, 90);
+      };
       stage.querySelectorAll('.cb-board-card .cb-ec-portrait img').forEach((img) => {
         const hidePortrait = () => {
           const wrap = img.closest('.cb-ec-portrait');
-          if (wrap) { wrap.style.display = 'none'; refreshLayout(); }
+          if (wrap) { wrap.style.display = 'none'; scheduleRefresh(); }
         };
         img.addEventListener('error', hidePortrait, { once: true });
-        img.addEventListener('load', refreshLayout, { once: true });
+        img.addEventListener('load', scheduleRefresh, { once: true });
         if (img.complete && img.naturalWidth === 0) hidePortrait();
       });
 
       if (!this.state.initialized) {
-        setTimeout(() => { this.fitView(); }, 40);
+        this._fitTimer = setTimeout(() => {
+          this._fitTimer = 0;
+          if (!isCurrent() || !viewport.clientWidth) return;
+          this.fitView();
+        }, 40);
       } else {
         this.applyTransform();
       }
@@ -4440,21 +4463,48 @@
       if (DOM.sidebarBackdrop) DOM.sidebarBackdrop.classList.remove('visible');
     }
 
+    // Переключение вкладки из сайдбара: сначала запускаем анимацию закрытия меню,
+    // а рендер новой вкладки (особенно тяжёлой доски) откладываем, чтобы он не
+    // накладывался на анимацию и не задерживал её первый кадр. Одного rAF мало:
+    // его колбэк выполняется до отрисовки кадра, поэтому тяжёлый рендер всё равно
+    // задержит старт анимации. За 140 мс сайдбар (transition .24s с быстрым
+    // ease-out) визуально почти полностью уезжает.
+    const NAV_CLOSE_DELAY_MS = 140;
+    let pendingNavTimer = 0;
+    function cancelPendingNav() {
+      if (!pendingNavTimer) return;
+      clearTimeout(pendingNavTimer);
+      pendingNavTimer = 0;
+    }
+    function navigateFromSidebar(tab) {
+      const sidebarWasOpen = !!(DOM.sidebar && DOM.sidebar.classList.contains('open'));
+      closeSidebar();
+      cancelPendingNav();
+      if (!sidebarWasOpen) {
+        // Десктоп (сайдбар всегда видим) или меню уже закрыто — переключаем сразу.
+        Navigation.switchTab(tab, true);
+        return;
+      }
+      // Быстрые клики подряд: предыдущий отложенный переход отменяется, побеждает последний.
+      pendingNavTimer = setTimeout(() => {
+        pendingNavTimer = 0;
+        Navigation.switchTab(tab, true);
+      }, NAV_CLOSE_DELAY_MS);
+    }
+
     // Navigation Links
     DOM.navLinks.forEach(link => {
       link.addEventListener('click', () => {
         const tab = link.getAttribute('data-tab');
         if (!tab) return; // обычные ссылки (например, на редактор) работают как ссылки
-        Navigation.switchTab(tab, true);
-        closeSidebar();
+        navigateFromSidebar(tab);
       });
     });
 
     // Notebook button (заметки, оставленные на сайте)
     if (DOM.notebookBtn) {
       DOM.notebookBtn.addEventListener('click', () => {
-        Navigation.switchTab('notebook', true);
-        closeSidebar();
+        navigateFromSidebar('notebook');
       });
     }
 
@@ -4987,6 +5037,8 @@
 
     // Native Browser / Mobile Gesture "Back" Navigation Listener
     window.addEventListener('popstate', (e) => {
+      // Кнопка «Назад» отменяет ещё не выполненный переход из меню.
+      cancelPendingNav();
       if (DOM.sidebar && DOM.sidebar.classList.contains('open')) {
         closeSidebar();
       }
