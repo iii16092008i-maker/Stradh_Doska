@@ -23,18 +23,24 @@
       id: 'dark',
       name: 'Страд (старая)',
       description: 'Ночь Равенлофта: кровь и золото',
+      fontDisplay: '"Cinzel", Georgia, serif',
+      fontBody: '"Cormorant Garamond", Georgia, serif',
       preview: { bg: 'radial-gradient(circle at 80% 0%, #3a1116 0%, #0c0709 65%)', sidebar: 'rgba(14, 9, 11, 0.94)', card: '#2a1a1d', card2: '#7a1b24', accent: '#d4af37', border: 'rgba(212, 175, 55, 0.32)' }
     },
     {
       id: 'light',
       name: 'Светлая',
       description: 'Старая светлая тема: белая роза и кровь',
+      fontDisplay: '"Cinzel", Georgia, serif',
+      fontBody: '"Cormorant Garamond", Georgia, serif',
       preview: { bg: 'linear-gradient(135deg, #ffffff 0%, #fff3f2 100%)', sidebar: 'rgba(255, 255, 255, 0.94)', card: '#ffffff', card2: '#fbe3e5', accent: '#a1121d', border: 'rgba(161, 18, 29, 0.28)' }
     },
     {
       id: 'default',
       name: 'Стандартная',
       description: 'Современное тёмное стекло',
+      fontDisplay: '"Inter", "Segoe UI", sans-serif',
+      fontBody: '"Inter", "Segoe UI", sans-serif',
       preview: { bg: '#1a1a24', sidebar: 'rgba(0, 0, 0, 0.4)', card: '#fff185', card2: '#bdebff', accent: '#7b61ff', border: 'rgba(255, 255, 255, 0.22)' }
     },
     {
@@ -42,6 +48,9 @@
       name: 'Детектив 1920',
       description: 'Пробковая доска, архивные досье и печатная машинка',
       texture: './assets/themes/noir/board-cork.jpg',
+      icon: './assets/themes/noir/icons/fab-main.png',
+      fontDisplay: '"Courier Prime", "Courier New", monospace',
+      fontBody: 'Georgia, "Times New Roman", serif',
       preview: { bg: 'linear-gradient(135deg, #2b1e16 0%, #1a120d 100%)', sidebar: 'rgba(12, 8, 6, 0.72)', card: '#e8d5a8', card2: '#e2b4ab', accent: '#c0392b', border: 'rgba(214, 181, 136, 0.4)' }
     },
     {
@@ -49,6 +58,9 @@
       name: 'Зов Ктулху',
       description: 'Астральная карта, сырой пергамент и оккультный нефрит',
       texture: './assets/themes/cthulhu/board-slate.jpg',
+      icon: './assets/themes/cthulhu/icons/fab-main.png',
+      fontDisplay: '"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif',
+      fontBody: 'Georgia, "Palatino Linotype", serif',
       preview: { bg: 'linear-gradient(135deg, #152b29 0%, #0a1413 100%)', sidebar: 'rgba(6, 12, 12, 0.78)', card: '#dcd9be', card2: '#bed1c6', accent: '#2ea88e', border: 'rgba(181, 154, 91, 0.45)' }
     },
     {
@@ -56,6 +68,9 @@
       name: 'Фэнтези',
       description: 'Пергамент, сургучные печати и карта с розой ветров',
       texture: './assets/themes/fantasy/board-map.jpg',
+      icon: './assets/themes/fantasy/icons/fab-main.png',
+      fontDisplay: '"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif',
+      fontBody: 'Georgia, "Palatino Linotype", serif',
       preview: { bg: 'linear-gradient(135deg, #3c2616 0%, #22140b 100%)', sidebar: 'rgba(22, 12, 7, 0.8)', card: '#f4e5be', card2: '#e8c4be', accent: '#d4a243', border: 'rgba(212, 162, 67, 0.55)' }
     },
     {
@@ -63,6 +78,9 @@
       name: 'Стимпанк',
       description: 'Синька-чертёж, клёпаная латунь и шестерёнки',
       texture: './assets/themes/steampunk/board-blueprint.jpg',
+      icon: './assets/themes/steampunk/icons/fab-main.png',
+      fontDisplay: '"Courier Prime", "Courier New", monospace',
+      fontBody: 'Georgia, "Segoe UI", serif',
       preview: { bg: 'linear-gradient(135deg, #16324a 0%, #141920 100%)', sidebar: 'rgba(14, 17, 22, 0.85)', card: '#ead8b5', card2: '#c2d8e4', accent: '#d98a36', border: 'rgba(217, 138, 54, 0.55)' }
     },
     {
@@ -70,15 +88,71 @@
       name: 'Киберпанк / Sci-Fi',
       description: 'Тактический HUD, неоновые голо-карточки и радар',
       texture: './assets/themes/cyber/board-pcb.jpg',
+      icon: './assets/themes/cyber/icons/fab-main.png',
+      fontDisplay: 'Consolas, "Share Tech Mono", "Courier New", monospace',
+      fontBody: '"Segoe UI", Roboto, "Inter", sans-serif',
       preview: { bg: 'linear-gradient(135deg, #0b1629 0%, #050912 100%)', sidebar: 'rgba(4, 7, 14, 0.9)', card: 'linear-gradient(135deg, #161d2e 0%, #242112 100%)', card2: 'linear-gradient(135deg, #1a1224 0%, #2b1020 100%)', accent: '#00e5ff', border: 'rgba(0, 229, 255, 0.55)' }
     }
   ];
   const DEFAULT_THEME_ID = 'dark';
   const getTheme = (id) => THEMES.find(t => t.id === id) || THEMES.find(t => t.id === DEFAULT_THEME_ID);
 
+  // Настройки внешнего вида окна (перенесены из официального ClueBook)
+  const APPEARANCE_STORAGE_KEY = 'porto_appearance';
+  const DEFAULT_APPEARANCE = Object.freeze({
+    useCustomAccent: false,
+    accent: '#7b61ff',
+    opacity: 85,
+    showTabBadges: true
+  });
+  const HEX_COLOR_RE = /^#[0-9a-f]{6}$/i;
+  const clampOpacity = (value) => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return DEFAULT_APPEARANCE.opacity;
+    return Math.min(100, Math.max(40, Math.round(n)));
+  };
+  const normalizeHex = (value) => {
+    const raw = typeof value === 'string' ? value.trim() : '';
+    return HEX_COLOR_RE.test(raw) ? raw.toLowerCase() : DEFAULT_APPEARANCE.accent;
+  };
+  const hexToRgb = (hex) => ({
+    r: parseInt(hex.slice(1, 3), 16),
+    g: parseInt(hex.slice(3, 5), 16),
+    b: parseInt(hex.slice(5, 7), 16)
+  });
+  const lightenHex = (hex, percent = 10) => {
+    const { r, g, b } = hexToRgb(hex);
+    const mix = (c) => Math.min(255, Math.max(0, Math.round(c + (255 - c) * (percent / 100))));
+    return '#' + [mix(r), mix(g), mix(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+  };
+
+  // Разделы архива материалов (как отдельные вкладки в плагине ClueBook)
+  const HANDOUT_TABS = {
+    notes: { tab: 'notes', category: 'Заметки', gridId: 'notesGrid', backLabel: '← К заметкам', emptyText: 'Заметки не найдены' },
+    locations: { tab: 'locations', category: 'Локации', gridId: 'locationsGrid', backLabel: '← К локациям', emptyText: 'Локации не найдены' },
+    quests: { tab: 'quests', category: 'Задания', gridId: 'questsGrid', backLabel: '← К заданиям', emptyText: 'Задания не найдены' },
+    timeline: { tab: 'timeline', category: 'Хронология', gridId: 'timelineGrid', backLabel: '← К хронологии', emptyText: 'Хронология не найдена' },
+    docs: { tab: 'docs', category: 'Документы', gridId: 'docsGrid', backLabel: '← К документам', emptyText: 'Документы не найдены' }
+  };
+  const HANDOUT_TAB_BY_CATEGORY = Object.fromEntries(Object.values(HANDOUT_TABS).map(cfg => [cfg.category, cfg]));
+
+  // Настройки раздела «Интеграции» (перенесены из официального ClueBook)
+  const INTEGRATIONS_STORAGE_KEY = 'porto_integrations';
+  const INTEGRATIONS_DEFS = [
+    { key: 'cardsShowExplicitLinks', label: 'В карточках: Показывать прямые связи', default: true },
+    { key: 'boardShowExplicitLinks', label: 'На доске: Показывать прямые связи', default: true },
+    { key: 'showTags', label: 'Отображать систему тегов', default: true },
+    { key: 'showTagsOnCards', label: 'Отображать теги на карточках', default: true },
+    { key: 'showEditButton', label: "Отображать кнопку 'Редактировать' на карточках", default: true },
+    { key: 'galleryAlwaysBelow', label: 'Изображения на заднем плане', default: true },
+    { key: 'enablePhotoTilt', label: 'Случайный наклон фотокарточек', default: true },
+    { key: 'showCardPortraits', label: 'Показывать портреты на карточках NPC и локаций', default: true },
+    { key: 'showBacklinks', label: 'Показывать обратные ссылки (@упоминания) на карточках', default: true }
+  ];
+
   // Application State
   const AppState = {
-    activeTab: 'handouts',
+    activeTab: 'notes',
     filters: {
       storyline: 'all',
       transcriptStoryline: 'all',
@@ -153,6 +227,10 @@
     handoutsGrid: document.getElementById('handoutsGrid'),
     allNotesGrid: document.getElementById('allNotesGrid'),
     allNotesAuthorControls: document.getElementById('allNotesAuthorControls'),
+    notebookBtn: document.getElementById('navNotebookBtn'),
+    notebookCount: document.getElementById('notebookCount'),
+    notebookSheetCount: document.getElementById('notebookSheetCount'),
+    notebookList: document.getElementById('notebookList'),
     feedbacksGrid: document.getElementById('feedbacksGrid'),
     charactersGrid: document.getElementById('charactersGrid'),
 
@@ -248,7 +326,16 @@
     settingsModal: document.getElementById('settingsModal'),
     settingsCloseBtn: document.getElementById('settingsCloseBtn'),
     themePickerGrid: document.getElementById('themePickerGrid'),
-    sidebarThemeLabel: document.getElementById('sidebarThemeLabel')
+    sidebarThemeLabel: document.getElementById('sidebarThemeLabel'),
+    integrationsList: document.getElementById('integrationsList'),
+
+    // Appearance settings
+    appearanceUseCustomAccent: document.getElementById('appearanceUseCustomAccent'),
+    appearanceAccentRow: document.getElementById('appearanceAccentRow'),
+    appearanceAccent: document.getElementById('appearanceAccent'),
+    appearanceOpacity: document.getElementById('appearanceOpacity'),
+    appearanceOpacityValue: document.getElementById('appearanceOpacityValue'),
+    appearanceShowTabBadges: document.getElementById('appearanceShowTabBadges')
   };
 
   // Utilities
@@ -547,6 +634,11 @@
         const isTarget = link.getAttribute('data-tab') === tabKey;
         link.classList.toggle('active', isTarget);
       });
+      if (DOM.notebookBtn) {
+        const isNotebook = tabKey === 'notebook';
+        DOM.notebookBtn.classList.toggle('active', isNotebook);
+        DOM.notebookBtn.setAttribute('aria-current', isNotebook ? 'page' : 'false');
+      }
 
       DOM.viewPanels.forEach(panel => {
         panel.classList.remove('active');
@@ -563,12 +655,13 @@
           if (tabKey === 'games') Grids.renderGames();
           else if (tabKey === 'transcripts') Grids.renderTranscripts();
           else if (tabKey === 'quotes') Grids.renderQuotes();
-          else if (tabKey === 'handouts') Grids.renderHandouts();
+          else if (HANDOUT_TABS[tabKey]) Grids.renderHandouts(tabKey);
           else if (tabKey === 'board') BoardView.render();
           else if (tabKey === 'gallery') GalleryView.render();
           else if (tabKey === 'player-notes') Grids.renderFeedbacks();
           else if (tabKey === 'npc-os') Grids.renderNpcOs();
           else if (tabKey === 'all-notes') Grids.renderAllNotes();
+          else if (tabKey === 'notebook') Grids.renderNotebook();
           else if (tabKey === 'characters') Grids.renderCharacters();
         } catch (err) {
           console.error(`Error rendering tab ${tabKey}:`, err);
@@ -580,6 +673,692 @@
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  // =========================================================================
+  // ENTRY CARDS — карточки записей ClueBook (заметки, локации, задания,
+  // хронология, NPC) с портретами, бейджами, связями и обратными ссылками.
+  // =========================================================================
+  const EntryCards = {
+    COLOR_PRESETS: ['yellow', 'red', 'green', 'blue', 'purple', 'orange', 'teal', 'pink', 'brown'],
+    HANDOUT_ENTRY_TABS: ['notes', 'locations', 'quests', 'timeline'],
+    // Якорь календаря ClueBook / Simple Calendar: 338256000 = 1.11.735 00:00
+    WORLD_ANCHOR_TS: 338256000,
+    WORLD_ANCHOR_YEAR: 735,
+    WORLD_ANCHOR_MONTH: 11,
+    WORLD_ANCHOR_DAY: 1,
+    MONTH_DAYS: 30,
+    YEAR_DAYS: 365,
+
+    ICON_BODY: {
+      heart: '<path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>',
+      skull: '<path fill="currentColor" fill-rule="evenodd" d="M12 2a8 8 0 0 0-8 8c0 2.5 1.2 4.8 3 6.3V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2.7c1.8-1.5 3-3.8 3-6.3a8 8 0 0 0-8-8zM9 13.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm-3-4l1.2 3h-2.4L10 9.5zM9.5 17h5v1.5h-5V17z"/>',
+      question: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.6 9.2a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/>',
+      pin: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+      smile: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 14.2a4.5 4.5 0 0 0 8 0"/><circle cx="9" cy="9.6" r="1.1" fill="currentColor"/><circle cx="15" cy="9.6" r="1.1" fill="currentColor"/>',
+      map: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M9 4v14M15 6v14"/>',
+      crown: '<path fill="currentColor" d="M3 18h18v2H3v-2zm0-2l1.5-9 4.8 4L12 5l2.7 6 4.8-4L21 16H3z"/>',
+      hourglass: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+      check: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 12.5l2.7 2.7 5.5-5.7"/>',
+      x: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 9l6 6M15 9l-6 6"/>',
+      alert: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l9.5 17h-19L12 3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 9.5V14"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 10h18M8 3v4M16 3v4"/>',
+      history: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4v4h4M12 7.5V12l3 2"/>',
+      link: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.3 1.3"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3"/>',
+      reply: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 7L4 12l5 5"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h10a6 6 0 0 1 6 6v1"/>',
+      doc: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 3h8l4 4v14H6V3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 3v4h4M9 12h6M9 16h6"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+    },
+
+    icon(name, size = 14) {
+      const body = this.ICON_BODY[name] || '';
+      return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" aria-hidden="true" focusable="false">${body}</svg>`;
+    },
+
+    esc(value) {
+      return Utils.escapeHtml(String(value ?? ''));
+    },
+
+    clean(value) {
+      return BoardView.cleanRich(value);
+    },
+
+    getEntries() {
+      return ((DataStore.cluebook && DataStore.cluebook.entries) || []);
+    },
+
+    getEntryById(id) {
+      if (!id) return null;
+      return this.getEntries().find(e => e && e.id === id) || null;
+    },
+
+    getLinks() {
+      return ((DataStore.cluebook && DataStore.cluebook.links) || []);
+    },
+
+    getTags() {
+      return ((DataStore.cluebook && DataStore.cluebook.tags) || []);
+    },
+
+    getIntegration(key) {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(INTEGRATIONS_STORAGE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+      const def = INTEGRATIONS_DEFS.find(d => d.key === key);
+      const fallback = def ? def.default : true;
+      if (Object.prototype.hasOwnProperty.call(saved, key) && saved[key] !== undefined) return !!saved[key];
+      return !!fallback;
+    },
+
+    normalizeColor(color) {
+      const c = String(color ?? '').trim().toLowerCase();
+      return this.COLOR_PRESETS.includes(c) ? c : 'yellow';
+    },
+
+    safeColor(color) {
+      const c = String(color ?? '').trim();
+      if (/^#[0-9a-f]{3,8}$/i.test(c)) return c;
+      if (/^rgba?\(\s*[\d.,%\s]+\)$/i.test(c)) return c;
+      return '#8a6d3b';
+    },
+
+    toFiniteNumber(value) {
+      if (value === null || value === undefined || value === '') return null;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : null;
+    },
+
+    getLifeState(entry) {
+      const ls = entry && entry.lifeStatus;
+      const dead = ls === 'dead' || (ls !== 'alive' && ls !== 'unknown' && entry.isDead === true);
+      if (dead) return 'dead';
+      const unknown = !dead && (ls === 'unknown' || (ls && ls !== 'alive' && ls !== 'unknown'));
+      return unknown ? 'unknown' : 'alive';
+    },
+
+    isOverdue(entry) {
+      if (!entry) return false;
+      if (entry.isOverdue === true || entry.overdue === true || entry.status === 'overdue') return true;
+      if (entry.status !== 'active') return false;
+      const ts = this.toFiniteNumber(entry.deadlineTimestamp);
+      if (ts === null) return false;
+      const cb = DataStore.cluebook || {};
+      const rawNow = cb.currentTime ?? cb.worldTime ?? cb.now;
+      const now = this.toFiniteNumber(rawNow);
+      if (now === null) return false;
+      return ts < now;
+    },
+
+    getQuestState(entry) {
+      if (this.isOverdue(entry)) return { state: 'overdue', label: 'ПРОСРОЧЕНО', icon: 'alert' };
+      if (entry.status === 'completed') return { state: 'completed', label: 'ВЫПОЛНЕНО', icon: 'check' };
+      if (entry.status === 'failed') return { state: 'failed', label: 'ПРОВАЛЕНО', icon: 'x' };
+      return { state: 'active', label: 'АКТИВНО', icon: 'hourglass' };
+    },
+
+    // Простой конвертер мирового времени: 12 месяцев по 30 дней, 365 дней в году.
+    formatWorldTimestampParts(ts) {
+      const num = this.toFiniteNumber(ts);
+      if (num === null) return null;
+      const delta = Math.floor(num - this.WORLD_ANCHOR_TS);
+      const daySeconds = 86400;
+      const days = Math.floor(delta / daySeconds);
+      let remainder = delta - days * daySeconds;
+      const hours = Math.floor(remainder / 3600);
+      remainder -= hours * 3600;
+      const minutes = Math.floor(remainder / 60);
+
+      const epochDay = this.WORLD_ANCHOR_YEAR * this.YEAR_DAYS +
+        (this.WORLD_ANCHOR_MONTH - 1) * this.MONTH_DAYS +
+        (this.WORLD_ANCHOR_DAY - 1);
+      const absDay = epochDay + days;
+      const year = Math.floor(absDay / this.YEAR_DAYS);
+      const dayOfYear = absDay - year * this.YEAR_DAYS;
+      let month = Math.floor(dayOfYear / this.MONTH_DAYS) + 1;
+      let day = dayOfYear - (month - 1) * this.MONTH_DAYS + 1;
+      if (month > 12) { month = 12; day = 30; }
+
+      const pad2 = (n) => String(n).padStart(2, '0');
+      return {
+        date: `${day}.${month}.${year}`,
+        time: `${pad2(hours)}:${pad2(minutes)}`
+      };
+    },
+
+    formatWorldTimestamp(ts) {
+      const parts = this.formatWorldTimestampParts(ts);
+      return parts ? `${parts.date} ${parts.time}` : '';
+    },
+
+    splitDateTime(value) {
+      const str = String(value ?? '').trim();
+      if (!str) return null;
+      const parts = str.split(/\s+/);
+      if (parts.length === 1) return [parts[0]];
+      return [parts[0], parts.slice(1).join(' ')];
+    },
+
+    combineFormatted(dateVal, timeVal, fullVal) {
+      const d = String(dateVal ?? '').trim();
+      const t = String(timeVal ?? '').trim();
+      const f = String(fullVal ?? '').trim();
+      if (d || t) {
+        const arr = [];
+        if (d) arr.push(d);
+        if (t) arr.push(t);
+        return arr;
+      }
+      return this.splitDateTime(f);
+    },
+
+    getQuestDeadline(entry) {
+      const deadlineText = String(entry.deadline ?? '').trim();
+      if (deadlineText) {
+        const values = this.splitDateTime(deadlineText);
+        if (values && values.length) return { label: 'НАЗНАЧЕНО', values };
+      }
+      const formatted = this.combineFormatted(
+        entry.formattedDeadlineDate,
+        entry.formattedDeadlineTime,
+        entry.formattedDeadline || entry.deadlinePrecise
+      );
+      if (formatted && formatted.length) return { label: 'НАЗНАЧЕНО', values: formatted };
+      const ts = this.toFiniteNumber(entry.deadlineTimestamp);
+      if (ts !== null) {
+        const parts = this.formatWorldTimestampParts(ts);
+        if (parts) return { label: 'НАЗНАЧЕНО', values: [parts.date, parts.time] };
+      }
+      return null;
+    },
+
+    getTimelineBlocks(entry) {
+      const textTime = String(entry.time ?? '').trim();
+      if (textTime) return [{ label: 'ВРЕМЯ', values: [textTime] }];
+
+      let start = this.combineFormatted(entry.formattedStartDate, entry.formattedStartTime, entry.formattedStart);
+      let end = this.combineFormatted(entry.formattedEndDate, entry.formattedEndTime, entry.formattedEnd);
+      if (!start && !end) {
+        const st = this.toFiniteNumber(entry.startTimestamp);
+        if (st !== null) {
+          const parts = this.formatWorldTimestampParts(st);
+          if (parts) start = [parts.date, parts.time];
+        }
+        const et = this.toFiniteNumber(entry.endTimestamp);
+        if (et !== null) {
+          const parts = this.formatWorldTimestampParts(et);
+          if (parts) end = [parts.date, parts.time];
+        }
+      }
+      if (start && end) return [{ label: 'НАЧАЛО', values: start }, { label: 'КОНЕЦ', values: end }];
+      if (start) return [{ label: 'ВРЕМЯ', values: start }];
+      if (end) return [{ label: 'ВРЕМЯ', values: end }];
+      return [];
+    },
+
+    buildTimeBadge(blocks, iconName, mode, overdue) {
+      if (!blocks || !blocks.length) return '';
+      const classes = ['cb-ec-time-badge'];
+      if (mode === 'at') classes.push('cb-ec-time-at');
+      else if (mode === 'by') classes.push('cb-ec-time-by');
+      if (overdue) classes.push('is-overdue');
+      const blocksHtml = blocks.map(block => `
+        <div class="cb-ec-qtb-block">
+          <div class="cb-ec-qtb-label">${this.esc(block.label)}</div>
+          ${(block.values || []).map(v => `<div class="cb-ec-qtb-value">${this.esc(v)}</div>`).join('')}
+        </div>`).join('');
+      return `<div class="${classes.join(' ')}">
+        <div class="cb-ec-qtb-icon">${this.icon(iconName, 16)}</div>
+        <div class="cb-ec-qtb-content">${blocksHtml}</div>
+      </div>`;
+    },
+
+    buildPortrait(entry, tab) {
+      if (tab !== 'npc' && tab !== 'locations') return '';
+      if (!entry.img) return '';
+      if (!this.getIntegration('showCardPortraits')) return '';
+      const cover = entry.cropMode === 'cover';
+      const posRaw = String(entry.cropPosition || 'center').trim().toLowerCase();
+      const pos = ['top', 'center', 'bottom'].includes(posRaw) ? posRaw : 'center';
+      let style = '';
+      if (cover) {
+        const zoomRaw = this.toFiniteNumber(entry.cropZoom);
+        const zoom = Math.min(300, Math.max(10, zoomRaw !== null && zoomRaw > 0 ? zoomRaw : 100));
+        const offX = this.toFiniteNumber(entry.cropOffsetX);
+        const offY = this.toFiniteNumber(entry.cropOffsetY);
+        const x = offX !== null ? Math.min(100, Math.max(0, offX)) : 50;
+        let y;
+        if (offY !== null) y = Math.min(100, Math.max(0, offY));
+        else if (pos === 'top') y = 15;
+        else if (pos === 'bottom') y = 85;
+        else y = tab === 'npc' ? 15 : 50;
+        style = `--cb-crop-x: ${x}%; --cb-crop-y: ${y}%; --cb-crop-scale: ${(zoom / 100).toFixed(2)};`;
+      }
+      const url = './assets/cluebook/' + resolveCluebookImage(entry.img);
+      const alt = this.esc(this.clean(entry.name || ''));
+      return `<div class="cb-ec-portrait ${cover ? 'fit-cover' : 'fit-contain'} pos-${pos}" style="${style}">
+        <img src="${this.esc(url)}" alt="${alt}" loading="lazy" decoding="async">
+      </div>`;
+    },
+
+    buildTitle(entry, tab) {
+      if (tab === 'npc') {
+        const life = this.getLifeState(entry);
+        const meta = {
+          alive: { label: 'Жив', icon: 'heart' },
+          dead: { label: 'Погиб', icon: 'skull' },
+          unknown: { label: 'Неизвестно', icon: 'question' }
+        }[life];
+        const name = this.clean(entry.name) || 'NPC';
+        return `<h3 class="cb-ec-title cb-ec-title-center">
+          <span class="cb-ec-title-icon cb-ec-life-${life}" role="img" aria-label="${meta.label}" title="${meta.label}">${this.icon(meta.icon, 16)}</span>
+          <span>${this.esc(name)}</span>
+        </h3>`;
+      }
+      if (tab === 'locations') {
+        const name = this.clean(entry.name) || 'Локация без названия';
+        return `<h3 class="cb-ec-title cb-ec-title-center"><span>${this.esc(name)}</span></h3>`;
+      }
+      if (tab === 'notes') {
+        const name = this.clean(entry.name);
+        if (!name) return '';
+        const lock = entry.pinned ? `<span class="cb-ec-title-icon" aria-hidden="true">${this.icon('lock', 15)}</span>` : '';
+        return `<h3 class="cb-ec-title">${lock}<span>${this.esc(name)}</span></h3>`;
+      }
+      return '';
+    },
+
+    buildBadges(entry, tab) {
+      const items = [];
+      if (tab === 'npc') {
+        const location = this.clean(entry.location);
+        if (location) items.push({ icon: 'pin', text: location });
+        const attitude = this.clean(entry.attitude);
+        if (attitude) items.push({ icon: 'smile', text: attitude });
+      } else if (tab === 'locations') {
+        const subtitle = this.clean(entry.subtitle);
+        if (subtitle) items.push({ icon: 'map', text: subtitle });
+        const owner = this.clean(entry.owner);
+        if (owner) items.push({ icon: 'crown', text: owner });
+      }
+      if (!items.length) return '';
+      return `<div class="cb-ec-badges">${items.map(it => `<span class="cb-ec-badge">${this.icon(it.icon, 13)} ${this.esc(it.text)}</span>`).join('')}</div>`;
+    },
+
+    buildText(entry, tab) {
+      let raw = '';
+      let emptyText = '';
+      if (tab === 'notes') { raw = entry.text || entry.note; emptyText = 'Пустая заметка'; }
+      else if (tab === 'npc') { raw = entry.note; emptyText = 'Сведений пока нет'; }
+      else if (tab === 'locations') { raw = entry.note; emptyText = 'Описание отсутствует'; }
+      else if (tab === 'quests') { raw = entry.text; emptyText = 'Без названия'; }
+      else if (tab === 'timeline') { raw = entry.event; emptyText = 'Без названия'; }
+      const text = this.clean(raw);
+      const body = text ? this.esc(text).replace(/\r?\n/g, '<br>') : `<em>${emptyText}</em>`;
+      return `<div class="cb-ec-text">${body}</div>`;
+    },
+
+    buildTags(entry) {
+      if (!this.getIntegration('showTags') || !this.getIntegration('showTagsOnCards')) return '';
+      const rawTags = Array.isArray(entry.tags) ? entry.tags : [];
+      if (!rawTags.length) return '';
+      const catalog = this.getTags();
+      if (!catalog.length) return '';
+      const byId = new Map(catalog.filter(t => t && t.id !== undefined).map(t => [String(t.id), t]));
+      const resolved = [];
+      const seen = new Set();
+      rawTags.forEach(item => {
+        let tag = null;
+        if (item && typeof item === 'object') tag = item;
+        else tag = byId.get(String(item));
+        if (!tag) return;
+        const name = this.clean(tag.name);
+        if (!name) return;
+        const key = String(tag.id || '') + '|' + name;
+        if (seen.has(key)) return;
+        seen.add(key);
+        resolved.push({ name, color: this.safeColor(tag.color) });
+      });
+      if (!resolved.length) return '';
+      return `<div class="cb-ec-tags">${resolved.map(t => `<span class="cb-ec-tag" style="background:${t.color};border-color:${t.color};color:#fff">#${this.esc(t.name)}</span>`).join('')}</div>`;
+    },
+
+    getEntryTitle(entry, fallback = 'Без названия') {
+      if (!entry) return fallback;
+      const candidates = [entry.name, entry.event, entry.caption, entry.text, entry.note];
+      for (const candidate of candidates) {
+        const cleaned = this.clean(candidate);
+        if (!cleaned) continue;
+        const firstLine = cleaned.split(/\r?\n/).map(s => s.trim()).find(Boolean) || '';
+        if (!firstLine) continue;
+        return firstLine.length > 48 ? firstLine.slice(0, 48).trimEnd() + '…' : firstLine;
+      }
+      return fallback;
+    },
+
+    buildLinks(entry) {
+      if (!this.getIntegration('cardsShowExplicitLinks')) return '';
+      const links = this.getLinks();
+      const ids = [];
+      const seen = new Set();
+      links.forEach(link => {
+        if (!link) return;
+        let other = null;
+        if (link.source === entry.id) other = link.target;
+        else if (link.target === entry.id) other = link.source;
+        if (!other || other === entry.id || seen.has(other)) return;
+        seen.add(other);
+        ids.push(other);
+      });
+      const targets = ids.map(id => this.getEntryById(id)).filter(Boolean);
+      if (!targets.length) return '';
+      const chips = targets.map(t => `<button type="button" class="cb-ec-chip" data-goto-entry="${this.esc(t.id)}">${this.esc(this.getEntryTitle(t))}</button>`).join('');
+      return `<div class="cb-ec-links">
+        <span class="cb-ec-links-icon" aria-hidden="true">${this.icon('link', 14)}</span>
+        ${chips}
+      </div>`;
+    },
+
+    buildBacklinks(entry) {
+      if (!this.getIntegration('showBacklinks')) return '';
+      const needle = `[[qnmention:${entry.id}:`;
+      const sources = [];
+      const seen = new Set();
+      this.getEntries().forEach(other => {
+        if (!other || other.id === entry.id) return;
+        const key = String(other.id);
+        if (seen.has(key)) return;
+        const haystack = [other.text, other.note, other.event, other.caption, other.location, other.subtitle, other.owner]
+          .map(v => (v === null || v === undefined) ? '' : String(v))
+          .join('\n');
+        if (!haystack.includes(needle)) return;
+        seen.add(key);
+        sources.push(other);
+      });
+      if (!sources.length) return '';
+      const chips = sources.map(src => `<button type="button" class="cb-ec-chip cb-ec-backlink-chip" data-goto-entry="${this.esc(src.id)}">${this.icon('doc', 11)} ${this.esc(this.getEntryTitle(src))}</button>`).join('');
+      return `<details class="cb-ec-backlinks">
+        <summary class="cb-ec-backlinks-summary">${this.icon('reply', 13)}<span>Упоминается в (${sources.length})</span></summary>
+        <div class="cb-ec-backlinks-chips">${chips}</div>
+      </details>`;
+    },
+
+    resolveTab(entry, opts = {}) {
+      const wanted = opts.tab || (entry && entry.tab);
+      if (wanted === 'npc') return 'npc';
+      if (this.HANDOUT_ENTRY_TABS.includes(wanted)) return wanted;
+      return 'notes';
+    },
+
+    // Внутренняя разметка карточки: пин + контент (общая для списков и доски связей).
+    buildInner(entry, tab) {
+      if (!entry) return '';
+      let inner = '<span class="cb-ec-pin" aria-hidden="true"></span><div class="cb-ec-content">';
+      if (tab === 'npc' || tab === 'locations') inner += this.buildPortrait(entry, tab);
+      inner += this.buildTitle(entry, tab);
+      if (tab === 'quests') {
+        const st = this.getQuestState(entry);
+        inner += `<div class="cb-ec-status cb-ec-status-${st.state}">${this.icon(st.icon, 14)}<span>${st.label}</span></div>`;
+        const deadline = this.getQuestDeadline(entry);
+        if (deadline) {
+          const mode = entry.timeMode === 'at' ? 'at' : 'by';
+          const overdue = this.isOverdue(entry);
+          inner += this.buildTimeBadge([deadline], mode === 'at' ? 'calendar' : 'hourglass', mode, overdue);
+        }
+      }
+      if (tab === 'timeline') {
+        const blocks = this.getTimelineBlocks(entry);
+        if (blocks.length) inner += this.buildTimeBadge(blocks, 'history', null, false);
+      }
+      inner += this.buildBadges(entry, tab);
+      inner += this.buildText(entry, tab);
+      inner += this.buildTags(entry);
+      inner += this.buildLinks(entry);
+      inner += this.buildBacklinks(entry);
+      inner += '</div>';
+      return inner;
+    },
+
+    // HTML-строка карточки для доски связей (позиционирование задаёт BoardView).
+    buildBoardCardHtml(entry, pos = '') {
+      if (!entry) return '';
+      const tab = this.resolveTab(entry);
+      const color = this.normalizeColor(entry.color);
+      const life = tab === 'npc' ? this.getLifeState(entry) : null;
+      const classes = ['cb-board-card', 'cb-btype-' + tab, 'cb-entry-card', 'cb-ec-' + tab, 'cb-ec-board'];
+      if (tab === 'npc' && life === 'dead') classes.push('is-dead');
+      if (entry.pinned) classes.push('is-pinned');
+      const id = this.esc(entry.id);
+      const aria = this.esc('Открыть: ' + this.getEntryTitle(entry, tab === 'npc' ? 'NPC' : 'запись'));
+      return `<div class="${classes.join(' ')}" data-color="${color}" data-id="${id}" data-entry-id="${id}" data-tab="${tab}" role="button" aria-label="${aria}" style="${pos}">${this.buildInner(entry, tab)}</div>`;
+    },
+
+    build(entry, opts = {}) {
+      if (!entry) return document.createElement('article');
+      const tab = this.resolveTab(entry, opts);
+      const color = this.normalizeColor(entry.color);
+      const life = tab === 'npc' ? this.getLifeState(entry) : null;
+
+      const card = document.createElement('article');
+      card.className = 'cb-entry-card cb-ec-' + tab +
+        (tab === 'npc' && life === 'dead' ? ' is-dead' : '') +
+        (entry.pinned ? ' is-pinned' : '');
+      card.dataset.color = color;
+      card.dataset.entryId = String(entry.id ?? '');
+      card.dataset.tab = tab;
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'Открыть: ' + this.getEntryTitle(entry, tab === 'npc' ? 'NPC' : 'запись'));
+
+      card.innerHTML = this.buildInner(entry, tab);
+
+      // Битая картинка портрета — прячем весь блок портрета
+      card.querySelectorAll('.cb-ec-portrait img').forEach(img => {
+        img.addEventListener('error', () => {
+          const wrap = img.closest('.cb-ec-portrait');
+          if (wrap) wrap.style.display = 'none';
+        });
+      });
+
+      // Раскрытие обратных ссылок не должно открывать карточку
+      card.querySelectorAll('details.cb-ec-backlinks').forEach(details => {
+        details.addEventListener('click', (e) => e.stopPropagation());
+        details.addEventListener('keydown', (e) => e.stopPropagation());
+      });
+
+      // Чипы переходов к связанным записям
+      card.querySelectorAll('.cb-ec-chip[data-goto-entry]').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = chip.getAttribute('data-goto-entry');
+          if (targetId) this.openLinked(targetId);
+        });
+      });
+
+      const openSelf = () => this.openCard(entry, opts);
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.cb-ec-chip, details.cb-ec-backlinks, a, button')) return;
+        openSelf();
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          openSelf();
+        }
+      });
+
+      return card;
+    },
+
+    openCard(entry, opts = {}) {
+      if (!entry) return;
+      const tab = this.resolveTab(entry, opts);
+      if (tab === 'npc') {
+        let char = opts.char;
+        if (!char) char = (DataStore.characters || []).find(c => c.cluebookId === entry.id);
+        if (char) {
+          CharactersModal.open(char, true);
+          return;
+        }
+        Navigation.switchTab('characters');
+        return;
+      }
+      let idx = Number.isInteger(opts.handoutIdx) ? opts.handoutIdx : -1;
+      if (idx < 0) {
+        const handoutId = opts.handout && opts.handout.id;
+        idx = (DataStore.handouts || []).findIndex(h =>
+          (handoutId !== undefined && h.id === handoutId) || h.cluebookId === entry.id
+        );
+      }
+      if (idx >= 0) {
+        UnifiedReader.open('handout', idx, true);
+        return;
+      }
+      this.openLinked(entry.id);
+    },
+
+    openLinked(id) {
+      if (!id) return;
+      const entry = this.getEntryById(id);
+      if (!entry) return;
+      const tab = entry.tab;
+      if (tab === 'npc') {
+        const char = (DataStore.characters || []).find(c => c.cluebookId === id);
+        if (char) {
+          CharactersModal.open(char, true);
+          return;
+        }
+        Navigation.switchTab('characters');
+        return;
+      }
+      if (this.HANDOUT_ENTRY_TABS.includes(tab)) {
+        const idx = (DataStore.handouts || []).findIndex(h => h.cluebookId === id);
+        if (idx >= 0) {
+          UnifiedReader.open('handout', idx, true);
+          return;
+        }
+        Navigation.switchTab(tab === 'timeline' ? 'timeline' : tab === 'locations' ? 'locations' : tab === 'quests' ? 'quests' : 'notes');
+        return;
+      }
+      if (tab === 'gallery') {
+        Navigation.switchTab('gallery');
+        return;
+      }
+      if (tab === 'pins' || tab === 'labels') {
+        Navigation.switchTab('board');
+        return;
+      }
+      if (['notes', 'locations', 'quests', 'timeline', 'docs', 'board', 'characters'].includes(tab)) {
+        Navigation.switchTab(tab);
+      }
+    },
+
+    // Pinterest-раскладка: раскладываем карточки по колонкам с наименьшей
+    // текущей высотой, предварительно измерив каждую при ширине колонки.
+    layoutMasonry(grid, items) {
+      if (!grid) return;
+      const list = Array.isArray(items) ? items.filter(Boolean) : [];
+      grid._cbMasonryItems = list.length ? list : null;
+      if (!list.length) return;
+
+      const gap = 18;
+      const width = grid.clientWidth || 0;
+      let cols = width > 0
+        ? Math.max(1, Math.min(5, Math.floor((width + gap) / (280 + gap))))
+        : 1;
+      cols = Math.max(1, Math.min(cols, list.length));
+      const colWidth = width > 0 ? (width - gap * (cols - 1)) / cols : 280;
+
+      const prevVisibility = grid.style.visibility;
+      grid.style.visibility = 'hidden';
+      try {
+        // Скрытый измеритель шириной с колонку, чтобы высоты карточек
+        // учитывали реальные переносы текста и размеры картинок.
+        const measurer = document.createElement('div');
+        measurer.className = 'cb-masonry-col';
+        measurer.setAttribute('aria-hidden', 'true');
+        measurer.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none;gap:0;';
+        measurer.style.width = colWidth + 'px';
+        grid.appendChild(measurer);
+
+        const heights = list.map(item => {
+          measurer.appendChild(item);
+          const h = item.getBoundingClientRect().height || item.offsetHeight || 0;
+          measurer.removeChild(item);
+          return h;
+        });
+        measurer.remove();
+
+        grid.innerHTML = '';
+        grid.classList.add('cb-entry-masonry');
+
+        const colEls = [];
+        const colHeights = [];
+        const colCounts = [];
+        for (let c = 0; c < cols; c++) {
+          const col = document.createElement('div');
+          col.className = 'cb-masonry-col';
+          colEls.push(col);
+          colHeights.push(0);
+          colCounts.push(0);
+        }
+
+        list.forEach((item, i) => {
+          let best = 0;
+          for (let c = 1; c < cols; c++) {
+            if (colHeights[c] < colHeights[best]) best = c;
+          }
+          colHeights[best] += heights[i] + (colCounts[best] > 0 ? gap : 0);
+          colCounts[best] += 1;
+          colEls[best].appendChild(item);
+        });
+
+        const frag = document.createDocumentFragment();
+        colEls.forEach(col => frag.appendChild(col));
+        grid.appendChild(frag);
+      } finally {
+        grid.style.visibility = prevVisibility || '';
+      }
+
+      // Если портреты догрузятся позже — пересчитаем высоты колонок.
+      list.forEach(item => {
+        item.querySelectorAll('img').forEach(img => {
+          if (img.complete) return;
+          img.addEventListener('load', () => this.scheduleRelayout(), { once: true });
+        });
+      });
+    },
+
+    scheduleRelayout() {
+      if (this._masonryRaf) return;
+      const run = () => {
+        this._masonryRaf = null;
+        this.relayoutVisible();
+      };
+      this._masonryRaf = (window.requestAnimationFrame ? window.requestAnimationFrame(run) : setTimeout(run, 16));
+    },
+
+    relayoutVisible() {
+      document.querySelectorAll('.cb-entry-masonry').forEach(grid => {
+        const items = grid._cbMasonryItems;
+        if (!items || !items.length) return;
+        if (grid.offsetParent === null) return;
+        if (grid.clientWidth <= 0) return;
+        this.layoutMasonry(grid, items);
+      });
+    },
+
+    initMasonry() {
+      if (this._masonryBound) return;
+      this._masonryBound = true;
+      let timer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => this.relayoutVisible(), 140);
+      });
+      if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+        document.fonts.ready.then(() => this.relayoutVisible()).catch(() => {});
+      }
     }
   };
 
@@ -956,6 +1735,7 @@
     },
 
     renderAllNotes() {
+      this.updateNotebookBadge();
       if (!DOM.allNotesGrid) return;
       DOM.allNotesGrid.innerHTML = '';
 
@@ -1060,9 +1840,105 @@
       });
     },
 
+    updateNotebookBadge() {
+      const total = AnnotationsService.getAllNotesFlat().length;
+      if (DOM.notebookCount) {
+        DOM.notebookCount.textContent = String(total);
+        DOM.notebookCount.hidden = total === 0;
+      }
+      return total;
+    },
+
+    renderNotebook() {
+      if (!DOM.notebookList) return;
+      const total = this.updateNotebookBadge();
+      DOM.notebookList.innerHTML = '';
+
+      const query = (AppState.searchQuery || '').toLowerCase();
+      let notes = AnnotationsService.getAllNotesFlat();
+      notes.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      notes = notes.filter(n => !query ||
+        (n.text || '').toLowerCase().includes(query) ||
+        (n.quote || '').toLowerCase().includes(query) ||
+        (n.author || '').toLowerCase().includes(query) ||
+        (n.docTitle || '').toLowerCase().includes(query));
+
+      if (DOM.notebookSheetCount) {
+        DOM.notebookSheetCount.textContent = query && notes.length !== total
+          ? `Найдено: ${notes.length} из ${total}`
+          : `${total} ${Utils.pluralize(total, ['заметка', 'заметки', 'заметок'])}`;
+      }
+
+      if (notes.length === 0) {
+        DOM.notebookList.innerHTML = `
+          <div class="notebook-empty">
+            <div class="notebook-empty-mark" aria-hidden="true">📒</div>
+            <h3 class="notebook-empty-title">Пока пусто</h3>
+            <p class="notebook-empty-text">${total === 0
+              ? 'Заметку можно оставить, выделив текст в любом материале, или через кнопку заметок в читалке.'
+              : 'По вашему запросу заметок не найдено. Измените запрос или оставьте новую заметку, выделив текст в материале.'}</p>
+            <button type="button" class="notebook-btn notebook-empty-btn" data-notebook-action="open-notes">К материалам →</button>
+          </div>
+        `;
+        const emptyBtn = DOM.notebookList.querySelector('[data-notebook-action="open-notes"]');
+        if (emptyBtn) emptyBtn.addEventListener('click', () => Navigation.switchTab('notes', true));
+        return;
+      }
+
+      notes.forEach(note => {
+        const card = document.createElement('article');
+        const color = ['amber', 'blue', 'red', 'green', 'purple', 'pink'].includes(note.color) ? note.color : 'amber';
+        card.className = 'notebook-note';
+        card.setAttribute('data-color', color);
+
+        const dateStr = note.createdAt ? new Date(note.createdAt).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+
+        card.innerHTML = `
+          <div class="notebook-note-head">
+            <span class="notebook-note-doc">📖 ${Utils.escapeHtml(note.docTitle || 'Документ')}</span>
+            <span class="notebook-note-date">${Utils.escapeHtml(dateStr)}</span>
+          </div>
+          <div class="notebook-note-author-row">
+            <span class="notebook-note-dot" aria-hidden="true"></span>
+            <strong class="notebook-note-author">${Utils.escapeHtml(note.author || 'Зритель')}</strong>
+          </div>
+          ${note.quote ? `<blockquote class="notebook-note-quote">«${Utils.escapeHtml(note.quote)}»</blockquote>` : ''}
+          <p class="notebook-note-text">${Utils.escapeHtml(note.text || '')}</p>
+          <div class="notebook-note-actions">
+            <button type="button" class="notebook-btn notebook-btn-open">📖 Открыть документ</button>
+            <button type="button" class="notebook-btn notebook-btn-delete">🗑️ Удалить</button>
+          </div>
+        `;
+
+        const openBtn = card.querySelector('.notebook-btn-open');
+        if (openBtn) {
+          openBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            NotesUI.jumpToNoteDocument(note);
+          });
+        }
+
+        const delBtn = card.querySelector('.notebook-btn-delete');
+        if (delBtn) {
+          delBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            if (confirm('Удалить эту заметку навсегда?')) {
+              await AnnotationsService.removeNote(note.docKey, note.id);
+              Utils.showToast('Заметка удалена');
+              Grids.renderNotebook();
+            }
+          });
+        }
+
+        DOM.notebookList.appendChild(card);
+      });
+    },
+
     renderCharacters() {
       if (!DOM.charactersGrid) return;
       DOM.charactersGrid.innerHTML = '';
+      DOM.charactersGrid._cbMasonryItems = null;
+      DOM.charactersGrid.classList.add('cb-entry-masonry');
 
       const query = AppState.searchQuery;
       const statusF = AppState.filters.charStatus;
@@ -1083,7 +1959,14 @@
         return;
       }
 
+      const cards = [];
       items.forEach(char => {
+        const entry = EntryCards.getEntryById(char.cluebookId);
+        if (entry) {
+          cards.push(EntryCards.build(entry, { char, tab: 'npc' }));
+          return;
+        }
+
         const card = document.createElement('div');
         card.className = 'character-card';
 
@@ -1111,60 +1994,84 @@
           </div>
         `;
         card.addEventListener('click', () => CharactersModal.open(char, true));
-        DOM.charactersGrid.appendChild(card);
+        cards.push(card);
       });
+
+      EntryCards.layoutMasonry(DOM.charactersGrid, cards);
     },
 
-    renderHandouts() {
-      if (!DOM.handoutsGrid) return;
-      DOM.handoutsGrid.innerHTML = '';
+    renderHandouts(tabKey = AppState.activeTab) {
+      const cfg = HANDOUT_TABS[tabKey];
+      if (!cfg) return;
+      const grid = document.getElementById(cfg.gridId);
+      if (!grid) return;
+      grid.innerHTML = '';
+      grid._cbMasonryItems = null;
+
+      const useMasonry = EntryCards.HANDOUT_ENTRY_TABS.includes(tabKey);
+      grid.classList.toggle('cb-entry-masonry', useMasonry);
 
       const query = AppState.searchQuery;
-      const filter = AppState.filters.handoutCategory || 'all';
 
       const items = (DataStore.handouts || []).filter(item => {
-        const matchFilter = filter === 'all' || item.category === filter;
+        const matchCategory = item.category === cfg.category;
         const matchSearch = !query ||
           item.title.toLowerCase().includes(query) ||
-          item.thesis.toLowerCase().includes(query) ||
-          item.excerpt.toLowerCase().includes(query) ||
+          (item.thesis || '').toLowerCase().includes(query) ||
+          (item.excerpt || '').toLowerCase().includes(query) ||
           (item.pages && item.pages.some(p => p.name.toLowerCase().includes(query) || p.html.toLowerCase().includes(query)));
-        return matchFilter && matchSearch;
+        return matchCategory && matchSearch;
       });
 
       if (items.length === 0) {
-        DOM.handoutsGrid.innerHTML = '<div style="grid-column:1/-1; padding:4rem 1rem; text-align:center; color:var(--text-tertiary);">Материалы и улики не найдены</div>';
+        grid.innerHTML = `<div style="grid-column:1/-1; padding:4rem 1rem; text-align:center; color:var(--text-tertiary);">${Utils.escapeHtml(cfg.emptyText)}</div>`;
         return;
       }
 
+      const cards = [];
       items.forEach(item => {
         const idx = DataStore.handouts.findIndex(h => h.id === item.id);
+        if (useMasonry) {
+          const entry = EntryCards.getEntryById(item.cluebookId);
+          if (entry && entry.tab === tabKey) {
+            cards.push(EntryCards.build(entry, { handout: item, handoutIdx: idx, tab: tabKey }));
+            return;
+          }
+        }
+
+        // Старая карточка (документы Foundry и записи без сырой записи ClueBook)
         const card = document.createElement('div');
         card.className = 'handout-card';
 
-        const pagesText = item.pagesCount === 1 ? '1 страница' : `${item.pagesCount} ${Utils.pluralize(item.pagesCount, ['страница', 'страницы', 'страниц'])}`;
+        const pagesCount = Number(item.pagesCount) || 0;
+        const pagesText = pagesCount === 1 ? '1 страница' : `${pagesCount} ${Utils.pluralize(pagesCount, ['страница', 'страницы', 'страниц'])}`;
 
         card.innerHTML = `
           <div>
             <div class="handout-header">
               <div class="handout-badges">
-                <span class="badge-tag ${item.badgeClass}">${Utils.escapeHtml(item.categoryLabel)}</span>
-                <span class="handout-pages-badge">📑 ${pagesText}</span>
+                <span class="badge-tag ${Utils.escapeHtml(item.badgeClass)}">${Utils.escapeHtml(item.categoryLabel)}</span>
+                <span class="handout-pages-badge">${pagesText}</span>
               </div>
-              <span class="handout-icon">${item.icon || '📄'}</span>
             </div>
             <h3 class="handout-title">${Utils.escapeHtml(item.title)}</h3>
             <p class="handout-excerpt">${Utils.escapeHtml(item.excerpt)}</p>
           </div>
           <div class="handout-footer">
-            <span>📅 ${Utils.escapeHtml(item.gameDate || 'Без даты')}</span>
+            <span>${Utils.escapeHtml(item.gameDate || 'Без даты')}</span>
             <span class="handout-action-link">Изучить документ →</span>
           </div>
         `;
 
         card.addEventListener('click', () => UnifiedReader.open('handout', idx, true));
-        DOM.handoutsGrid.appendChild(card);
+        cards.push(card);
       });
+
+      if (useMasonry) {
+        EntryCards.layoutMasonry(grid, cards);
+      } else {
+        cards.forEach(card => grid.appendChild(card));
+      }
     },
 
   };
@@ -1173,7 +2080,7 @@
   // CLUEBOOK BOARD VIEW (read-only whiteboard built from exported data)
   // =========================================================================
   const BoardView = {
-    state: { zoom: 1, panX: 0, panY: 0, initialized: false, drag: null, touches: new Map(), pinch: null, suppressClick: false, suppressClickTimer: null },
+    state: { zoom: 1, panX: 0, panY: 0, initialized: false, interacted: false, drag: null, touches: new Map(), pinch: null, suppressClick: false, suppressClickTimer: null },
     COLORS: {
       yellow: ['#fff7c2', '#ffd940'], red: ['#ffd1d1', '#ff6b6b'], green: ['#d3f9d4', '#7add80'],
       blue: ['#d8f3ff', '#6bccff'], purple: ['#f7dfff', '#d47aec'], orange: ['#fff0c7', '#ffb642'],
@@ -1231,59 +2138,19 @@
       if (e.boardW) parts.push(`width:${Number(e.boardW)}px`);
       if (e.boardH) parts.push(`height:${Number(e.boardH)}px`);
       if (e.rotation && e.tab === 'gallery') parts.push(`transform:rotate(${Number(e.rotation)}deg)`);
-      const bg = this.colorGradient(e.color);
-      if (bg && !['gallery', 'labels', 'pins'].includes(e.tab)) parts.push(`background:${bg}`);
+      // Фон карточек-записей задаётся CSS (.cb-entry-card[data-color]), а не inline-стилем.
       return parts.join(';');
     },
     buildCard(e) {
       const pos = this.cardStyle(e);
       const id = this.esc(e.id);
       switch (e.tab) {
-        case 'notes': {
-          const body = this.richHtml(e.text || e.note, 420);
-          return `<div class="cb-board-card cb-btype-notes${e.pinned ? ' is-pinned' : ''}" data-id="${id}" style="${pos}">
-            ${e.name ? `<div class="cb-board-title">${e.pinned ? '🔒 ' : ''}${this.esc(e.name)}</div>` : ''}
-            <div class="cb-board-text">${body || '<em>Пустая заметка</em>'}</div>
-          </div>`;
-        }
-        case 'npc': {
-          const dead = e.isDead === true || e.lifeStatus === 'dead';
-          const unknown = !dead && e.lifeStatus !== 'alive';
-          const icon = dead ? '💀' : unknown ? '❓' : '💓';
-          const badges = [];
-          if (e.location) badges.push(`📍 ${this.esc(e.location)}`);
-          if (e.attitude) badges.push(`🙂 ${this.esc(e.attitude)}`);
-          return `<div class="cb-board-card cb-btype-npc${e.pinned ? ' is-pinned' : ''}" data-id="${id}" style="${pos}">
-            <div class="cb-board-title cb-board-title-center"><span>${icon}</span> <span>${this.esc(e.name || 'NPC')}</span></div>
-            ${badges.length ? `<div class="cb-board-badges">${badges.map((b) => `<span>${b}</span>`).join('')}</div>` : ''}
-            <div class="cb-board-text">${this.richHtml(e.note, 360) || '<em>Сведений пока нет</em>'}</div>
-          </div>`;
-        }
-        case 'locations': {
-          const badges = [];
-          if (e.subtitle) badges.push(`🗺️ ${this.esc(e.subtitle)}`);
-          if (e.owner) badges.push(`👑 ${this.esc(e.owner)}`);
-          return `<div class="cb-board-card cb-btype-locations" data-id="${id}" style="${pos}">
-            <div class="cb-board-title cb-board-title-center"><span>📍</span> <span>${this.esc(e.name || 'Локация')}</span></div>
-            ${badges.length ? `<div class="cb-board-badges">${badges.map((b) => `<span>${b}</span>`).join('')}</div>` : ''}
-            <div class="cb-board-text">${this.richHtml(e.note, 360) || '<em>Описание отсутствует</em>'}</div>
-          </div>`;
-        }
-        case 'quests': {
-          const status = e.status || 'active';
-          const emoji = status === 'completed' ? '✅' : status === 'failed' ? '❌' : '⏳';
-          const label = status === 'completed' ? 'Выполнено' : status === 'failed' ? 'Провалено' : 'Активно';
-          return `<div class="cb-board-card cb-btype-quests" data-id="${id}" style="${pos}">
-            <div class="cb-board-status cb-status-${this.esc(status)}">${emoji} ${label}</div>
-            <div class="cb-board-text">${this.richHtml(e.text, 420)}</div>
-          </div>`;
-        }
-        case 'timeline': {
-          return `<div class="cb-board-card cb-btype-timeline" data-id="${id}" style="${pos}">
-            <div class="cb-board-title cb-board-title-center"><span>🕰️</span> <span>Событие</span></div>
-            <div class="cb-board-text">${this.richHtml(e.event, 420)}</div>
-          </div>`;
-        }
+        case 'notes':
+        case 'npc':
+        case 'locations':
+        case 'quests':
+        case 'timeline':
+          return EntryCards.buildBoardCardHtml(e, pos);
         case 'gallery': {
           const frame = ['polaroid', 'frameless', 'backdrop'].includes(e.frameStyle) ? e.frameStyle : 'polaroid';
           const url = e.img ? this.imgUrl(e.img) : '';
@@ -1329,6 +2196,7 @@
 
       viewport.addEventListener('wheel', (ev) => {
         ev.preventDefault();
+        this.state.interacted = true;
         const rect = viewport.getBoundingClientRect();
         const factor = Math.exp(-ev.deltaY * 0.0014);
         this.zoomAt(factor, ev.clientX - rect.left, ev.clientY - rect.top);
@@ -1383,6 +2251,7 @@
         // Left drag pans from empty board space; middle-button drag pans from anywhere.
         if (ev.button === 0 && ev.target.closest('.cb-board-card')) return;
         if (ev.button === 1) ev.preventDefault();
+        this.state.interacted = true;
         this.state.drag = { x: ev.clientX, y: ev.clientY, panX: this.state.panX, panY: this.state.panY, pointerId: ev.pointerId, button: ev.button, moved: false };
         viewport.classList.add('is-panning');
         try { viewport.setPointerCapture(ev.pointerId); } catch (err) {}
@@ -1392,6 +2261,7 @@
           this.state.touches.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
           if (this.state.pinch && this.state.touches.size >= 2) {
             if (ev.cancelable) ev.preventDefault();
+            this.state.interacted = true;
             const [a, b] = getPinchPoints();
             const rect = viewport.getBoundingClientRect();
             const midX = (a.x + b.x) / 2 - rect.left;
@@ -1410,7 +2280,7 @@
         if (!drag || ev.pointerId !== drag.pointerId) return;
         const dx = ev.clientX - drag.x;
         const dy = ev.clientY - drag.y;
-        if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
+        if (Math.abs(dx) + Math.abs(dy) > 2) { drag.moved = true; this.state.interacted = true; }
         this.state.panX = drag.panX + dx;
         this.state.panY = drag.panY + dy;
         this.applyTransform();
@@ -1459,6 +2329,17 @@
         const card = ev.target.closest('.cb-board-card');
         if (!card) return;
         if (card.classList.contains('cb-btype-labels')) return;
+        if (card.classList.contains('cb-entry-card')) {
+          const chip = ev.target.closest('.cb-ec-chip[data-goto-entry]');
+          if (chip) {
+            ev.stopPropagation();
+            const targetId = chip.getAttribute('data-goto-entry');
+            if (targetId) EntryCards.openLinked(targetId);
+            return;
+          }
+          // Аккордеон обратных ссылок раскрывается, не открывая карточку
+          if (ev.target.closest('details.cb-ec-backlinks')) return;
+        }
         const entry = this.getEntries().find((e) => e.id === card.dataset.id);
         if (entry) this.openEntry(entry);
       });
@@ -1482,6 +2363,7 @@
       if (label) label.textContent = Math.round(this.state.zoom * 100) + '%';
     },
     zoomAt(factor, cx, cy) {
+      this.state.interacted = true;
       const oldZoom = this.state.zoom;
       const newZoom = Math.min(2.6, Math.max(0.1, oldZoom * factor));
       const ratio = newZoom / oldZoom;
@@ -1521,6 +2403,7 @@
       if (!svg) return;
       const NS = 'http://www.w3.org/2000/svg';
       svg.innerHTML = '';
+      stage.querySelectorAll('.cb-board-link-label').forEach((el) => el.remove());
       links.forEach((link) => {
         const s = positions.get(link.source);
         const t = positions.get(link.target);
@@ -1569,16 +2452,36 @@
       const cardsHtml = boardEntries.map((e) => this.buildCard(e)).filter(Boolean).join('\n');
       stage.innerHTML = `<svg class="cb-board-svg" xmlns="http://www.w3.org/2000/svg"></svg>\n${cardsHtml}`;
 
-      const positions = new Map();
-      stage.querySelectorAll('.cb-board-card[data-id]').forEach((el) => {
-        const id = el.dataset.id;
-        const x = (parseFloat(el.style.left) || 0) + (el.offsetWidth || 200) / 2;
-        const y = (parseFloat(el.style.top) || 0) + (el.offsetHeight || 100) / 2;
-        positions.set(id, { x, y });
-      });
+      const computePositions = () => {
+        const map = new Map();
+        stage.querySelectorAll('.cb-board-card[data-id]').forEach((el) => {
+          const id = el.dataset.id;
+          const x = (parseFloat(el.style.left) || 0) + (el.offsetWidth || 200) / 2;
+          const y = (parseFloat(el.style.top) || 0) + (el.offsetHeight || 100) / 2;
+          map.set(id, { x, y });
+        });
+        return map;
+      };
+      const positions = computePositions();
       const boardIds = new Set(positions.keys());
       const boardLinks = this.getLinks().filter((l) => l && boardIds.has(l.source) && boardIds.has(l.target));
       this.drawLinks(stage, positions, boardLinks);
+
+      // Битая картинка портрета — прячем весь блок портрета. После загрузки/скрытия
+      // портрета пересчитываем центры карточек, чтобы линии связей шли точно к ним.
+      const refreshLayout = () => {
+        this.drawLinks(stage, computePositions(), boardLinks);
+        if (!this.state.interacted && this.state.initialized) this.fitView();
+      };
+      stage.querySelectorAll('.cb-board-card .cb-ec-portrait img').forEach((img) => {
+        const hidePortrait = () => {
+          const wrap = img.closest('.cb-ec-portrait');
+          if (wrap) { wrap.style.display = 'none'; refreshLayout(); }
+        };
+        img.addEventListener('error', hidePortrait, { once: true });
+        img.addEventListener('load', refreshLayout, { once: true });
+        if (img.complete && img.naturalWidth === 0) hidePortrait();
+      });
 
       if (!this.state.initialized) {
         setTimeout(() => { this.fitView(); }, 40);
@@ -1776,8 +2679,9 @@
       } else if (docType === 'handout') {
         doc = (DataStore.handouts || [])[index];
         totalCount = (DataStore.handouts || []).length;
-        backTab = 'handouts';
-        backLabel = '← К материалам';
+        const tabCfg = HANDOUT_TAB_BY_CATEGORY[doc && doc.category] || HANDOUT_TABS.notes;
+        backTab = tabCfg.tab;
+        backLabel = tabCfg.backLabel;
       }
 
       if (!doc) return;
@@ -1791,7 +2695,7 @@
 
       // Update Toolbar & Back Buttons
       DOM.btnBack.textContent = backLabel;
-      DOM.btnBackBottom.textContent = backLabel.replace('← ', 'Назад к ');
+      DOM.btnBackBottom.textContent = backLabel.replace(/^←\s*К\s+/i, 'Назад к ');
 
       // Context switcher (Стенограмма <-> Саммари)
       if (docType === 'chapter') {
@@ -2185,6 +3089,11 @@
       if (AppState.activeTab === 'all-notes') {
         Grids.renderAllNotes();
       }
+      if (AppState.activeTab === 'notebook') {
+        Grids.renderNotebook();
+      } else {
+        Grids.updateNotebookBadge();
+      }
       if (DOM.allNotesCount) {
         DOM.allNotesCount.textContent = this.getAllNotesFlat().length;
       }
@@ -2482,6 +3391,8 @@
       this.updateNotesBadge();
       this.updateDrawer();
       if (AppState.activeTab === 'all-notes') Grids.renderAllNotes();
+      if (AppState.activeTab === 'notebook') Grids.renderNotebook();
+      else Grids.updateNotebookBadge();
     },
 
     jumpToNoteDocument(note) {
@@ -2494,6 +3405,8 @@
       if (docType === 'chapter') list = DataStore.summaries;
       else if (docType === 'transcript') list = DataStore.transcripts;
       else if (docType === 'feedback') list = DataStore.feedbacks;
+      else if (docType === 'handout') list = DataStore.handouts || [];
+      else if (docType === 'npc-feedback') list = DataStore.npcFeedbacks || [];
 
       const idx = list.findIndex(d => (d.id === docId || d.file === docId || d.title === docId));
       if (idx !== -1) {
@@ -2761,6 +3674,8 @@
         this.updateNotesBadge();
         this.updateDrawer();
         if (AppState.activeTab === 'all-notes') Grids.renderAllNotes();
+        if (AppState.activeTab === 'notebook') Grids.renderNotebook();
+        else Grids.updateNotebookBadge();
       }
     }
   };
@@ -3333,6 +4248,14 @@
       });
     });
 
+    // Notebook button (заметки, оставленные на сайте)
+    if (DOM.notebookBtn) {
+      DOM.notebookBtn.addEventListener('click', () => {
+        Navigation.switchTab('notebook', true);
+        closeSidebar();
+      });
+    }
+
     // Mobile Menu Toggles
     if (DOM.mobileMenuBtn) DOM.mobileMenuBtn.addEventListener('click', openSidebar);
     if (DOM.sidebarCloseBtn) DOM.sidebarCloseBtn.addEventListener('click', closeSidebar);
@@ -3544,7 +4467,6 @@
     setupSegmented(DOM.quotesAuthorControls, 'quotesAuthor', Grids.renderQuotes);
     setupSegmented(DOM.quotesCategoryControls, 'quotesCategory', Grids.renderQuotes);
     setupSegmented(DOM.allNotesAuthorControls, 'allNotesAuthor', Grids.renderAllNotes);
-    setupSegmented(DOM.handoutCategoryControls, 'handoutCategory', Grids.renderHandouts);
 
     // Quotes Back Button
     if (DOM.quotesBtnBack) {
@@ -3647,19 +4569,98 @@
       if (e.target === DOM.charModal) CharactersModal.close(true);
     });
 
-    // Theme Switcher / Settings
-    const applyTheme = (themeId, persist = true) => {
-      const theme = getTheme(themeId);
+    // Theme Switcher / Settings (внешний вид окна из официального ClueBook)
+    const loadAppearance = () => {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(APPEARANCE_STORAGE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+      return {
+        useCustomAccent: typeof saved.useCustomAccent === 'boolean' ? saved.useCustomAccent : DEFAULT_APPEARANCE.useCustomAccent,
+        accent: normalizeHex(saved.accent),
+        opacity: saved.opacity === undefined || saved.opacity === null ? DEFAULT_APPEARANCE.opacity : clampOpacity(saved.opacity),
+        showTabBadges: typeof saved.showTabBadges === 'boolean' ? saved.showTabBadges : DEFAULT_APPEARANCE.showTabBadges
+      };
+    };
+    const appearanceState = loadAppearance();
+    const saveAppearance = () => {
+      try { localStorage.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify(appearanceState)); } catch (err) {}
+    };
+
+    const storedTheme = localStorage.getItem('porto_theme');
+    let personalThemeId = storedTheme && THEMES.some(t => t.id === storedTheme) ? storedTheme : DEFAULT_THEME_ID;
+
+    const ACCENT_INLINE_PROPS = [
+      '--accent', '--accent-soft', '--accent-hover',
+      '--gold-accent', '--gold-soft', '--text-link',
+      '--cb-modal-accent', '--cb-card-link', '--cb-doc-thesis-border',
+      '--border-focus'
+    ];
+    const applyCustomAccent = () => {
+      const rootStyle = document.documentElement.style;
+      if (!appearanceState.useCustomAccent) {
+        ACCENT_INLINE_PROPS.forEach(prop => rootStyle.removeProperty(prop));
+        return;
+      }
+      const hex = normalizeHex(appearanceState.accent);
+      const { r, g, b } = hexToRgb(hex);
+      rootStyle.setProperty('--accent', hex);
+      rootStyle.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.2)`);
+      rootStyle.setProperty('--accent-hover', lightenHex(hex, 10));
+      rootStyle.setProperty('--gold-accent', hex);
+      rootStyle.setProperty('--gold-soft', `rgba(${r}, ${g}, ${b}, 0.14)`);
+      rootStyle.setProperty('--text-link', hex);
+      rootStyle.setProperty('--cb-modal-accent', hex);
+      rootStyle.setProperty('--cb-card-link', hex);
+      rootStyle.setProperty('--cb-doc-thesis-border', hex);
+      rootStyle.setProperty('--border-focus', `rgba(${r}, ${g}, ${b}, 0.45)`);
+    };
+
+    const applyEffectiveTheme = () => {
+      const theme = getTheme(personalThemeId);
       document.documentElement.setAttribute('data-theme', theme.id);
-      if (persist) localStorage.setItem('porto_theme', theme.id);
       if (DOM.sidebarThemeLabel) DOM.sidebarThemeLabel.textContent = theme.name;
       if (DOM.themePickerGrid) {
         DOM.themePickerGrid.querySelectorAll('.theme-card').forEach(card => {
-          const selected = card.getAttribute('data-theme-id') === theme.id;
+          const id = card.getAttribute('data-theme-id');
+          const selected = id === theme.id;
           card.classList.toggle('is-selected', selected);
           card.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
       }
+      // Inline-переменные акцента не должны сбрасываться при смене темы
+      applyCustomAccent();
+    };
+
+    const applyOpacity = () => {
+      const pct = clampOpacity(appearanceState.opacity);
+      const root = document.documentElement;
+      root.style.setProperty('--cb-bg-opacity', (pct / 100).toFixed(2));
+      root.setAttribute('data-bg-opacity', String(pct));
+      if (DOM.appearanceOpacity) {
+        DOM.appearanceOpacity.value = String(pct);
+        DOM.appearanceOpacity.style.setProperty('--range-fill', `${(((pct - 40) / 60) * 100).toFixed(1)}%`);
+      }
+      if (DOM.appearanceOpacityValue) DOM.appearanceOpacityValue.textContent = `${pct}%`;
+    };
+
+    const applyTabBadges = () => {
+      document.documentElement.classList.toggle('hide-tab-badges', appearanceState.showTabBadges === false);
+    };
+
+    const syncAppearanceControls = () => {
+      if (DOM.appearanceUseCustomAccent) DOM.appearanceUseCustomAccent.checked = appearanceState.useCustomAccent;
+      if (DOM.appearanceAccent) {
+        DOM.appearanceAccent.value = appearanceState.accent;
+        DOM.appearanceAccent.disabled = !appearanceState.useCustomAccent;
+      }
+      if (DOM.appearanceAccentRow) DOM.appearanceAccentRow.classList.toggle('is-disabled', !appearanceState.useCustomAccent);
+      if (DOM.appearanceShowTabBadges) DOM.appearanceShowTabBadges.checked = appearanceState.showTabBadges;
+    };
+
+    const applyAppearance = () => {
+      syncAppearanceControls();
+      applyEffectiveTheme();
+      applyOpacity();
+      applyTabBadges();
     };
 
     const renderThemePicker = () => {
@@ -3680,8 +4681,8 @@
               <span class="theme-swatch-accent" style="background:${p.accent};"></span>
             </span>
             <span class="theme-card-meta">
-              <span class="theme-card-name">${Utils.escapeHtml(theme.name)}</span>
-              <span class="theme-card-desc">${Utils.escapeHtml(theme.description)}</span>
+              <span class="theme-card-name" style="font-family:${Utils.escapeHtml(theme.fontDisplay || 'inherit')};">${theme.icon ? `<img class="theme-card-ico" src="${Utils.escapeHtml(theme.icon)}" alt="">` : ''}${Utils.escapeHtml(theme.name)}</span>
+              <span class="theme-card-desc" style="font-family:${Utils.escapeHtml(theme.fontBody || 'inherit')};">${Utils.escapeHtml(theme.description)}</span>
             </span>
             <span class="theme-card-check" aria-hidden="true">✓</span>
           </button>`;
@@ -3698,12 +4699,38 @@
     };
 
     renderThemePicker();
+    applyAppearance();
+
     if (DOM.themePickerGrid) {
       DOM.themePickerGrid.addEventListener('click', (e) => {
         const card = e.target.closest('.theme-card');
         if (!card) return;
-        applyTheme(card.getAttribute('data-theme-id'));
+        const themeId = card.getAttribute('data-theme-id');
+        if (!themeId || !THEMES.some(t => t.id === themeId)) return;
+        personalThemeId = themeId;
+        try { localStorage.setItem('porto_theme', personalThemeId); } catch (err) {}
+        applyEffectiveTheme();
       });
+    }
+    if (DOM.settingsModal) {
+      const onAppearanceInput = (e) => {
+        const input = e.target && e.target.closest ? e.target.closest('[data-appearance]') : null;
+        if (!input) return;
+        const key = input.getAttribute('data-appearance');
+        if (key === 'useCustomAccent' || key === 'showTabBadges') {
+          appearanceState[key] = !!input.checked;
+        } else if (key === 'accent') {
+          appearanceState.accent = normalizeHex(input.value);
+        } else if (key === 'opacity') {
+          appearanceState.opacity = clampOpacity(input.value);
+        } else {
+          return;
+        }
+        saveAppearance();
+        applyAppearance();
+      };
+      DOM.settingsModal.addEventListener('input', onAppearanceInput);
+      DOM.settingsModal.addEventListener('change', onAppearanceInput);
     }
     if (DOM.settingsOpenBtn) DOM.settingsOpenBtn.addEventListener('click', openSettingsModal);
     if (DOM.settingsCloseBtn) DOM.settingsCloseBtn.addEventListener('click', closeSettingsModal);
@@ -3718,8 +4745,43 @@
       }
     });
 
-    const storedTheme = localStorage.getItem('porto_theme');
-    applyTheme(storedTheme && THEMES.some(t => t.id === storedTheme) ? storedTheme : DEFAULT_THEME_ID, false);
+    // Интеграции (секция настроек из официального ClueBook)
+    const loadIntegrations = () => {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(INTEGRATIONS_STORAGE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+      const state = {};
+      INTEGRATIONS_DEFS.forEach(def => {
+        state[def.key] = saved[def.key] === undefined ? def.default : !!saved[def.key];
+      });
+      return state;
+    };
+    const integrationState = loadIntegrations();
+    const applyIntegrationEffects = () => {
+      document.documentElement.classList.toggle('int-hide-board-links', integrationState.boardShowExplicitLinks === false);
+      document.documentElement.classList.toggle('int-no-photo-tilt', integrationState.enablePhotoTilt === false);
+    };
+    const renderIntegrations = () => {
+      if (!DOM.integrationsList) return;
+      DOM.integrationsList.innerHTML = INTEGRATIONS_DEFS.map(def => `
+        <label class="integration-row">
+          <span class="integration-label">${Utils.escapeHtml(def.label)}</span>
+          <span class="integration-toggle">
+            <input type="checkbox" data-integration="${def.key}" ${integrationState[def.key] ? 'checked' : ''}>
+            <span class="integration-slider"></span>
+          </span>
+        </label>`).join('');
+    };
+    renderIntegrations();
+    applyIntegrationEffects();
+    if (DOM.integrationsList) {
+      DOM.integrationsList.addEventListener('change', (e) => {
+        const input = e.target.closest('input[data-integration]');
+        if (!input) return;
+        integrationState[input.getAttribute('data-integration')] = input.checked;
+        try { localStorage.setItem(INTEGRATIONS_STORAGE_KEY, JSON.stringify(integrationState)); } catch (err) {}
+        applyIntegrationEffects();
+      });
+    }
 
     // Native Browser / Mobile Gesture "Back" Navigation Listener
     window.addEventListener('popstate', (e) => {
@@ -3754,11 +4816,14 @@
 
     // Initialize Notes & Annotations Controller
     NotesUI.init();
+    Grids.updateNotebookBadge();
+    if (DOM.allNotesCount) DOM.allNotesCount.textContent = AnnotationsService.getAllNotesFlat().length;
 
 
     // Initialize ClueBook Board & Gallery
     BoardView.init();
     GalleryView.init();
+    EntryCards.initMasonry();
   }
 
   function restoreFromHash(hash) {
@@ -3778,13 +4843,16 @@
         Navigation.switchTab('characters', false);
         CharactersModal.open(char, false);
       } else {
-        Navigation.switchTab('handouts', false);
+        Navigation.switchTab('notes', false);
       }
-    } else if (hash && ['games', 'transcripts', 'quotes', 'all-notes', 'handouts', 'board', 'gallery', 'player-notes', 'characters', 'npc-os'].includes(hash)) {
+    } else if (hash === 'handouts' || hash === 'all-notes') {
+      // Старые ссылки на объединённый раздел «Материалы» и «Заметки на полях» ведут в «Заметки»
+      Navigation.switchTab('notes', false);
+    } else if (hash && ['games', 'transcripts', 'quotes', 'notes', 'locations', 'quests', 'timeline', 'docs', 'board', 'gallery', 'player-notes', 'characters', 'npc-os', 'notebook'].includes(hash)) {
       if (hash === 'quotes') AppState.quotesSelectedSession = null;
       Navigation.switchTab(hash, false);
     } else {
-      Navigation.switchTab('handouts', false);
+      Navigation.switchTab('notes', false);
     }
   }
 
@@ -3793,10 +4861,11 @@
   if (DOM.transcriptsCount) DOM.transcriptsCount.textContent = DataStore.transcripts.length;
   if (DOM.feedbacksCount) DOM.feedbacksCount.textContent = DataStore.feedbacks.length;
   if (DOM.charsCount) DOM.charsCount.textContent = DataStore.characters.length;
-  if (DOM.handoutsCount) DOM.handoutsCount.textContent = (DataStore.handouts || []).length;
+  for (const cfg of Object.values(HANDOUT_TABS)) {
+    const countEl = document.getElementById(cfg.tab + 'Count');
+    if (countEl) countEl.textContent = (DataStore.handouts || []).filter(h => h.category === cfg.category).length;
+  }
   if (DOM.allNotesCount) DOM.allNotesCount.textContent = AnnotationsService.getAllNotesFlat().length;
-  const handoutAllBtn = document.querySelector('#handoutCategoryControls [data-category="all"]');
-  if (handoutAllBtn) handoutAllBtn.textContent = `Все материалы (${(DataStore.handouts || []).length})`;
   const cbEntries = (DataStore.cluebook && DataStore.cluebook.entries) || [];
   const boardCountEl = document.getElementById('boardCount');
   if (boardCountEl) boardCountEl.textContent = cbEntries.filter((e) => e.onBoard).length;

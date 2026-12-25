@@ -313,7 +313,7 @@ html, body {
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 0.55rem 2.8rem 0.55rem 2.2rem;
+  padding: 0.55rem 0.85rem 0.55rem 2.2rem;
   font-family: var(--font-sans);
   font-size: 0.84rem;
   color: var(--text-primary);
@@ -356,6 +356,8 @@ html, body {
   flex-direction: column;
   gap: 0.25rem;
   flex-grow: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .nav-link {
@@ -413,8 +415,9 @@ html, body {
   padding-top: 1rem;
   border-top: 1px solid var(--border-subtle);
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.5rem;
 }
 
 .theme-switcher {
@@ -4692,7 +4695,7 @@ html[data-theme="noir"] {
   --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.6);
   --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.8);
   --font-sans: Georgia, "Times New Roman", serif;
-  --cb-font-display: "Courier New", Courier, monospace;
+  --cb-font-display: "Courier Prime", "Courier New", Courier, monospace;
   --cb-font-accent: Georgia, "Times New Roman", serif;
 
   --cb-body-bg:
@@ -4874,7 +4877,7 @@ html[data-theme="cthulhu"] {
   --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.58);
   --shadow-modal: 0 24px 68px rgba(0, 0, 0, 0.78);
   --font-sans: Georgia, "Palatino Linotype", "Times New Roman", serif;
-  --cb-font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --cb-font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --cb-font-accent: Georgia, "Palatino Linotype", "Times New Roman", serif;
 
   --cb-body-bg:
@@ -5056,7 +5059,7 @@ html[data-theme="fantasy"] {
   --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.62);
   --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.82);
   --font-sans: Georgia, "Palatino Linotype", "Times New Roman", serif;
-  --cb-font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --cb-font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --cb-font-accent: Georgia, "Palatino Linotype", "Times New Roman", serif;
 
   --cb-body-bg:
@@ -5238,7 +5241,7 @@ html[data-theme="steampunk"] {
   --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.6);
   --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.8);
   --font-sans: Georgia, "Segoe UI", serif;
-  --cb-font-display: "Courier New", Courier, monospace;
+  --cb-font-display: "Courier Prime", "Courier New", Courier, monospace;
   --cb-font-accent: Georgia, "Segoe UI", serif;
 
   --cb-body-bg:
@@ -5420,7 +5423,7 @@ html[data-theme="cyber"] {
   --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.58);
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.82);
   --font-sans: "Segoe UI", Roboto, "Inter", sans-serif;
-  --cb-font-display: Consolas, "Courier New", monospace;
+  --cb-font-display: Consolas, "Share Tech Mono", "Courier New", monospace;
   --cb-font-accent: "Segoe UI", Roboto, "Inter", sans-serif;
 
   --cb-body-bg:
@@ -5605,6 +5608,490 @@ html[data-theme="fantasy"] body,
 html[data-theme="steampunk"] body {
   letter-spacing: 0;
 }
+/* ---------- Тематические иконки (наборы из официального ClueBook) ---------- */
+html[data-theme="noir"] .nav-icon,
+html[data-theme="cthulhu"] .nav-icon,
+html[data-theme="fantasy"] .nav-icon,
+html[data-theme="steampunk"] .nav-icon,
+html[data-theme="cyber"] .nav-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.88;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
+}
+html[data-theme="noir"] .nav-link:hover .nav-icon,
+html[data-theme="cthulhu"] .nav-link:hover .nav-icon,
+html[data-theme="fantasy"] .nav-link:hover .nav-icon,
+html[data-theme="steampunk"] .nav-link:hover .nav-icon,
+html[data-theme="cyber"] .nav-link:hover .nav-icon {
+  opacity: 1;
+  transform: scale(1.06);
+}
+html[data-theme="noir"] .sidebar-nav .nav-link,
+html[data-theme="cthulhu"] .sidebar-nav .nav-link,
+html[data-theme="fantasy"] .sidebar-nav .nav-link,
+html[data-theme="steampunk"] .sidebar-nav .nav-link,
+html[data-theme="cyber"] .sidebar-nav .nav-link {
+  font-size: 0.96rem;
+  gap: 0.6rem;
+}
+html[data-theme="noir"] .nav-link.active .nav-icon,
+html[data-theme="cthulhu"] .nav-link.active .nav-icon,
+html[data-theme="fantasy"] .nav-link.active .nav-icon,
+html[data-theme="steampunk"] .nav-link.active .nav-icon,
+html[data-theme="cyber"] .nav-link.active .nav-icon {
+  opacity: 1;
+  transform: scale(1.1);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65)) brightness(1.06);
+}
+html[data-theme="noir"] .search-box .search-icon,
+html[data-theme="cthulhu"] .search-box .search-icon,
+html[data-theme="fantasy"] .search-box .search-icon,
+html[data-theme="steampunk"] .search-box .search-icon,
+html[data-theme="cyber"] .search-box .search-icon,
+html[data-theme="noir"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="cthulhu"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="fantasy"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="steampunk"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="cyber"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="noir"] .btn-ico,
+html[data-theme="cthulhu"] .btn-ico,
+html[data-theme="fantasy"] .btn-ico,
+html[data-theme="steampunk"] .btn-ico,
+html[data-theme="cyber"] .btn-ico,
+html[data-theme="noir"] .note-pill-icon,
+html[data-theme="cthulhu"] .note-pill-icon,
+html[data-theme="fantasy"] .note-pill-icon,
+html[data-theme="steampunk"] .note-pill-icon,
+html[data-theme="cyber"] .note-pill-icon {
+  display: inline-block;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+  vertical-align: middle;
+}
+html[data-theme="noir"] .search-box .search-icon,
+html[data-theme="cthulhu"] .search-box .search-icon,
+html[data-theme="fantasy"] .search-box .search-icon,
+html[data-theme="steampunk"] .search-box .search-icon,
+html[data-theme="cyber"] .search-box .search-icon { width: 20px; height: 20px; }
+html[data-theme="noir"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="cthulhu"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="fantasy"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="steampunk"] .sidebar-settings-btn .settings-btn-icon,
+html[data-theme="cyber"] .sidebar-settings-btn .settings-btn-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+html[data-theme="noir"] .btn-ico,
+html[data-theme="cthulhu"] .btn-ico,
+html[data-theme="fantasy"] .btn-ico,
+html[data-theme="steampunk"] .btn-ico,
+html[data-theme="cyber"] .btn-ico,
+html[data-theme="noir"] .note-pill-icon,
+html[data-theme="cthulhu"] .note-pill-icon,
+html[data-theme="fantasy"] .note-pill-icon,
+html[data-theme="steampunk"] .note-pill-icon,
+html[data-theme="cyber"] .note-pill-icon { width: 18px; height: 18px; margin-right: 3px; }
+
+/* Noir */
+html[data-theme="noir"] .search-box .search-icon { background-image: url("./assets/themes/noir/icons/search.png"); }
+html[data-theme="noir"] .sidebar-settings-btn .settings-btn-icon { background-image: url("./assets/themes/noir/icons/settings.png"); }
+html[data-theme="noir"] .nav-link[data-tab="all-notes"] .nav-icon { background-image: url("./assets/themes/noir/icons/notes.png"); }
+html[data-theme="noir"] .nav-link[data-tab="handouts"] .nav-icon { background-image: url("./assets/themes/noir/icons/folder.png"); }
+html[data-theme="noir"] .nav-link[data-tab="board"] .nav-icon { background-image: url("./assets/themes/noir/icons/board.png"); }
+html[data-theme="noir"] .nav-link[data-tab="gallery"] .nav-icon { background-image: url("./assets/themes/noir/icons/gallery.png"); }
+html[data-theme="noir"] .nav-link[data-tab="characters"] .nav-icon { background-image: url("./assets/themes/noir/icons/npc.png"); }
+html[data-theme="noir"] .nav-link[data-tab="games"] .nav-icon { background-image: url("./assets/themes/noir/icons/timeline.png"); }
+html[data-theme="noir"] .nav-link[data-tab="transcripts"] .nav-icon { background-image: url("./assets/themes/noir/icons/quests.png"); }
+html[data-theme="noir"] .nav-link[data-tab="quotes"] .nav-icon { background-image: url("./assets/themes/noir/icons/tags.png"); }
+html[data-theme="noir"] .nav-link[data-tab="player-notes"] .nav-icon { background-image: url("./assets/themes/noir/icons/notes.png"); }
+html[data-theme="noir"] .nav-link[data-tab="npc-os"] .nav-icon { background-image: url("./assets/themes/noir/icons/npc.png"); }
+html[data-theme="noir"] .btn-ico[data-ico="notes"], html[data-theme="noir"] .note-pill-icon { background-image: url("./assets/themes/noir/icons/notes.png"); }
+html[data-theme="noir"] .btn-ico[data-ico="timeline"] { background-image: url("./assets/themes/noir/icons/timeline.png"); }
+
+/* Cthulhu */
+html[data-theme="cthulhu"] .search-box .search-icon { background-image: url("./assets/themes/cthulhu/icons/search.png"); }
+html[data-theme="cthulhu"] .sidebar-settings-btn .settings-btn-icon { background-image: url("./assets/themes/cthulhu/icons/settings.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="all-notes"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/notes.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="handouts"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/folder.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="board"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/board.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="gallery"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/gallery.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="characters"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/npc.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="games"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/timeline.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="transcripts"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/quests.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="quotes"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/tags.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="player-notes"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/notes.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="npc-os"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/npc.png"); }
+html[data-theme="cthulhu"] .btn-ico[data-ico="notes"], html[data-theme="cthulhu"] .note-pill-icon { background-image: url("./assets/themes/cthulhu/icons/notes.png"); }
+html[data-theme="cthulhu"] .btn-ico[data-ico="timeline"] { background-image: url("./assets/themes/cthulhu/icons/timeline.png"); }
+
+/* Fantasy */
+html[data-theme="fantasy"] .search-box .search-icon { background-image: url("./assets/themes/fantasy/icons/search.png"); }
+html[data-theme="fantasy"] .sidebar-settings-btn .settings-btn-icon { background-image: url("./assets/themes/fantasy/icons/settings.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="all-notes"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/notes.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="handouts"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/folder.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="board"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/board.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="gallery"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/gallery.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="characters"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/npc.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="games"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/timeline.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="transcripts"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/quests.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="quotes"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/tags.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="player-notes"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/notes.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="npc-os"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/npc.png"); }
+html[data-theme="fantasy"] .btn-ico[data-ico="notes"], html[data-theme="fantasy"] .note-pill-icon { background-image: url("./assets/themes/fantasy/icons/notes.png"); }
+html[data-theme="fantasy"] .btn-ico[data-ico="timeline"] { background-image: url("./assets/themes/fantasy/icons/timeline.png"); }
+
+/* Steampunk */
+html[data-theme="steampunk"] .search-box .search-icon { background-image: url("./assets/themes/steampunk/icons/search.png"); }
+html[data-theme="steampunk"] .sidebar-settings-btn .settings-btn-icon { background-image: url("./assets/themes/steampunk/icons/settings.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="all-notes"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/notes.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="handouts"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/folder.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="board"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/board.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="gallery"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/gallery.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="characters"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/npc.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="games"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/timeline.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="transcripts"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/quests.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="quotes"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/tags.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="player-notes"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/notes.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="npc-os"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/npc.png"); }
+html[data-theme="steampunk"] .btn-ico[data-ico="notes"], html[data-theme="steampunk"] .note-pill-icon { background-image: url("./assets/themes/steampunk/icons/notes.png"); }
+html[data-theme="steampunk"] .btn-ico[data-ico="timeline"] { background-image: url("./assets/themes/steampunk/icons/timeline.png"); }
+
+/* Cyber */
+html[data-theme="cyber"] .search-box .search-icon { background-image: url("./assets/themes/cyber/icons/search.png"); }
+html[data-theme="cyber"] .sidebar-settings-btn .settings-btn-icon { background-image: url("./assets/themes/cyber/icons/settings.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="all-notes"] .nav-icon { background-image: url("./assets/themes/cyber/icons/notes.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="handouts"] .nav-icon { background-image: url("./assets/themes/cyber/icons/folder.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="board"] .nav-icon { background-image: url("./assets/themes/cyber/icons/board.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="gallery"] .nav-icon { background-image: url("./assets/themes/cyber/icons/gallery.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="characters"] .nav-icon { background-image: url("./assets/themes/cyber/icons/npc.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="games"] .nav-icon { background-image: url("./assets/themes/cyber/icons/timeline.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="transcripts"] .nav-icon { background-image: url("./assets/themes/cyber/icons/quests.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="quotes"] .nav-icon { background-image: url("./assets/themes/cyber/icons/tags.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="player-notes"] .nav-icon { background-image: url("./assets/themes/cyber/icons/notes.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="npc-os"] .nav-icon { background-image: url("./assets/themes/cyber/icons/npc.png"); }
+html[data-theme="cyber"] .btn-ico[data-ico="notes"], html[data-theme="cyber"] .note-pill-icon { background-image: url("./assets/themes/cyber/icons/notes.png"); }
+html[data-theme="cyber"] .btn-ico[data-ico="timeline"] { background-image: url("./assets/themes/cyber/icons/timeline.png"); }
+
+/* Раздельные вкладки архива материалов */
+html[data-theme="noir"] .nav-link[data-tab="notes"] .nav-icon { background-image: url("./assets/themes/noir/icons/notes.png"); }
+html[data-theme="noir"] .nav-link[data-tab="locations"] .nav-icon { background-image: url("./assets/themes/noir/icons/locations.png"); }
+html[data-theme="noir"] .nav-link[data-tab="quests"] .nav-icon { background-image: url("./assets/themes/noir/icons/quests.png"); }
+html[data-theme="noir"] .nav-link[data-tab="timeline"] .nav-icon { background-image: url("./assets/themes/noir/icons/timeline.png"); }
+html[data-theme="noir"] .nav-link[data-tab="docs"] .nav-icon { background-image: url("./assets/themes/noir/icons/folder.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="notes"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/notes.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="locations"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/locations.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="quests"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/quests.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="timeline"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/timeline.png"); }
+html[data-theme="cthulhu"] .nav-link[data-tab="docs"] .nav-icon { background-image: url("./assets/themes/cthulhu/icons/folder.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="notes"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/notes.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="locations"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/locations.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="quests"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/quests.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="timeline"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/timeline.png"); }
+html[data-theme="fantasy"] .nav-link[data-tab="docs"] .nav-icon { background-image: url("./assets/themes/fantasy/icons/folder.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="notes"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/notes.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="locations"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/locations.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="quests"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/quests.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="timeline"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/timeline.png"); }
+html[data-theme="steampunk"] .nav-link[data-tab="docs"] .nav-icon { background-image: url("./assets/themes/steampunk/icons/folder.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="notes"] .nav-icon { background-image: url("./assets/themes/cyber/icons/notes.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="locations"] .nav-icon { background-image: url("./assets/themes/cyber/icons/locations.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="quests"] .nav-icon { background-image: url("./assets/themes/cyber/icons/quests.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="timeline"] .nav-icon { background-image: url("./assets/themes/cyber/icons/timeline.png"); }
+html[data-theme="cyber"] .nav-link[data-tab="docs"] .nav-icon { background-image: url("./assets/themes/cyber/icons/folder.png"); }
+
+/* Кнопка «Мои заметки»: книга-FAB из тем модуля ClueBook (assets/themes/<id>/icons/fab-main.png) */
+html[data-theme="noir"] .sidebar-notebook-btn .notebook-btn-icon,
+html[data-theme="cthulhu"] .sidebar-notebook-btn .notebook-btn-icon,
+html[data-theme="fantasy"] .sidebar-notebook-btn .notebook-btn-icon,
+html[data-theme="steampunk"] .sidebar-notebook-btn .notebook-btn-icon,
+html[data-theme="cyber"] .sidebar-notebook-btn .notebook-btn-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+html[data-theme="noir"] .sidebar-notebook-btn .notebook-btn-icon svg,
+html[data-theme="cthulhu"] .sidebar-notebook-btn .notebook-btn-icon svg,
+html[data-theme="fantasy"] .sidebar-notebook-btn .notebook-btn-icon svg,
+html[data-theme="steampunk"] .sidebar-notebook-btn .notebook-btn-icon svg,
+html[data-theme="cyber"] .sidebar-notebook-btn .notebook-btn-icon svg {
+  display: none;
+}
+html[data-theme="noir"] .sidebar-notebook-btn:hover .notebook-btn-icon,
+html[data-theme="cthulhu"] .sidebar-notebook-btn:hover .notebook-btn-icon,
+html[data-theme="fantasy"] .sidebar-notebook-btn:hover .notebook-btn-icon,
+html[data-theme="steampunk"] .sidebar-notebook-btn:hover .notebook-btn-icon,
+html[data-theme="cyber"] .sidebar-notebook-btn:hover .notebook-btn-icon,
+html[data-theme="noir"] .sidebar-notebook-btn.active .notebook-btn-icon,
+html[data-theme="cthulhu"] .sidebar-notebook-btn.active .notebook-btn-icon,
+html[data-theme="fantasy"] .sidebar-notebook-btn.active .notebook-btn-icon,
+html[data-theme="steampunk"] .sidebar-notebook-btn.active .notebook-btn-icon,
+html[data-theme="cyber"] .sidebar-notebook-btn.active .notebook-btn-icon {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7)) brightness(1.06);
+}
+html[data-theme="noir"] .sidebar-notebook-btn .notebook-btn-icon { background-image: url("./assets/themes/noir/icons/fab-main.png"); }
+html[data-theme="cthulhu"] .sidebar-notebook-btn .notebook-btn-icon { background-image: url("./assets/themes/cthulhu/icons/fab-main.png"); }
+html[data-theme="fantasy"] .sidebar-notebook-btn .notebook-btn-icon { background-image: url("./assets/themes/fantasy/icons/fab-main.png"); }
+html[data-theme="steampunk"] .sidebar-notebook-btn .notebook-btn-icon { background-image: url("./assets/themes/steampunk/icons/fab-main.png"); }
+html[data-theme="cyber"] .sidebar-notebook-btn .notebook-btn-icon { background-image: url("./assets/themes/cyber/icons/fab-main.png"); }
+
+/* ---------- Тематическое оформление карточек на доске связей ---------- */
+/* Noir 1920 */
+html[data-theme="noir"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline) {
+  border: 1px solid rgba(74, 52, 30, 0.48);
+  border-radius: 3px;
+  color: #221b14;
+  font-family: Georgia, "Times New Roman", serif;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 22px rgba(102, 72, 36, 0.18);
+}
+html[data-theme="noir"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline):hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.56), 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 0 22px rgba(102, 72, 36, 0.22);
+  filter: none;
+}
+html[data-theme="noir"] .cb-board-card .cb-board-title {
+  font-family: "Courier Prime", "Courier New", courier, monospace;
+  color: #1f1710;
+  border-bottom: 1px dashed rgba(45, 32, 20, 0.34);
+  letter-spacing: 0.01em;
+}
+html[data-theme="noir"] .cb-board-card .cb-board-text { font-family: Georgia, "Times New Roman", serif; color: #2b2219; }
+html[data-theme="noir"] .cb-board-card .cb-board-badges span { background: rgba(74, 52, 30, 0.12); color: #3f3122; }
+html[data-theme="noir"] .cb-board-card[data-color="yellow"] { background: linear-gradient(155deg, #efe2be 0%, #e2cf9f 55%, #cfb57a 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="red"] { background: linear-gradient(155deg, #e7c4bc 0%, #d49f95 55%, #b87368 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="green"] { background: linear-gradient(155deg, #ced8c2 0%, #b5c4a6 55%, #8fa37f 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="blue"] { background: linear-gradient(155deg, #c9d5de 0%, #aebfcd 55%, #889fb1 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="purple"] { background: linear-gradient(155deg, #d8cad2 0%, #c1aab7 55%, #9f8192 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="orange"] { background: linear-gradient(155deg, #ebd2b2 0%, #dab689 55%, #c1925c 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="teal"] { background: linear-gradient(155deg, #c4d7d2 0%, #a4c0b9 55%, #7d9f97 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="pink"] { background: linear-gradient(155deg, #e6d0cf 0%, #d4b2b0 55%, #ba8d8b 100%) !important; }
+html[data-theme="noir"] .cb-board-card[data-color="brown"] { background: linear-gradient(155deg, #dfd2c3 0%, #cab6a0 55%, #a88f76 100%) !important; }
+html[data-theme="noir"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
+  background: linear-gradient(160deg, #f2ead9 0%, #e4d8c0 100%);
+  border: 1px solid rgba(74, 52, 30, 0.38);
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="noir"] .cb-btype-gallery .cb-board-photo { background: rgba(74, 52, 30, 0.1); border: 1px solid rgba(74, 52, 30, 0.3); }
+html[data-theme="noir"] .cb-btype-gallery.frame-frameless .cb-board-photo,
+html[data-theme="noir"] .cb-btype-gallery.frame-backdrop .cb-board-photo { background: transparent; border-color: transparent; }
+html[data-theme="noir"] .cb-board-photo-cap { font-family: "Courier Prime", "Courier New", monospace; color: #2b2219; }
+html[data-theme="noir"] .cb-board-photo-fallback { color: #6b5540; background: repeating-linear-gradient(45deg, rgba(74, 52, 30, 0.07) 0 8px, transparent 8px 16px); }
+html[data-theme="noir"] .cb-board-photo-fallback b { color: #221b14; }
+html[data-theme="noir"] .cb-board-pin-name { background: rgba(24, 18, 14, 0.92); color: #f3e8d2; border: 1px solid rgba(214, 181, 136, 0.35); }
+html[data-theme="noir"] .cb-board-pin-note { background: rgba(24, 18, 14, 0.97); color: #efe5d5; border-color: rgba(214, 181, 136, 0.4); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); }
+html[data-theme="noir"] .cb-board-link-label { background: linear-gradient(180deg, #f0e4ca, #dccaa4); color: #22170e; border-color: rgba(84, 58, 32, 0.5); font-family: "Courier Prime", "Courier New", monospace; }
+
+/* Зов Ктулху */
+html[data-theme="cthulhu"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline) {
+  border: 1px solid rgba(40, 66, 58, 0.48);
+  border-radius: 4px;
+  color: #16211e;
+  font-family: Georgia, "Palatino Linotype", serif;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.56), 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 0 26px rgba(16, 42, 36, 0.22);
+}
+html[data-theme="cthulhu"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline):hover {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.62), 0 0 14px rgba(46, 168, 142, 0.22), inset 0 0 26px rgba(16, 42, 36, 0.26);
+  filter: none;
+}
+html[data-theme="cthulhu"] .cb-board-card .cb-board-title {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-weight: 700;
+  color: #13211e;
+  border-bottom: 1px solid rgba(28, 56, 48, 0.34);
+  letter-spacing: 0.03em;
+}
+html[data-theme="cthulhu"] .cb-board-card .cb-board-text { font-family: Georgia, "Palatino Linotype", serif; color: #1d2b27; }
+html[data-theme="cthulhu"] .cb-board-card .cb-board-badges span { background: rgba(28, 56, 48, 0.1); color: #243a34; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="yellow"] { background: linear-gradient(155deg, #e5e3cd 0%, #d3d0b3 55%, #b8b38f 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="red"] { background: linear-gradient(155deg, #dfcbc7 0%, #c9a7a2 55%, #a77c77 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="green"] { background: linear-gradient(155deg, #cad9d0 0%, #aec5b7 55%, #86a393 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="blue"] { background: linear-gradient(155deg, #c6d6da 0%, #a5bdc4 55%, #7e9ba4 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="purple"] { background: linear-gradient(155deg, #d3cbd8 0%, #b9adc2 55%, #9586a2 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="orange"] { background: linear-gradient(155deg, #e1d4bd 0%, #cbb896 55%, #ab946d 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="teal"] { background: linear-gradient(155deg, #c0dbd5 0%, #9ac3bb 55%, #70a098 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="pink"] { background: linear-gradient(155deg, #dfd0d4 0%, #c7b1b8 55%, #a68b94 100%) !important; }
+html[data-theme="cthulhu"] .cb-board-card[data-color="brown"] { background: linear-gradient(155deg, #d6cfc0 0%, #beb5a2 55%, #9b907b 100%) !important; }
+html[data-theme="cthulhu"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
+  background: linear-gradient(160deg, #e1dfd0 0%, #cbc8b2 100%);
+  border: 1px solid rgba(40, 66, 58, 0.42);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 0 16px rgba(16, 42, 36, 0.14);
+}
+html[data-theme="cthulhu"] .cb-btype-gallery .cb-board-photo { background: rgba(28, 56, 48, 0.1); border: 1px solid rgba(40, 66, 58, 0.32); }
+html[data-theme="cthulhu"] .cb-btype-gallery.frame-frameless .cb-board-photo,
+html[data-theme="cthulhu"] .cb-btype-gallery.frame-backdrop .cb-board-photo { background: transparent; border-color: transparent; }
+html[data-theme="cthulhu"] .cb-board-photo-cap { font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; color: #1c2925; }
+html[data-theme="cthulhu"] .cb-board-photo-fallback { color: #556a61; background: repeating-linear-gradient(45deg, rgba(28, 56, 48, 0.07) 0 8px, transparent 8px 16px); }
+html[data-theme="cthulhu"] .cb-board-photo-fallback b { color: #13211e; }
+html[data-theme="cthulhu"] .cb-board-pin-name { background: rgba(10, 19, 18, 0.92); color: #dce8e2; border: 1px solid rgba(181, 154, 91, 0.38); }
+html[data-theme="cthulhu"] .cb-board-pin-note { background: rgba(10, 19, 18, 0.97); color: #dce8e2; border-color: rgba(181, 154, 91, 0.4); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.62), 0 0 14px rgba(46, 168, 142, 0.14); }
+html[data-theme="cthulhu"] .cb-board-link-label { background: rgba(10, 19, 18, 0.94); color: #dce8e2; border-color: rgba(181, 154, 91, 0.42); font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+
+/* Фэнтези */
+html[data-theme="fantasy"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline) {
+  border: 1px solid rgba(138, 92, 34, 0.62);
+  border-radius: 6px;
+  color: #2a190c;
+  font-family: Georgia, "Palatino Linotype", serif;
+  box-shadow: inset 0 0 0 4px rgba(139, 90, 43, 0.1), inset 0 0 0 5px rgba(201, 151, 56, 0.42), inset 0 0 28px rgba(120, 74, 24, 0.22), 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="fantasy"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline):hover {
+  box-shadow: inset 0 0 0 4px rgba(139, 90, 43, 0.12), inset 0 0 0 5px rgba(224, 174, 72, 0.62), inset 0 0 28px rgba(120, 74, 24, 0.24), 0 14px 32px rgba(0, 0, 0, 0.6);
+  filter: none;
+}
+html[data-theme="fantasy"] .cb-board-card .cb-board-title {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-weight: 700;
+  color: #2a180a;
+  letter-spacing: 0.03em;
+  border-bottom: none;
+  padding-bottom: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='10' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cline x1='0' y1='5' x2='91' y2='5' stroke='%238a5c22' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Cline x1='109' y1='5' x2='200' y2='5' stroke='%238a5c22' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Cpath d='M100 1l6 4-6 4-6-4z' fill='%23b57f24' fill-opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 92% 9px;
+}
+html[data-theme="fantasy"] .cb-board-card .cb-board-text { font-family: Georgia, "Palatino Linotype", serif; color: #362010; }
+html[data-theme="fantasy"] .cb-board-card .cb-board-badges span { background: rgba(125, 30, 43, 0.1); color: #5a2a1c; }
+html[data-theme="fantasy"] .cb-board-card[data-color="yellow"] { background: linear-gradient(155deg, #f8edd0 0%, #ebd6a4 55%, #d6b672 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="red"] { background: linear-gradient(155deg, #f1d4cc 0%, #e0b1a7 55%, #c78679 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="green"] { background: linear-gradient(155deg, #dce8cd 0%, #c1d4ab 55%, #9cb582 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="blue"] { background: linear-gradient(155deg, #d7e2ec 0%, #b7cadb 55%, #8fa8c0 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="purple"] { background: linear-gradient(155deg, #e5d8ea 0%, #ceb8d6 55%, #af90ba 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="orange"] { background: linear-gradient(155deg, #f7dfbd 0%, #e9c28e 55%, #d29c5c 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="teal"] { background: linear-gradient(155deg, #d4e8e3 0%, #b2d4cb 55%, #84b4a8 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="pink"] { background: linear-gradient(155deg, #f2d9df 0%, #e1bac4 55%, #c894a1 100%) !important; }
+html[data-theme="fantasy"] .cb-board-card[data-color="brown"] { background: linear-gradient(155deg, #e8dac5 0%, #d4be9f 55%, #b59772 100%) !important; }
+html[data-theme="fantasy"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
+  background: linear-gradient(160deg, #f3e5c2 0%, #dec998 100%);
+  border: 1px solid rgba(138, 92, 34, 0.52);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 3px rgba(201, 151, 56, 0.16), 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="fantasy"] .cb-btype-gallery .cb-board-photo { background: rgba(120, 74, 24, 0.1); border: 1px solid rgba(138, 92, 34, 0.38); }
+html[data-theme="fantasy"] .cb-btype-gallery.frame-frameless .cb-board-photo,
+html[data-theme="fantasy"] .cb-btype-gallery.frame-backdrop .cb-board-photo { background: transparent; border-color: transparent; }
+html[data-theme="fantasy"] .cb-board-photo-cap { font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; color: #2a180a; }
+html[data-theme="fantasy"] .cb-board-photo-fallback { color: #7a5c34; background: repeating-linear-gradient(45deg, rgba(120, 74, 24, 0.07) 0 8px, transparent 8px 16px); }
+html[data-theme="fantasy"] .cb-board-photo-fallback b { color: #2a190c; }
+html[data-theme="fantasy"] .cb-board-pin-name { background: rgba(28, 16, 8, 0.92); color: #f7df9c; border: 1px solid rgba(212, 162, 67, 0.45); }
+html[data-theme="fantasy"] .cb-board-pin-note { background: rgba(28, 16, 8, 0.96); color: #f5ebd4; border-color: rgba(212, 162, 67, 0.45); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.62); }
+html[data-theme="fantasy"] .cb-board-link-label { background: rgba(42, 25, 12, 0.95); color: #f7df9c; border-color: rgba(212, 162, 67, 0.5); font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+
+/* Стимпанк */
+html[data-theme="steampunk"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline) {
+  border: 1.5px solid #9e6528;
+  border-radius: 4px;
+  color: #1c1a16;
+  font-family: Georgia, "Segoe UI", serif;
+  box-shadow: inset 0 0 0 3px rgba(217, 138, 54, 0.12), inset 0 0 0 4px rgba(158, 101, 40, 0.36), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="steampunk"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline):hover {
+  box-shadow: inset 0 0 0 3px rgba(217, 138, 54, 0.18), inset 0 0 0 4px rgba(217, 138, 54, 0.55), 0 14px 30px rgba(0, 0, 0, 0.62);
+  filter: none;
+}
+html[data-theme="steampunk"] .cb-board-card .cb-board-title {
+  font-family: "Courier Prime", "Courier New", courier, monospace;
+  font-weight: 700;
+  color: #1d1711;
+  border-bottom: 2px solid rgba(138, 82, 28, 0.42);
+  letter-spacing: 0.04em;
+}
+html[data-theme="steampunk"] .cb-board-card .cb-board-text { font-family: Georgia, "Segoe UI", serif; color: #262019; }
+html[data-theme="steampunk"] .cb-board-card .cb-board-badges span { background: rgba(158, 101, 40, 0.14); color: #43311d; }
+html[data-theme="steampunk"] .cb-board-card[data-color="yellow"] { background: linear-gradient(155deg, #efe2c4 0%, #e0cba0 55%, #ccb079 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="red"] { background: linear-gradient(155deg, #e8c7ba 0%, #d4a390 55%, #b87962 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="green"] { background: linear-gradient(155deg, #cde0d4 0%, #adc9b8 55%, #84a894 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="blue"] { background: linear-gradient(155deg, #cee0ea 0%, #abc6d6 55%, #81a4b8 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="purple"] { background: linear-gradient(155deg, #dad2de 0%, #c1b4c8 55%, #9f8fa8 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="orange"] { background: linear-gradient(155deg, #edd5b5 0%, #dab585 55%, #bf8f54 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="teal"] { background: linear-gradient(155deg, #c6dedd 0%, #a2c7c5 55%, #76a6a3 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="pink"] { background: linear-gradient(155deg, #e8d2cd 0%, #d4b4ad 55%, #b88d84 100%) !important; }
+html[data-theme="steampunk"] .cb-board-card[data-color="brown"] { background: linear-gradient(155deg, #dfd2bf 0%, #c7b49a 55%, #a68e70 100%) !important; }
+html[data-theme="steampunk"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
+  background: linear-gradient(160deg, #ece1c9 0%, #d5c5a3 100%);
+  border: 1.5px solid #9e6528;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 3px rgba(217, 138, 54, 0.1), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="steampunk"] .cb-btype-gallery .cb-board-photo { background: rgba(158, 101, 40, 0.12); border: 1px solid rgba(158, 101, 40, 0.42); }
+html[data-theme="steampunk"] .cb-btype-gallery.frame-frameless .cb-board-photo,
+html[data-theme="steampunk"] .cb-btype-gallery.frame-backdrop .cb-board-photo { background: transparent; border-color: transparent; }
+html[data-theme="steampunk"] .cb-board-photo-cap { font-family: "Courier Prime", "Courier New", monospace; color: #261e16; }
+html[data-theme="steampunk"] .cb-board-photo-fallback { color: #6b5a44; background: repeating-linear-gradient(45deg, rgba(158, 101, 40, 0.08) 0 8px, transparent 8px 16px); }
+html[data-theme="steampunk"] .cb-board-photo-fallback b { color: #1d1711; }
+html[data-theme="steampunk"] .cb-board-pin-name { background: rgba(19, 23, 28, 0.92); color: #f5cfa0; border: 1px solid rgba(217, 138, 54, 0.42); }
+html[data-theme="steampunk"] .cb-board-pin-note { background: rgba(19, 23, 28, 0.96); color: #ebe6dc; border-color: rgba(217, 138, 54, 0.42); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.62); }
+html[data-theme="steampunk"] .cb-board-link-label { background: rgba(19, 23, 28, 0.95); color: #f5cfa0; border-color: rgba(217, 138, 54, 0.48); font-family: "Courier Prime", "Courier New", monospace; }
+
+/* Киберпанк / Sci-Fi */
+html[data-theme="cyber"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline) {
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  border-radius: 3px;
+  color: #e6f5ff;
+  font-family: "Segoe UI", Roboto, "Inter", sans-serif;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.12), inset 0 1px 0 rgba(0, 229, 255, 0.22), 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="cyber"] .cb-board-card:is(.cb-btype-notes, .cb-btype-npc, .cb-btype-locations, .cb-btype-quests, .cb-btype-timeline):hover {
+  filter: brightness(1.08) drop-shadow(0 0 10px rgba(0, 229, 255, 0.24));
+}
+html[data-theme="cyber"] .cb-board-card .cb-board-title {
+  font-family: Consolas, "Share Tech Mono", "Courier New", monospace;
+  font-weight: 700;
+  color: #f0faff;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+  letter-spacing: 0.04em;
+}
+html[data-theme="cyber"] .cb-board-card .cb-board-text { font-family: "Segoe UI", Roboto, "Inter", sans-serif; color: #cfe6f7; }
+html[data-theme="cyber"] .cb-board-card .cb-board-badges span { background: rgba(0, 229, 255, 0.1); color: #a8e8f7; }
+html[data-theme="cyber"] .cb-board-card .cb-board-status { border: 1px solid rgba(255, 255, 255, 0.18); }
+html[data-theme="cyber"] .cb-board-card[data-color="yellow"] { background: linear-gradient(155deg, rgba(25, 24, 13, 0.94) 0%, rgba(13, 15, 24, 0.96) 100%) !important; border-color: rgba(252, 238, 9, 0.65); box-shadow: 0 0 14px rgba(252, 238, 9, 0.14), inset 0 1px 0 rgba(252, 238, 9, 0.4); }
+html[data-theme="cyber"] .cb-board-card[data-color="red"] { background: linear-gradient(155deg, rgba(33, 13, 22, 0.94) 0%, rgba(14, 11, 22, 0.96) 100%) !important; border-color: rgba(255, 42, 109, 0.68); box-shadow: 0 0 14px rgba(255, 42, 109, 0.16), inset 0 1px 0 rgba(255, 42, 109, 0.45); }
+html[data-theme="cyber"] .cb-board-card[data-color="green"] { background: linear-gradient(155deg, rgba(12, 31, 26, 0.94) 0%, rgba(9, 17, 24, 0.96) 100%) !important; border-color: rgba(0, 255, 159, 0.62); box-shadow: 0 0 14px rgba(0, 255, 159, 0.14), inset 0 1px 0 rgba(0, 255, 159, 0.4); }
+html[data-theme="cyber"] .cb-board-card[data-color="blue"] { background: linear-gradient(155deg, rgba(11, 26, 41, 0.94) 0%, rgba(8, 14, 26, 0.96) 100%) !important; border-color: rgba(0, 229, 255, 0.68); box-shadow: 0 0 14px rgba(0, 229, 255, 0.16), inset 0 1px 0 rgba(0, 229, 255, 0.45); }
+html[data-theme="cyber"] .cb-board-card[data-color="purple"] { background: linear-gradient(155deg, rgba(26, 16, 41, 0.94) 0%, rgba(12, 11, 26, 0.96) 100%) !important; border-color: rgba(184, 41, 255, 0.68); box-shadow: 0 0 14px rgba(184, 41, 255, 0.16), inset 0 1px 0 rgba(184, 41, 255, 0.45); }
+html[data-theme="cyber"] .cb-board-card[data-color="orange"] { background: linear-gradient(155deg, rgba(33, 20, 11, 0.94) 0%, rgba(15, 13, 22, 0.96) 100%) !important; border-color: rgba(255, 136, 0, 0.68); box-shadow: 0 0 14px rgba(255, 136, 0, 0.15), inset 0 1px 0 rgba(255, 136, 0, 0.42); }
+html[data-theme="cyber"] .cb-board-card[data-color="teal"] { background: linear-gradient(155deg, rgba(10, 31, 36, 0.94) 0%, rgba(8, 15, 24, 0.96) 100%) !important; border-color: rgba(5, 217, 232, 0.65); box-shadow: 0 0 14px rgba(5, 217, 232, 0.15), inset 0 1px 0 rgba(5, 217, 232, 0.42); }
+html[data-theme="cyber"] .cb-board-card[data-color="pink"] { background: linear-gradient(155deg, rgba(34, 14, 30, 0.94) 0%, rgba(15, 11, 24, 0.96) 100%) !important; border-color: rgba(255, 62, 181, 0.68); box-shadow: 0 0 14px rgba(255, 62, 181, 0.16), inset 0 1px 0 rgba(255, 62, 181, 0.45); }
+html[data-theme="cyber"] .cb-board-card[data-color="brown"] { background: linear-gradient(155deg, rgba(29, 21, 16, 0.94) 0%, rgba(14, 13, 20, 0.96) 100%) !important; border-color: rgba(217, 138, 78, 0.6); box-shadow: 0 0 14px rgba(217, 138, 78, 0.13), inset 0 1px 0 rgba(217, 138, 78, 0.36); }
+html[data-theme="cyber"] .cb-btype-gallery:not(.frame-frameless):not(.frame-backdrop) {
+  background: linear-gradient(160deg, #0b1628 0%, #070d18 100%);
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  border-radius: 2px;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.16), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="cyber"] .cb-btype-gallery .cb-board-photo { background: rgba(0, 229, 255, 0.06); border: 1px solid rgba(0, 229, 255, 0.28); }
+html[data-theme="cyber"] .cb-btype-gallery.frame-frameless .cb-board-photo,
+html[data-theme="cyber"] .cb-btype-gallery.frame-backdrop .cb-board-photo { background: transparent; border-color: transparent; }
+html[data-theme="cyber"] .cb-board-photo-cap { font-family: Consolas, "Share Tech Mono", "Courier New", monospace; color: #dcecf5; }
+html[data-theme="cyber"] .cb-board-photo-fallback { color: #7aa2bd; background: repeating-linear-gradient(45deg, rgba(0, 229, 255, 0.06) 0 8px, transparent 8px 16px); }
+html[data-theme="cyber"] .cb-board-photo-fallback b { color: #e2f3ff; }
+html[data-theme="cyber"] .cb-board-pin-name { background: rgba(6, 12, 24, 0.92); color: #99f3ff; border: 1px solid rgba(0, 229, 255, 0.42); }
+html[data-theme="cyber"] .cb-board-pin-note { background: rgba(6, 12, 24, 0.96); color: #dcecf5; border-color: rgba(0, 229, 255, 0.4); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(0, 229, 255, 0.12); }
+html[data-theme="cyber"] .cb-board-link-label { background: rgba(6, 12, 24, 0.94); color: #99f3ff; border-color: rgba(0, 229, 255, 0.45); font-family: Consolas, "Share Tech Mono", monospace; }
+
 /* Контрастные статусы на светлых карточках-досье */
 html[data-theme="noir"] .character-card .status-alive { color: #2f6b33; }
 html[data-theme="noir"] .character-card .status-dead { color: #8b1a1a; }
@@ -5683,7 +6170,7 @@ html[data-theme="steampunk"] .character-card .status-warn { color: #7a4a12; }
 }
 .theme-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 .theme-card {
@@ -5772,6 +6259,16 @@ html[data-theme="steampunk"] .character-card .status-warn { color: #7a4a12; }
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.theme-card-ico {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
 .theme-card-desc {
   font-size: 0.72rem;
@@ -5800,19 +6297,325 @@ html[data-theme="steampunk"] .character-card .status-warn { color: #7a4a12; }
   font-size: 0.76rem;
   color: var(--text-tertiary);
 }
+.settings-appearance {
+  padding: 1rem 1.15rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+}
+.settings-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--cb-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cb-modal-accent, var(--accent));
+}
+.settings-brush-icon {
+  flex: 0 0 18px;
+  color: var(--cb-modal-accent, var(--accent));
+}
+.settings-appearance > .appearance-label {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+.appearance-options {
+  margin-top: 0.85rem;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.appearance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.58rem 0;
+  font-family: var(--font-sans);
+}
+.appearance-row + .appearance-row {
+  border-top: 1px solid var(--border-subtle);
+}
+.appearance-row > .appearance-label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.appearance-toggle {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 42px;
+  display: inline-block;
+}
+.appearance-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+.appearance-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(128, 128, 140, 0.28);
+  border: 1px solid var(--border-focus);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.appearance-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+.appearance-toggle input:checked + .appearance-slider {
+  background: var(--cb-modal-accent, var(--accent));
+  border-color: var(--cb-modal-accent, var(--accent));
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+.appearance-toggle input:checked + .appearance-slider::before {
+  transform: translateX(18px);
+}
+.appearance-toggle input:focus-visible + .appearance-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.appearance-accent-row {
+  transition: opacity 0.2s ease;
+}
+.appearance-accent-row.is-disabled {
+  opacity: 0.45;
+}
+.appearance-accent-row.is-disabled > .appearance-label {
+  cursor: not-allowed;
+}
+.appearance-color {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 56px;
+  height: 30px;
+  flex: 0 0 56px;
+  padding: 0;
+  border: 1px solid var(--border-focus);
+  border-radius: 7px;
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.appearance-color::-webkit-color-swatch-wrapper {
+  padding: 3px;
+}
+.appearance-color::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+.appearance-color::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+.appearance-color:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.appearance-color:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.appearance-color:disabled {
+  cursor: not-allowed;
+}
+.appearance-range-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+}
+.appearance-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 170px;
+  max-width: 40vw;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cb-modal-accent, var(--accent)) var(--range-fill, 75%), var(--border-focus) var(--range-fill, 75%));
+  outline: none;
+  cursor: pointer;
+}
+.appearance-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cb-modal-accent, var(--accent));
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.appearance-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cb-modal-accent, var(--accent));
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.appearance-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.appearance-range-value {
+  min-width: 2.8em;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.settings-integrations {
+  margin-top: 1.3rem;
+  padding: 1rem 1.15rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+}
+.settings-integrations-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--cb-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cb-modal-accent, var(--accent));
+}
+.settings-plug-icon {
+  flex: 0 0 18px;
+  color: var(--cb-modal-accent, var(--accent));
+}
+.integration-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.58rem 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+.integration-label {
+  flex: 1;
+  min-width: 0;
+}
+.integration-toggle {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 42px;
+  display: inline-block;
+}
+.integration-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+.integration-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(128, 128, 140, 0.28);
+  border: 1px solid var(--border-focus);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.integration-slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+.integration-toggle input:checked + .integration-slider {
+  background: var(--cb-modal-accent, var(--accent));
+  border-color: var(--cb-modal-accent, var(--accent));
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+.integration-toggle input:checked + .integration-slider::before {
+  transform: translateX(18px);
+}
+.integration-toggle input:focus-visible + .integration-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.integration-toggle input:disabled + .integration-slider {
+  opacity: 0.5;
+  cursor: default;
+}
+html.int-hide-board-links .cb-board-svg,
+html.int-hide-board-links .cb-board-link-label { display: none !important; }
+html.int-no-photo-tilt .cb-gallery-card,
+html.int-no-photo-tilt .cb-btype-gallery { transform: none !important; }
+html.hide-tab-badges .sidebar-nav .nav-link .nav-badge:not(#npcOsBadge) { display: none !important; }
 @media (max-width: 560px) {
   .settings-sheet { padding: 1.2rem 1rem 1rem; }
-  .theme-picker-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; }
+  .theme-picker-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .settings-appearance { padding: 0.9rem 0.85rem 0.8rem; }
+  .appearance-row { gap: 0.75rem; }
+  .appearance-range { width: 140px; max-width: 34vw; }
 }
 
 /* ==========================================================================
    Shared themed components
    ========================================================================== */
-html[data-theme] body {
-  background-color: var(--bg-app);
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background-image: var(--cb-body-bg);
   background-attachment: fixed;
-  transition: background-color 0.25s ease;
+  opacity: var(--cb-bg-opacity, 0.85);
+  transition: opacity 0.2s ease;
+}
+html[data-theme] body {
+  background-color: transparent;
+  background-image: none;
 }
 body::before {
   content: "";
@@ -6451,5 +7254,1141 @@ html[data-theme="light"] .cb-board-card.cb-btype-timeline { box-shadow: 0 10px 2
     border: 0;
     touch-action: none;
     overscroll-behavior: none;
+  }
+}
+
+/* ==========================================================================
+   Notebook tab: заметки, оставленные на сайте
+   ========================================================================== */
+.sidebar-notebook-btn {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cb-theme-sw-border);
+  background: var(--cb-theme-sw-bg);
+  color: var(--cb-theme-btn-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.sidebar-notebook-btn:hover {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+.sidebar-notebook-btn:focus-visible,
+.sidebar-settings-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sidebar-notebook-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent-soft), 0 0 12px var(--accent-soft);
+}
+.sidebar-notebook-btn .notebook-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.notebook-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.notebook-count[hidden] { display: none !important; }
+.sidebar-bottom .sidebar-settings-btn {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* ---------- Notebook sheet ---------- */
+.notebook-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 0.25rem;
+}
+.notebook-sheet {
+  position: relative;
+  border-radius: 14px 14px 16px 16px;
+  padding: 1.6rem 1.5rem 1.75rem 3.4rem;
+  color: var(--cb-paper-ink, #1a1a1a);
+  background-color: var(--cb-paper-bg, #e9dfc9);
+  background-image:
+    linear-gradient(90deg, transparent 0 2.1rem, rgba(110, 87, 53, 0.35) 2.1rem calc(2.1rem + 1px), transparent calc(2.1rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(110, 87, 53, 0.13) 31px 32px);
+  background-image:
+    linear-gradient(90deg, transparent 0 2.1rem, color-mix(in srgb, var(--cb-paper-border, #6e5735) 55%, transparent) 2.1rem calc(2.1rem + 1px), transparent calc(2.1rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in srgb, var(--cb-paper-border, #6e5735) 22%, transparent) 31px 32px);
+  border: 1px solid var(--cb-paper-border, #6e5735);
+  box-shadow: var(--cb-paper-shadow, inset 0 0 36px rgba(74, 45, 25, 0.22), 0 10px 26px rgba(0, 0, 0, 0.55));
+  overflow: hidden;
+}
+.notebook-sheet::before {
+  content: "";
+  position: absolute;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  left: 0.65rem;
+  width: 1.1rem;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.42) 0 4px, transparent 4.5px);
+  background-size: 100% 30px;
+  background-repeat: repeat-y;
+  opacity: 0.85;
+}
+.notebook-sheet::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.28rem;
+  width: 0.35rem;
+  border-radius: 999px;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, var(--cb-paper-border, #6e5735) 0 6px, transparent 6px 30px);
+  opacity: 0.7;
+}
+.notebook-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 2px solid var(--cb-paper-border, #6e5735);
+  border-bottom-color: color-mix(in srgb, var(--cb-paper-border, #6e5735) 55%, transparent);
+}
+.notebook-head-title {
+  font-family: var(--cb-font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  color: var(--cb-paper-heading, #2a1c12);
+}
+.notebook-head-meta {
+  font-family: var(--cb-font-accent);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--cb-paper-ink, #1a1a1a);
+  opacity: 0.7;
+}
+.notebook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* ---------- Note cards as notebook entries ---------- */
+.notebook-note {
+  --note-accent: #d4af37;
+  position: relative;
+  padding: 1rem 1.05rem 0.9rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--cb-paper-border, #6e5735);
+  border-color: color-mix(in srgb, var(--cb-paper-border, #6e5735) 50%, transparent);
+  background: rgba(128, 128, 128, 0.08);
+  background: color-mix(in srgb, var(--cb-paper-bg, #e9dfc9) 86%, var(--cb-paper-ink, #1a1a1a) 7%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--cb-paper-ink, #1a1a1a);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.notebook-note:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.notebook-note::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0;
+  width: 5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--note-accent);
+  box-shadow: 0 0 8px var(--note-accent);
+}
+.notebook-note[data-color="amber"] { --note-accent: #d4af37; }
+.notebook-note[data-color="blue"] { --note-accent: #3aa0ff; }
+.notebook-note[data-color="red"] { --note-accent: #e5484d; }
+.notebook-note[data-color="green"] { --note-accent: #3fbf6f; }
+.notebook-note[data-color="purple"] { --note-accent: #b06cf0; }
+.notebook-note[data-color="pink"] { --note-accent: #f06aa5; }
+.notebook-note-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.notebook-note-doc {
+  font-family: var(--cb-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cb-paper-heading, #2a1c12);
+  overflow-wrap: anywhere;
+}
+.notebook-note-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cb-paper-ink, #1a1a1a);
+  opacity: 0.65;
+  white-space: nowrap;
+}
+.notebook-note-author-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+.notebook-note-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--note-accent);
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.18);
+  flex-shrink: 0;
+}
+.notebook-note-author {
+  font-family: var(--cb-font-accent);
+  font-size: 0.88rem;
+  color: var(--cb-paper-heading, #2a1c12);
+  overflow-wrap: anywhere;
+}
+.notebook-note-quote {
+  margin: 0 0 0.65rem;
+  padding: 0.4rem 0.75rem;
+  border-left: 3px solid var(--note-accent);
+  border-radius: 0 6px 6px 0;
+  background: rgba(128, 128, 128, 0.1);
+  background: color-mix(in srgb, var(--cb-paper-ink, #1a1a1a) 7%, transparent);
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--cb-paper-ink, #1a1a1a);
+  overflow-wrap: anywhere;
+}
+.notebook-note-text {
+  margin: 0;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--cb-paper-ink, #1a1a1a);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notebook-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--cb-paper-border, #6e5735);
+  border-top-color: color-mix(in srgb, var(--cb-paper-border, #6e5735) 45%, transparent);
+}
+.notebook-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--cb-paper-border, #6e5735);
+  border-color: color-mix(in srgb, var(--cb-paper-border, #6e5735) 70%, transparent);
+  background: transparent;
+  color: var(--cb-paper-link, #7a151d);
+  font-family: var(--cb-font-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.notebook-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+  background: color-mix(in srgb, var(--cb-paper-link, #7a151d) 12%, transparent);
+  border-color: var(--cb-paper-link, #7a151d);
+}
+.notebook-btn:focus-visible {
+  outline: 2px solid var(--cb-paper-link, #7a151d);
+  outline-offset: 2px;
+}
+.notebook-btn-delete {
+  color: #a8261f;
+  border-color: rgba(168, 38, 31, 0.45);
+}
+.notebook-btn-delete:hover {
+  background: rgba(168, 38, 31, 0.12);
+  border-color: #a8261f;
+}
+html[data-theme="cyber"] .notebook-btn-delete {
+  color: #ff7a90;
+  border-color: rgba(255, 122, 144, 0.45);
+}
+html[data-theme="cyber"] .notebook-btn-delete:hover {
+  background: rgba(255, 122, 144, 0.14);
+  border-color: #ff7a90;
+}
+
+/* ---------- Empty state ---------- */
+.notebook-empty {
+  text-align: center;
+  padding: 2.2rem 1rem 2rem;
+  color: var(--cb-paper-ink, #1a1a1a);
+}
+.notebook-empty-mark {
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 0.65rem;
+  opacity: 0.85;
+}
+.notebook-empty-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--cb-font-display);
+  font-size: 1.2rem;
+  color: var(--cb-paper-heading, #2a1c12);
+}
+.notebook-empty-text {
+  margin: 0 auto 1rem;
+  max-width: 430px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .notebook-wrap { padding: 0; }
+  .notebook-sheet {
+    padding: 1.25rem 1rem 1.35rem 2.75rem;
+    border-radius: 12px;
+  }
+  .notebook-sheet::before { left: 0.5rem; }
+  .notebook-sheet::after { left: 0.15rem; }
+  .notebook-head-title { font-size: 1.05rem; }
+  .notebook-note { padding: 0.85rem 0.85rem 0.8rem 1.05rem; }
+  .notebook-note-actions { justify-content: flex-start; }
+}
+@media (max-width: 380px) {
+  .notebook-sheet { padding: 1.1rem 0.75rem 1.2rem 2.25rem; }
+  .notebook-note-actions .notebook-btn { flex: 1 1 auto; }
+}
+
+/* ==========================================================================
+   ClueBook entry cards — пергаментные карточки в стиле темы fantasy (Foundry)
+   Самодостаточный блок: фиксированная палитра, не зависит от переменных тем.
+   Разметка: .cb-entry-card > .cb-ec-pin + .cb-ec-content
+   Контейнер списка: .cb-entry-masonry (в паре с .universal-grid / .characters-grid)
+   ========================================================================== */
+.cb-entry-card {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(138, 92, 34, 0.62);
+  color: #2a180a;
+  background: linear-gradient(155deg, #f8edd0 0%, #ebd6a4 55%, #d6b672 100%);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  cursor: pointer;
+  overflow: visible;
+  box-shadow:
+    inset 0 0 0 4px rgba(139, 90, 43, 0.1),
+    inset 0 0 0 5px rgba(201, 151, 56, 0.42),
+    inset 0 0 28px rgba(120, 74, 24, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cb-entry-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 151, 56, 0.82);
+  box-shadow:
+    inset 0 0 0 4px rgba(139, 90, 43, 0.12),
+    inset 0 0 0 5px rgba(224, 174, 72, 0.62),
+    inset 0 0 28px rgba(120, 74, 24, 0.24),
+    0 14px 32px rgba(0, 0, 0, 0.6);
+  z-index: 3;
+}
+.cb-entry-card:focus:not(:focus-visible) {
+  outline: none;
+}
+.cb-entry-card:focus-visible {
+  outline: 2px solid #ffe8a3;
+  outline-offset: 2px;
+  border-color: rgba(201, 151, 56, 0.9);
+  box-shadow:
+    inset 0 0 0 4px rgba(139, 90, 43, 0.12),
+    inset 0 0 0 5px rgba(224, 174, 72, 0.7),
+    inset 0 0 28px rgba(120, 74, 24, 0.24),
+    0 0 0 4px rgba(74, 45, 18, 0.62),
+    0 12px 30px rgba(0, 0, 0, 0.55);
+  z-index: 3;
+}
+.cb-entry-card.is-pinned {
+  border-color: rgba(201, 151, 56, 0.88);
+}
+
+/* 9 пергаментных палитр (как в теме fantasy); без data-color — «yellow» */
+.cb-entry-card[data-color="yellow"] { background: linear-gradient(155deg, #f8edd0 0%, #ebd6a4 55%, #d6b672 100%); }
+.cb-entry-card[data-color="red"] { background: linear-gradient(155deg, #f1d4cc 0%, #e0b1a7 55%, #c78679 100%); }
+.cb-entry-card[data-color="green"] { background: linear-gradient(155deg, #dce8cd 0%, #c1d4ab 55%, #9cb582 100%); }
+.cb-entry-card[data-color="blue"] { background: linear-gradient(155deg, #d7e2ec 0%, #b7cadb 55%, #8fa8c0 100%); }
+.cb-entry-card[data-color="purple"] { background: linear-gradient(155deg, #e5d8ea 0%, #ceb8d6 55%, #af90ba 100%); }
+.cb-entry-card[data-color="orange"] { background: linear-gradient(155deg, #f7dfbd 0%, #e9c28e 55%, #d29c5c 100%); }
+.cb-entry-card[data-color="teal"] { background: linear-gradient(155deg, #d4e8e3 0%, #b2d4cb 55%, #84b4a8 100%); }
+.cb-entry-card[data-color="pink"] { background: linear-gradient(155deg, #f2d9df 0%, #e1bac4 55%, #c894a1 100%); }
+.cb-entry-card[data-color="brown"] { background: linear-gradient(155deg, #e8dac5 0%, #d4be9f 55%, #b59772 100%); }
+
+/* Красная кабошонная кнопка-пин по центру сверху */
+.cb-ec-pin {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e04f5f 0%, #8b1e2d 62%, #4a0c15 100%);
+  border: 1px solid rgba(235, 192, 102, 0.8);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.cb-ec-pin::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+/* Внутренняя оболочка карточки */
+.cb-ec-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+  padding: 24px 15px 15px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  color: #2a180a;
+  text-align: left;
+}
+.cb-ec-content > * {
+  min-width: 0;
+}
+
+/* Заголовок с ромбовидным разделителем */
+.cb-ec-title {
+  display: block;
+  margin: 0;
+  padding: 0 0 10px;
+  border: none;
+  border-bottom: none;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: #2a180a;
+  text-align: left;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='10' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cline x1='0' y1='5' x2='91' y2='5' stroke='%238a5c22' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Cline x1='109' y1='5' x2='200' y2='5' stroke='%238a5c22' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Cpath d='M100 1l6 4-6 4-6-4z' fill='%23b57f24' fill-opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 92% 9px;
+}
+.cb-ec-title.cb-ec-title-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  text-align: center;
+}
+.cb-ec-title > span:last-child {
+  min-width: 0;
+}
+.cb-ec-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  line-height: 0;
+  color: #7a6a55;
+}
+.cb-ec-title:not(.cb-ec-title-center) > .cb-ec-title-icon {
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+.cb-ec-title-icon svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  max-width: none;
+}
+.cb-ec-title-icon.cb-ec-life-alive { color: #43a047; }
+.cb-ec-title-icon.cb-ec-life-dead { color: #3a2a1a; }
+.cb-ec-title-icon.cb-ec-life-unknown { color: #7a6a55; }
+
+/* Портреты: fit-contain (по умолчанию) и fit-cover (в золочёной рамке) */
+.cb-ec-portrait {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: transparent;
+  box-sizing: border-box;
+  line-height: 0;
+}
+.cb-ec-portrait img {
+  display: block;
+  max-width: 100%;
+  border: none;
+  margin: 0 auto;
+}
+.cb-ec-portrait.pos-top { align-items: flex-start; }
+.cb-ec-portrait.pos-center { align-items: center; }
+.cb-ec-portrait.pos-bottom { align-items: flex-end; }
+
+.cb-ec-portrait.fit-contain {
+  max-height: 210px;
+  padding: 2px 0;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+}
+.cb-ec-portrait.fit-contain img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 206px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cb-ec-portrait.fit-cover {
+  aspect-ratio: 4 / 3;
+  max-height: 210px;
+  border: 2px solid #c99738;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 0 0 2px #4a2d12, 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.cb-ec-portrait.fit-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(74, 45, 18, 0.9);
+  pointer-events: none;
+}
+.cb-ec-portrait.fit-cover img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: var(--cb-crop-x, 50%) var(--cb-crop-y, 50%);
+  transform: scale(var(--cb-crop-scale, 1));
+  transform-origin: var(--cb-crop-x, 50%) var(--cb-crop-y, 50%);
+  border-radius: 0;
+}
+.cb-ec-portrait.fit-cover.pos-top img {
+  object-position: var(--cb-crop-x, 50%) var(--cb-crop-y, 0%);
+}
+.cb-ec-portrait.fit-cover.pos-bottom img {
+  object-position: var(--cb-crop-x, 50%) var(--cb-crop-y, 100%);
+}
+
+/* Мёртвый NPC: сепия-портрет и печать в правом нижнем углу */
+.cb-entry-card.is-dead .cb-ec-portrait img {
+  filter: grayscale(78%) sepia(28%) contrast(0.98);
+}
+.cb-entry-card.is-dead .cb-ec-content::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 44px;
+  height: 44px;
+  background-image: url("./assets/themes/fantasy/icons/dead-seal.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Бейджи (локация / отношение / подзаголовок / владелец) */
+.cb-ec-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0;
+}
+.cb-ec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(138, 92, 34, 0.42);
+  background: rgba(138, 92, 34, 0.1);
+  color: #362010;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.cb-ec-badge svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+/* Текст заметки / описания / события */
+.cb-ec-text {
+  margin: 0;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 14.2px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: #362010;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow: visible;
+  max-height: none;
+}
+.cb-ec-text p {
+  margin: 0 0 0.55em;
+}
+.cb-ec-text p:last-child {
+  margin-bottom: 0;
+}
+.cb-ec-text strong,
+.cb-ec-text b {
+  color: #2a180a;
+  font-weight: 700;
+}
+.cb-ec-text a {
+  color: #7d1e2b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Лента статуса задания */
+.cb-ec-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 3px 10px;
+  border: 2px double currentColor;
+  border-radius: 3px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(139, 90, 24, 0.14);
+  color: #6b410a;
+}
+.cb-ec-status svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+.cb-ec-status.cb-ec-status-active {
+  background: rgba(139, 90, 24, 0.14);
+  color: #6b410a;
+}
+.cb-ec-status.cb-ec-status-completed {
+  background: rgba(34, 92, 54, 0.14);
+  color: #1c5430;
+}
+.cb-ec-status.cb-ec-status-failed {
+  background: rgba(139, 30, 45, 0.14);
+  color: #7d1e2b;
+}
+.cb-ec-status.cb-ec-status-overdue {
+  background: rgba(139, 30, 45, 0.16);
+  color: #7d1e2b;
+  border-color: #7d1e2b;
+  box-shadow: 0 0 0 1px rgba(139, 30, 45, 0.16), 0 2px 6px rgba(139, 30, 45, 0.22);
+}
+
+/* Тёмная панель срока задания (НАЗНАЧЕНО НА / ВЫПОЛНИТЬ ДО) */
+.cb-ec-time-badge {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 5px;
+  background: rgba(48, 40, 46, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  color: #e8e8e8;
+}
+.cb-ec-qtb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 6px;
+  background: rgba(76, 175, 80, 0.28);
+  color: #9be29f;
+  border-right: 1px solid rgba(76, 175, 80, 0.3);
+}
+.cb-ec-qtb-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.cb-ec-time-badge.cb-ec-time-at .cb-ec-qtb-icon {
+  background: rgba(76, 175, 80, 0.28);
+  color: #9be29f;
+  border-right-color: rgba(76, 175, 80, 0.3);
+}
+.cb-ec-time-badge.cb-ec-time-by .cb-ec-qtb-icon {
+  background: rgba(33, 150, 243, 0.24);
+  color: #90caf9;
+  border-right-color: rgba(33, 150, 243, 0.3);
+}
+.cb-ec-qtb-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 8px;
+}
+.cb-ec-qtb-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cb-ec-qtb-label {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+.cb-ec-qtb-value {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #e8e8e8;
+  white-space: nowrap;
+}
+.cb-ec-time-badge.is-overdue {
+  border-color: #ff5252;
+  box-shadow: 0 0 8px rgba(255, 82, 82, 0.5), 0 2px 5px rgba(0, 0, 0, 0.3);
+  animation: cbEcOverduePulse 2s ease-in-out infinite;
+}
+.cb-ec-time-badge.is-overdue .cb-ec-qtb-icon {
+  background: rgba(255, 82, 82, 0.2);
+  color: #ff5252;
+  border-right-color: rgba(255, 82, 82, 0.3);
+}
+.cb-ec-time-badge.is-overdue .cb-ec-qtb-value {
+  color: #ff5252;
+}
+@keyframes cbEcOverduePulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 82, 82, 0.4), 0 2px 5px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 0 12px rgba(255, 82, 82, 0.8), 0 2px 5px rgba(0, 0, 0, 0.3); }
+}
+
+/* Теги */
+.cb-ec-tags {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+.cb-ec-tag {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(138, 92, 34, 0.35);
+  background: rgba(138, 92, 34, 0.08);
+  color: #2a180a;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Прямые связи */
+.cb-ec-links {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+.cb-ec-links-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  opacity: 0.55;
+  color: #362010;
+  line-height: 0;
+}
+.cb-ec-links-icon svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+/* Если есть и теги, и связи — к низу прижимается только первый блок */
+.cb-ec-tags + .cb-ec-links,
+.cb-ec-links + .cb-ec-tags {
+  margin-top: 0;
+}
+
+/* Кнопка-чип (связи и обратные ссылки) */
+.cb-ec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 9px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  color: #2a180a;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cb-ec-chip svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+.cb-ec-chip:hover {
+  background: rgba(0, 0, 0, 0.15);
+  color: #1e1006;
+}
+.cb-ec-chip:active {
+  background: rgba(0, 0, 0, 0.2);
+}
+.cb-ec-chip:focus:not(:focus-visible) {
+  outline: none;
+}
+.cb-ec-chip:focus-visible {
+  outline: 2px solid #ffe8a3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(74, 45, 18, 0.6);
+}
+
+/* Обратные ссылки «Упоминается в (N)» */
+.cb-ec-backlinks {
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(90, 60, 30, 0.3);
+}
+.cb-ec-links + .cb-ec-backlinks,
+.cb-ec-tags + .cb-ec-backlinks {
+  margin-top: 0;
+}
+.cb-ec-backlinks-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0;
+  padding: 1px 2px;
+  border-radius: 4px;
+  list-style: none;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: #4a2d12;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cb-ec-backlinks-summary::-webkit-details-marker {
+  display: none;
+}
+.cb-ec-backlinks-summary::marker {
+  content: "";
+  display: none;
+}
+.cb-ec-backlinks-summary:hover {
+  color: #2a180a;
+}
+.cb-ec-backlinks-summary:focus:not(:focus-visible) {
+  outline: none;
+}
+.cb-ec-backlinks-summary:focus-visible {
+  outline: 2px solid #ffe8a3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(74, 45, 18, 0.55);
+}
+.cb-ec-backlinks-summary svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+.cb-ec-backlinks[open] > .cb-ec-backlinks-summary {
+  color: #2a180a;
+}
+.cb-ec-backlinks-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Pinterest-мейсонри для вкладок «Заметки», «Локации», «Задания»,
+   «Хронология», «Персонажи» (старые .handout-card / .character-card не затрагиваются).
+   Колонки и раскладка по наименьшей высоте выполняются в EntryCards.layoutMasonry. */
+.universal-grid.cb-entry-masonry,
+.characters-grid.cb-entry-masonry,
+.cb-entry-masonry {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.cb-masonry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cb-masonry-col > .cb-entry-card,
+.cb-masonry-col > .handout-card,
+.cb-masonry-col > .character-card {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Длинные заметки не должны раздувать столбец: полный текст открывается по клику в читалке */
+.cb-ec-notes .cb-ec-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 10;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .cb-ec-content {
+    padding: 22px 13px 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-entry-card {
+    transition: none;
+  }
+  .cb-entry-card:hover {
+    transform: none;
+  }
+  .cb-ec-time-badge.is-overdue {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Доска связей: карточки записей (notes/npc/locations/quests/timeline)
+   в виде пергаментных карточек EntryCards.
+   Селекторы html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card
+   перебивают старые .cb-board-card и тематические правила (в т.ч. cyber/light).
+   ========================================================================== */
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card {
+  position: absolute;
+  z-index: 10;
+  width: 270px;
+  padding: 0 !important;
+  overflow: visible !important;
+  border-radius: 6px;
+  border: 1px solid rgba(138, 92, 34, 0.62);
+  color: #2a180a;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  background: linear-gradient(155deg, #f8edd0 0%, #ebd6a4 55%, #d6b672 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(139, 90, 43, 0.1),
+    inset 0 0 0 5px rgba(201, 151, 56, 0.42),
+    inset 0 0 28px rgba(120, 74, 24, 0.22),
+    0 10px 26px rgba(0, 0, 0, 0.5);
+  filter: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card:hover {
+  transform: translateY(-4px);
+  filter: none;
+  border-color: rgba(201, 151, 56, 0.82);
+  box-shadow:
+    inset 0 0 0 4px rgba(139, 90, 43, 0.12),
+    inset 0 0 0 5px rgba(224, 174, 72, 0.62),
+    inset 0 0 28px rgba(120, 74, 24, 0.24),
+    0 14px 32px rgba(0, 0, 0, 0.6);
+}
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card.is-pinned {
+  border-color: rgba(201, 151, 56, 0.88);
+}
+
+/* 9 пергаментных палитр — те же, что у .cb-entry-card[data-color] в списках */
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="yellow"] { background: linear-gradient(155deg, #f8edd0 0%, #ebd6a4 55%, #d6b672 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="red"] { background: linear-gradient(155deg, #f1d4cc 0%, #e0b1a7 55%, #c78679 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="green"] { background: linear-gradient(155deg, #dce8cd 0%, #c1d4ab 55%, #9cb582 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="blue"] { background: linear-gradient(155deg, #d7e2ec 0%, #b7cadb 55%, #8fa8c0 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="purple"] { background: linear-gradient(155deg, #e5d8ea 0%, #ceb8d6 55%, #af90ba 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="orange"] { background: linear-gradient(155deg, #f7dfbd 0%, #e9c28e 55%, #d29c5c 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="teal"] { background: linear-gradient(155deg, #d4e8e3 0%, #b2d4cb 55%, #84b4a8 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="pink"] { background: linear-gradient(155deg, #f2d9df 0%, #e1bac4 55%, #c894a1 100%) !important; }
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card[data-color="brown"] { background: linear-gradient(155deg, #e8dac5 0%, #d4be9f 55%, #b59772 100%) !important; }
+
+/* Компактные ограничения для доски, чтобы карточки не разрастались */
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-content {
+  padding: 22px 13px 13px;
+}
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-portrait.fit-contain {
+  max-height: 150px;
+}
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-portrait.fit-contain img {
+  max-height: 146px;
+}
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-portrait.fit-cover {
+  max-height: 150px;
+}
+html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card .cb-ec-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card,
+  html[data-theme] .cb-board-stage .cb-board-card.cb-entry-card:hover {
+    transform: none;
+    transition: none;
   }
 }
